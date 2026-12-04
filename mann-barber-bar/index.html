@@ -280,11 +280,19 @@ const SERVICES = [
   ['Color', 'Color pelo', '30 min', '30 €'], ['Color', 'Color barba', '30 min', '25 €'],
   ['Lujo', 'MANN Experiencia de lujo', '90 min', '80 €']
 ];
+// Barbería de cada barbero: 'Palma Nº5', 'Palma Nº8' o 'Palma Old Town' 
 const BARBERS = [
-  ['Gio', ['Español', 'Inglés']], ['Merly', ['Español', 'Inglés']], ['Cristian', ['Español', 'Inglés']],
-  ['Daniele', ['Español', 'Inglés', 'Italiano']], ['Rodrigo', ['Español', 'Inglés', 'Italiano', 'Portugués']],
-  ['Gabriele', ['Español', 'Inglés', 'Italiano']], ['Gabriel', ['Español', 'Inglés']], ['Rael', ['Inglés', 'Sueco']]
+  ['Gio', ['Español', 'Inglés'], 'Palma Nº5'],
+  ['Merly', ['Español', 'Inglés'], 'Palma Nº5'],
+  ['Cristian', ['Español', 'Inglés'], 'Palma Nº5'],
+  ['Daniele', ['Español', 'Inglés', 'Italiano'], 'Palma Old Town'],
+  ['Rodrigo', ['Español', 'Inglés', 'Italiano', 'Portugués'], 'Palma Nº8'],
+  ['Gabriele', ['Español', 'Inglés', 'Italiano'], 'Palma Nº8'],
+  ['Gabriel', ['Español', 'Inglés'], 'Palma Old Town'],
+  ['Rael', ['Inglés', 'Sueco'], 'Palma Nº8']
 ];
+const barberShop = (n) => (BARBERS.find((b) => b[0] === n) || [])[2] || null;
+const worksAt = (n, shop) => !shop || !barberShop(n) || barberShop(n) === shop;
 
 /* ============ utilidades ============ */
 const $ = (id) => document.getElementById(id);
@@ -310,10 +318,11 @@ $('yr').textContent = new Date().getFullYear();
       el('span', { class: 'svc-row' }, el('span', { class: 'svc-name', text: n }), el('span', { class: 'svc-dots' }), el('span', { class: 'svc-price', text: p })),
       el('span', { class: 'svc-time', text: t })))));
 });
-BARBERS.forEach(([n, langs]) => {
+BARBERS.forEach(([n, langs, shop]) => {
   $('team').append(el('div', { class: 'card' },
     el('img', { src: 'img/' + n.toLowerCase() + '.jpg', alt: n + ', barbero de MANN', loading: 'lazy' }),
     el('div', { class: 'card-body' }, el('h3', { class: 'serif', text: n }),
+      shop ? el('span', { style: 'color:var(--gold);font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-top:-6px', text: shop }) : null,
       el('div', { class: 'chips' }, langs.map((l) => el('span', { text: l }))),
       el('a', { class: 'card-link', href: '#reservar', 'data-barber': n }, 'Reservar con ' + n, el('span', { 'aria-hidden': 'true', text: '→' })))));
 });
@@ -366,13 +375,13 @@ function go(o) { Object.assign(S, o); S.err = ''; const needReload = 'barber' in
 function stepBody() {
   const b = el('div');
   if (S.step === 1) b.append(el('div', { class: 'opts', style: 'grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))' },
-    SHOPS.map((s) => el('button', { type: 'button', class: 'opt opt-shop', 'aria-pressed': String(S.shop === s.name), onclick: () => go({ shop: s.name, time: null }) },
+    SHOPS.map((s) => el('button', { type: 'button', class: 'opt opt-shop', 'aria-pressed': String(S.shop === s.name), onclick: () => go(worksAt(S.barber, s.name) ? { shop: s.name, time: null } : { shop: s.name, barber: null, time: null }) },
       el('span', { class: 'ot', text: s.name }), el('span', { class: 'os', text: s.addr, style: 'white-space:pre-line' })))));
   if (S.step === 2) b.append(el('div', { class: 'opts', style: 'grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))' },
     SERVICES.map(([, n, t, p]) => el('button', { type: 'button', class: 'opt opt-svc', 'aria-pressed': String(S.svc === n), onclick: () => go({ svc: n }) },
       el('span', {}, el('span', { class: 'ot', text: n }), el('span', { class: 'os', text: t })), el('span', { class: 'op', text: p })))));
   if (S.step === 3) b.append(el('div', { class: 'opts', style: 'grid-template-columns:repeat(auto-fill,minmax(140px,1fr))' },
-    BARBERS.map(([n, l]) => el('button', { type: 'button', class: 'opt opt-bar', 'aria-pressed': String(S.barber === n), onclick: () => go({ barber: n, time: null }) },
+    BARBERS.filter(([n]) => worksAt(n, S.shop)).map(([n, l]) => el('button', { type: 'button', class: 'opt opt-bar', 'aria-pressed': String(S.barber === n), onclick: () => go({ barber: n, time: null }) },
       el('img', { src: 'img/' + n.toLowerCase() + '.jpg', alt: '' }), el('span', { class: 'ot', text: n }), el('span', { class: 'os', text: l.join(' · ') })))));
   if (S.step === 4) {
     b.append(el('div', { class: 'days' }, DAYS.map((d, i) => el('button', { type: 'button', class: 'day', 'aria-pressed': String(S.day === i), 'aria-label': dayLong(i), onclick: () => go({ day: i, time: null, step: 4 }) },
@@ -452,8 +461,8 @@ document.addEventListener('click', (e) => {
   const a = e.target.closest('[data-svc],[data-barber],[data-shop]'); if (!a) return;
   $('bookDone').hidden = true; $('bookFlow').hidden = false;
   if (a.dataset.svc) go({ svc: a.dataset.svc });
-  if (a.dataset.barber) go({ barber: a.dataset.barber, time: null });
-  if (a.dataset.shop) go({ shop: a.dataset.shop, time: null });
+  if (a.dataset.barber) go({ barber: a.dataset.barber, shop: barberShop(a.dataset.barber) || S.shop, time: null });
+  if (a.dataset.shop) go(worksAt(S.barber, a.dataset.shop) ? { shop: a.dataset.shop, time: null } : { shop: a.dataset.shop, barber: null, time: null });
 });
 render();
 </script>
