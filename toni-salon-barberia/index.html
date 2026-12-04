@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toni Salón Barbería</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Pinyon+Script&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: elegante, cercano, barbería de toda la vida
+   IDEA: el letrero pintado a mano de la puerta, oro sobre negro
+   PICTURE: el logotipo dorado y las fotos reales del salón
+   COLOUR and TYPE: negro, oro, madera; Playfair + Pinyon Script + Lato
+   LAYOUT: portada · servicios por categoría · salón · visítanos · opiniones · reserva · pie */
+:root{color-scheme:dark;--bg:#0b0907;--bg2:#14100c;--panel:#1a1410;--line:rgba(217,174,90,.35);--gold:#d9ae5a;--gold2:#f3d48a;--ink:#f3ece0;--mute:#b9ab95;--wa:#25d366}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Lato,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--gold2)}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}.alt{background:var(--bg2)}
+.wrap{max-width:1180px;margin:0 auto}
+.head{text-align:center;max-width:640px;margin:0 auto clamp(28px,4vw,48px)}
+.head p{color:var(--mute);margin:.4em 0 0}
+.script{font-family:"Pinyon Script",cursive;color:var(--gold2);font-size:clamp(26px,3.4vw,34px);line-height:1}
+h2{font:700 clamp(32px,5vw,48px)/1.05 "Playfair Display",Georgia,serif;margin:.15em 0 0;color:var(--gold);text-wrap:balance}
+h2::after{content:"";display:block;width:64px;height:2px;background:var(--gold);margin:16px auto 0}
+h3{font:700 22px/1.2 "Playfair Display",serif;color:var(--gold2);margin:0 0 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}.btn:focus-visible,a:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+.wa{background:var(--wa);color:#062b14}.ghost{border:1.5px solid var(--gold);color:var(--gold2)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1 2.6 11.6 11.6 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></symbol></svg>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:rgba(11,9,7,.94);backdrop-filter:blur(8px);border-bottom:1px solid #2a2118}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px max(5vw,16px);max-width:1280px;margin:0 auto}
+.nm{display:flex;align-items:center;gap:10px;font:700 20px "Playfair Display",serif;color:var(--gold);text-decoration:none;white-space:nowrap}
+.nm img{width:34px;height:40px;object-fit:cover;border-radius:3px}
+.links{display:flex;gap:24px;list-style:none;margin:0;padding:0}
+.links a{color:var(--ink);text-decoration:none;font-size:15px;white-space:nowrap;display:inline-block;padding:10px 0}.links a:hover{color:var(--gold2)}
+.right{display:flex;align-items:center;gap:10px}
+.sw{display:flex;border:1.5px solid var(--gold);border-radius:999px;overflow:hidden}
+.sw button{background:none;border:0;color:var(--gold2);font:700 14px Lato,sans-serif;min-width:44px;min-height:40px;cursor:pointer}
+.sw button[aria-pressed=true]{background:var(--gold);color:#0b0907}
+nav .btn{min-height:40px;padding:8px 16px;font-size:15px}
+@media(max-width:900px){.bar>.links{display:none}.mob{display:flex!important}}
+.mob{display:none;overflow-x:auto;gap:22px;padding:0 max(5vw,16px);border-top:1px solid #2a2118;scrollbar-width:none}
+.mob a{flex:none}
+@media(max-width:460px){.nm span{display:none}nav .bar .btn{padding:8px 14px}}
+</style>
+<nav>
+  <div class="bar">
+    <a class="nm" href="#inicio"><img src="img/logo.jpg" alt=""><span>Toni · Salón Barbería</span></a>
+    <ul class="links">
+      <li><a href="#servicios" data-t="n1">Servicios</a></li><li><a href="#salon" data-t="n2">El salón</a></li><li><a href="#visitanos" data-t="n3">Horario y ubicación</a></li><li><a href="#opiniones" data-t="n4">Opiniones</a></li>
+    </ul>
+    <div class="right">
+      <div class="sw" role="group" aria-label="Idioma / Language"><button type="button" data-l="es" aria-pressed="true">ES</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+      <a class="btn wa" href="https://wa.me/34653648644" target="_blank" rel="noopener" data-t="n5">Reservar</a>
+    </div>
+  </div>
+  <ul class="links mob">
+    <li><a href="#servicios" data-t="n1">Servicios</a></li><li><a href="#salon" data-t="n2">El salón</a></li><li><a href="#visitanos" data-t="n3">Horario y ubicación</a></li><li><a href="#opiniones" data-t="n4">Opiniones</a></li>
+  </ul>
+</nav>
+
+<style>
+.hero{background:radial-gradient(ellipse at 72% 40%,#2b1c10 0,#0b0907 65%)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,72px);align-items:center}
+.hero h1{font:700 clamp(40px,6.4vw,76px)/1.02 "Playfair Display",serif;margin:.15em 0 .3em;text-wrap:balance}
+.hero h1 em{color:var(--gold);font-style:italic}
+.lead{color:var(--mute);max-width:34em;margin:0 0 26px}
+.logo{justify-self:center;width:min(100%,420px);aspect-ratio:583/700;border-radius:10px;object-fit:cover;box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 60px rgba(217,174,90,.18)}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:30px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.quick div{padding:12px 14px;border-right:1px solid var(--line)}.quick div:last-child{border:0}
+.quick small{display:block;color:var(--mute);font-size:13px}.quick b{color:var(--gold2);white-space:nowrap}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.logo{order:-1;width:min(70%,300px)}}
+@media(max-width:480px){.quick{grid-template-columns:1fr}.quick div{border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+<header class="band hero" id="inicio"><div class="wrap">
+  <div>
+    <div class="script" data-t="h0">Bienvenido a</div>
+    <h1>Toni <em>Salón Barbería</em></h1>
+    <p class="lead" data-t="h1">Barbería clásica en Palma. Cortes, afeitado a navaja y arreglo de barba con el trato cercano de siempre, en un salón con alma de antes.</p>
+    <div class="cta">
+      <a class="btn wa" href="https://wa.me/34653648644" target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#wa"/></svg><span data-t="h2">Reservar por WhatsApp</span></a>
+      <a class="btn ghost" href="#servicios" data-t="h3">Ver precios</a>
+    </div>
+    <div class="quick">
+      <div><small data-t="q1">Corte</small><b data-t="q1v">desde 9 €</b></div>
+      <div><small data-t="q2">Hoy</small><b id="now">—</b></div>
+      <div><small>Google</small><b>★ 5,0</b></div>
+    </div>
+  </div>
+  <img class="logo" src="img/logo.jpg" alt="Logotipo de Toni Salón Barbería">
+</div></header>
+
+<style>
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.cat{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:26px 24px}
+.cat h3{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.cat svg{color:var(--gold)}
+.row{display:flex;align-items:baseline;gap:10px;padding:8px 0}
+.row span{font-family:"Playfair Display",serif;font-style:italic;font-size:18px}
+.row i{flex:1;border-bottom:2px dotted rgba(217,174,90,.5);transform:translateY(-5px)}
+.row b{color:var(--gold2);white-space:nowrap;font-variant-numeric:tabular-nums;font-size:18px}
+.note{text-align:center;color:var(--mute);font-size:14px;margin-top:20px}
+@media(max-width:860px){.cats{grid-template-columns:1fr;max-width:560px;margin:0 auto}}
+</style>
+<section class="band alt" id="servicios"><div class="wrap">
+  <div class="head"><div class="script" data-t="p0">Nuestros servicios</div><h2 data-t="p1">Servicios y precios</h2></div>
+  <div class="cats" id="cats"></div>
+  <p class="note" data-t="p2">Precios con IVA incluido · Precio especial para la tercera edad</p>
+</div></section>
+
+<style>
+.gal{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.gal figure{margin:0;position:relative;overflow:hidden;border-radius:8px;background:var(--panel);aspect-ratio:4/5}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;inset:auto 0 0;padding:32px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:15px}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.feat div{border-top:2px solid var(--gold);padding-top:14px}
+.feat b{display:block;font:700 19px "Playfair Display",serif;color:var(--gold2);margin-bottom:4px}
+.feat p{margin:0;color:var(--mute);font-size:16px}
+@media(max-width:760px){.gal{grid-template-columns:1fr 1fr}.gal figure:first-child{grid-column:1/-1;aspect-ratio:4/3}.feat{grid-template-columns:1fr}}
+</style>
+<section class="band" id="salon"><div class="wrap">
+  <div class="head"><div class="script" data-t="s0">Un sitio con encanto</div><h2 data-t="n2">El salón</h2></div>
+  <div class="gal">
+    <figure><img src="img/corte.jpg" alt="Toni cortando el pelo a un cliente" loading="lazy"><figcaption data-t="s3">Degradado con tijera y acabado a mano</figcaption></figure>
+    <figure><img src="img/arcade.jpg" alt="Sillón de barbero antiguo y máquina recreativa" loading="lazy"><figcaption data-t="s2">Sillón clásico y recreativa para la espera</figcaption></figure>
+    <figure><img src="img/salon.jpg" alt="Interior del salón con espejos y azulejos" loading="lazy" style="object-position:30% center"><figcaption data-t="s4">Nuestro salón</figcaption></figure>
+  </div>
+  <div class="feat">
+    <div><b data-t="f1t">Trato cercano</b><p data-t="f1">Te atendemos con calma y como en casa.</p></div>
+    <div><b data-t="f2t">Barbería clásica</b><p data-t="f2">Tijera, navaja y toalla caliente.</p></div>
+    <div><b data-t="f3t">Para toda la familia</b><p data-t="f3">Máquina recreativa para que los peques esperen a gusto.</p></div>
+  </div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:clamp(22px,4vw,36px)}
+.hours{display:grid;grid-template-columns:auto 1fr;gap:12px 24px;margin:0;font-size:18px}
+.hours dt{font-weight:700}.hours dd{margin:0;color:var(--gold2);white-space:nowrap;text-align:right}.hours .off{color:var(--mute)}
+.addr{font-size:19px;margin:0 0 20px}
+.contact{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:8px}
+.contact span{color:var(--mute);display:inline-block;min-width:6.5em}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+</style>
+<section class="band alt" id="visitanos"><div class="wrap">
+  <div class="head"><div class="script" data-t="v0">Te esperamos</div><h2 data-t="v1">Visítanos</h2></div>
+  <div class="two">
+    <div class="card">
+      <h3 data-t="v2">Horario</h3>
+      <dl class="hours">
+        <dt data-t="d1">Lunes a viernes</dt><dd>9:15 – 13:00<br>16:15 – 20:00</dd>
+        <dt data-t="d2">Sábados</dt><dd>9:15 – 13:30</dd>
+        <dt data-t="d3">Domingos</dt><dd class="off" data-t="d4">Cerrado</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h3 data-t="v3">Dirección y contacto</h3>
+      <p class="addr">Carrer de Francesc Pi i Margall, 28<br>07007 Palma, Illes Balears</p>
+      <ul class="contact">
+        <li><span>WhatsApp</span><a href="https://wa.me/34653648644" target="_blank" rel="noopener">653 648 644</a></li>
+        <li><span data-t="tel">Teléfono</span><a href="tel:+34871963324">871 963 324</a></li>
+      </ul>
+      <a class="btn ghost" href="https://maps.google.com/maps/place//data=!4m2!3m1!1s0x129793af054c46ef:0xf044ba86bc3f4475?hl=es" target="_blank" rel="noopener" data-t="u1">Cómo llegar</a>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.rev{text-align:center}
+.stars{font-size:clamp(36px,6vw,54px);color:var(--gold);letter-spacing:6px;line-height:1}
+.score{font:700 clamp(48px,8vw,80px)/1 "Playfair Display",serif;margin:8px 0}
+.rev p{color:var(--mute);max-width:36em;margin:0 auto 24px}.rev .cta{justify-content:center}
+</style>
+<section class="band rev" id="opiniones"><div class="wrap">
+  <div class="head"><div class="script" data-t="r0">Lo que dicen nuestros clientes</div><h2 data-t="n4">Opiniones</h2></div>
+  <div class="stars" aria-hidden="true">★★★★★</div>
+  <div class="score">5,0</div>
+  <p data-t="r1">Valoración media en Google. Gracias a todos los que confiáis en nosotros: lee sus opiniones o deja la tuya.</p>
+  <div class="cta"><a class="btn ghost" href="https://share.google/cTWQ12abUV5kHjYiy" target="_blank" rel="noopener" data-t="r2">Ver reseñas en Google</a></div>
+</div></section>
+
+<style>
+.book{background:linear-gradient(135deg,#2c1b10,#3a2416 60%,#2c1b10);text-align:center}
+.book p{color:var(--ink);opacity:.85;max-width:34em;margin:0 auto 24px}.book .cta{justify-content:center}
+footer{background:#000;padding:44px max(5vw,16px) 100px;color:var(--mute);font-size:15px}
+footer .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:1180px;margin:0 auto}
+footer b{display:block;color:var(--gold);font:700 17px "Playfair Display",serif;margin-bottom:6px}
+footer a{color:var(--ink);text-decoration:none}
+footer .cp{text-align:center;margin-top:32px;font-size:13px}
+@media(max-width:700px){footer .cols{grid-template-columns:1fr}}
+.float{position:fixed;right:16px;bottom:16px;z-index:9;width:58px;height:58px;border-radius:50%;background:var(--wa);color:#062b14;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+</style>
+<section class="band book" id="reservar"><div class="wrap">
+  <div class="head"><div class="script" data-t="b0">Sin esperas</div><h2 data-t="b1">Pide tu cita</h2></div>
+  <p data-t="b2">Escríbenos por WhatsApp con el servicio y el día que prefieres, y te confirmamos la hora.</p>
+  <div class="cta">
+    <a class="btn wa" href="https://wa.me/34653648644" target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true"><use href="#wa"/></svg>WhatsApp 653 648 644</a>
+    <a class="btn ghost" href="tel:+34871963324"><span data-t="tel">Teléfono</span>&nbsp;871 963 324</a>
+  </div>
+</div></section>
+<footer>
+  <div class="cols">
+    <div><b>Toni Salón Barbería</b>Carrer de Francesc Pi i Margall, 28<br>07007 Palma</div>
+    <div><b data-t="v2">Horario</b><span data-t="fh">L–V 9:15–13:00 y 16:15–20:00<br>Sábados 9:15–13:30</span></div>
+    <div><b data-t="fc">Contacto</b>WhatsApp <a href="https://wa.me/34653648644" target="_blank" rel="noopener">653 648 644</a><br><span data-t="tel">Teléfono</span> <a href="tel:+34871963324">871 963 324</a></div>
+  </div>
+  <div class="cp">© Toni Salón Barbería · Palma</div>
+</footer>
+<a class="float" href="https://wa.me/34653648644" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="30" height="30"><use href="#wa"/></svg></a>
+
+<script>
+{
+const C=[
+ {i:'<path d="M6 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm0 10a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm2.1-6.2L20 18M8.1 16.2 20 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',es:"Cabello",en:"Hair",r:[["Cortar","Haircut",11],["3ª edad","Seniors' haircut",9],["Lavar","Hair wash",4]]},
+ {i:'<path d="M4 15 15 4l3 3-11 11H4v-3Zm9-9 3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',es:"Afeitado y barba",en:"Shave & beard",r:[["Afeitar","Shave",11],["Rasurar barba","Beard shave",2],["Repasar barba","Beard trim",5],["Afeitar y barba","Shave & beard",11]]},
+ {i:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z" fill="none" stroke="currentColor" stroke-width="1.8"/>',es:"Color y tratamientos",en:"Colour & treatments",r:[["Tinte","Hair colour",20],["Mechas","Highlights",15],["Alisar","Straightening",10]]}
+];
+const EN={n1:"Services",n2:"The salon",n3:"Hours & location",n4:"Reviews",n5:"Book",h0:"Welcome to",
+h1:"A classic barbershop in Palma. Haircuts, straight-razor shaves and beard grooming with the same friendly touch as always, in a salon with old-school soul.",
+h2:"Book on WhatsApp",h3:"See prices",q1:"Haircut",q1v:"from €9",q2:"Today",
+p0:"Our services",p1:"Services & prices",p2:"VAT included · Special price for seniors",
+s0:"A place with charm",s2:"Classic chair and arcade for the wait",s3:"Scissor fade, finished by hand",s4:"Our salon",
+f1t:"Friendly service",f1:"We take our time and make you feel at home.",f2t:"Classic barbering",f2:"Scissors, straight razor and hot towel.",f3t:"For the whole family",f3:"An arcade machine keeps the kids happy while they wait.",
+v0:"We look forward to seeing you",v1:"Visit us",v2:"Opening hours",v3:"Address & contact",d1:"Monday to Friday",d2:"Saturday",d3:"Sunday",d4:"Closed",tel:"Phone",u1:"Get directions",
+r0:"What our customers say",r1:"Average rating on Google. Thank you to everyone who trusts us: read their reviews or leave your own.",r2:"See reviews on Google",
+b0:"No waiting",b1:"Book your appointment",b2:"Send us a WhatsApp with the service and the day you prefer, and we’ll confirm the time.",
+fh:"Mon–Fri 9:15–13:00 & 16:15–20:00<br>Saturday 9:15–13:30",fc:"Contact",
+op:"Abierto ahora",cl:"Closed now",opE:"Open now",wa:"Hi Toni, I’d like to book an appointment"};
+const ES={cl:"Cerrado ahora",opE:"Abierto ahora",wa:"Hola Toni, quiero pedir cita"};
+const nodes=[...document.querySelectorAll('[data-t]')];
+nodes.forEach(n=>{ES[n.dataset.t]??=n.innerHTML});
+let isOpen=null;
+try{
+  const t=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Madrid'}));
+  const d=t.getDay(),m=t.getHours()*60+t.getMinutes();
+  const S=d>=1&&d<=5?[[555,780],[975,1200]]:d===6?[[555,810]]:[];
+  isOpen=S.some(([a,b])=>m>=a&&m<b);
+}catch(e){}
+function setLang(l){
+  const D=l==='en'?EN:ES;
+  document.documentElement.lang=l;
+  nodes.forEach(n=>{n.innerHTML=D[n.dataset.t]});
+  document.getElementById('cats').innerHTML=C.map(c=>`<div class="cat"><h3><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">${c.i}</svg>${c[l]}</h3>${c.r.map(r=>`<div class="row"><span>${l==='en'?r[1]:r[0]}</span><i></i><b>${r[2]} €</b></div>`).join('')}</div>`).join('');
+  document.querySelectorAll('a[href^="https://wa.me"]').forEach(a=>{a.href='https://wa.me/34653648644?text='+encodeURIComponent(D.wa)});
+  document.querySelectorAll('.sw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+  if(isOpen!==null)document.getElementById('now').textContent=isOpen?D.opE:D.cl;
+  document.title=l==='en'?'Toni Barbershop · Palma':'Toni Salón Barbería';
+  try{localStorage.setItem('lang',l)}catch(e){}
+}
+document.querySelectorAll('.sw button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+let start='es';
+try{start=localStorage.getItem('lang')||((navigator.language||'es').toLowerCase().startsWith('es')?'es':'en')}catch(e){}
+if(location.hash==='#en')start='en';
+setLang(start==='en'?'en':'es');
+}
+</script>
+</body>
+</html>
