@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Barber Shop Osman · Barbería en Palma</title>
+<meta name="description" content="Barber Shop Osman, barbería en Carrer Josep Darder 6, Palma. Corte 12 €, corte y barba 18 €. Lunes a sábado 9:00–21:00. Reserva por WhatsApp.">
+<meta property="og:title" content="Barber Shop Osman · Palma">
+<meta property="og:description" content="Tu corte y tu barba, al detalle. Reserva por WhatsApp.">
+<meta property="og:image" content="logo.webp">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" type="image/webp" href="logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0b;--panel:#110f0b;--field:#15120d;--line:#2a2418;--line2:#3a3122;--gold:#e0b55a;--text:#f2ede4;--muted:#cfc7b8;--dim:#a39b8c;--wa:#25d366}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.5}
+a{color:var(--gold)}
+img{display:block;max-width:100%}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.sec{padding:72px 0}
+.alt{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.eyebrow{margin:0;font-family:Oswald,sans-serif;letter-spacing:4px;color:var(--gold);font-size:14px}
+.head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;margin-bottom:32px}
+h1,h2,h3{font-family:Oswald,sans-serif;text-transform:uppercase;margin:0}
+h2{font-size:clamp(32px,5vw,44px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:600;font-size:17px;padding:15px 26px;border-radius:999px;min-height:48px;border:0;cursor:pointer;font-family:inherit}
+.btn:hover{filter:brightness(1.08)}
+.btn-wa{background:var(--wa);color:#0b0b0b}
+.btn-gold{background:var(--gold);color:#111}
+.btn-line{border:1px solid var(--gold);color:var(--gold);background:none}
+header{position:sticky;top:0;z-index:10;background:rgba(11,11,11,.96);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 20px;max-width:1100px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-family:Oswald,sans-serif;font-weight:600;font-size:18px;letter-spacing:2px}
+.links{display:flex;gap:26px;font-size:15px}
+.links a{color:var(--muted);text-decoration:none}
+.links a:hover{color:var(--gold)}
+.right{display:flex;align-items:center;gap:10px}
+.lang{display:flex;border:1px solid var(--line2);border-radius:999px;padding:3px}
+.lang button{border:0;cursor:pointer;font:600 14px Inter,sans-serif;min-width:44px;min-height:38px;border-radius:999px;background:none;color:var(--muted)}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#111}
+.hero{padding:56px 0 40px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px}
+.hero h1{font-weight:700;font-size:clamp(38px,6vw,64px);line-height:1.05}
+.script{font-family:"Great Vibes",cursive;text-transform:none;font-weight:400;color:var(--gold);font-size:1.2em}
+.status{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;font-size:15px;font-weight:600}
+.status::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.is-open{background:#123322;color:#6ee69a}
+.is-closed{background:#3a1416;color:#ff9a9e}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.info{flex:1 1 220px;text-decoration:none;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:4px}
+.info b{font-size:13px;letter-spacing:2px;color:var(--gold)}
+.pole{height:6px;background:repeating-linear-gradient(135deg,#c8202f 0 16px,#f2ede4 16px 32px,#1f4fbf 32px 48px,#f2ede4 48px 64px)}
+.card{flex:1 1 300px;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px 26px}
+.card h3{font-size:20px;letter-spacing:2px;color:var(--gold);margin-bottom:8px}
+.price{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #221d14;font-size:17px}
+.price:last-child{border-bottom:0}
+.price strong,.svc strong{font-family:Oswald,sans-serif;font-size:20px}
+form{max-width:760px;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:22px;color-scheme:dark}
+.field{display:flex;flex-direction:column;gap:8px;flex:1 1 220px}
+label.l,legend{font-size:15px;font-weight:600}
+input[type=text],input[type=date],select,textarea{background:var(--field);border:1px solid var(--line2);border-radius:10px;color:var(--text);font:16px Inter,sans-serif;padding:13px 16px;min-height:48px;width:100%}
+fieldset{border:0;margin:0;padding:0}
+legend{padding:0;margin-bottom:10px}
+.svc{flex:1 1 240px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;border-radius:12px;padding:12px 14px;min-height:48px;background:var(--field);border:1px solid var(--line2)}
+.svc:has(input:checked){background:#1c1810;border-color:var(--gold)}
+.svc span{display:flex;align-items:center;gap:10px}
+.svc input{width:20px;height:20px;accent-color:var(--gold);margin:0}
+.svc strong{color:var(--gold);font-size:18px}
+.total{text-align:right;color:var(--muted);margin-top:10px}
+.total strong{font-family:Oswald,sans-serif;font-size:20px;color:var(--text);margin-left:6px}
+.err{margin:0;background:#3a1416;color:#ffb3b6;border-radius:10px;padding:12px 16px}
+.week{max-width:640px;margin:0 auto;border:1px solid var(--line);border-radius:16px;background:var(--bg);overflow:hidden}
+.day{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid #221d14;font-size:17px}
+.day:last-child{border-bottom:0}
+.day.today{background:#1c1810}
+.tag{margin-left:8px;font-size:11px;letter-spacing:1px;color:#111;background:var(--gold);padding:3px 7px;border-radius:6px;vertical-align:middle}
+.badge{min-width:78px;text-align:center;padding:5px 10px;border-radius:999px;font-size:13px;font-weight:600}
+.hours{font-family:Oswald,sans-serif;font-size:18px;margin-right:12px}
+.gallery img{flex:1 1 320px;min-width:0;height:300px;object-fit:cover;border-radius:14px}
+.note{text-align:center;font-size:14px;color:var(--dim);margin:16px 0 0}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--dim);font-size:14px}
+.mbar{display:none}
+@media (max-width:760px){
+.links{display:none}
+.mbar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(11,11,11,.97);border-top:1px solid var(--line)}
+.mbar .btn{flex:1;font-size:16px;padding:12px}
+body{padding-bottom:84px}
+.brand span{display:none}
+form{padding:20px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+<a class="brand" href="#inicio"><img src="logo.webp" alt="Logo Barber Shop Osman" width="44" height="44"><span>OSMAN</span></a>
+<div class="links">
+<a href="#precios" data-i18n="navPrices">Precios</a>
+<a href="#reserva" data-i18n="navForm">Cita</a>
+<a href="#horario" data-i18n="navHours">Horario</a>
+<a href="#galeria" data-i18n="navGallery">Galería</a>
+<a href="#ubicacion" data-i18n="navLocation">Ubicación</a>
+</div>
+<div class="right">
+<div class="lang" role="group" aria-label="Idioma / Language">
+<button type="button" data-lang="es" aria-pressed="true">ES</button>
+<button type="button" data-lang="en" aria-pressed="false">EN</button>
+</div>
+<a class="btn btn-wa wa" href="https://wa.me/34640757428" target="_blank" rel="noopener" style="font-size:15px;padding:10px 18px" data-i18n="book">Reservar</a>
+</div>
+</nav>
+</header>
+
+<main>
+<section id="inicio" class="wrap hero">
+<img src="logo.webp" alt="Barber Shop Osman" width="260" height="260" style="max-width:70%;height:auto">
+<p class="eyebrow" data-i18n="tag">BARBERÍA EN PALMA · LLEVANT</p>
+<h1><span data-i18n="h1a">Tu corte y tu barba,</span> <span class="script" data-i18n="h1b">al detalle</span></h1>
+<span class="status" id="status1"></span>
+<div class="row" style="justify-content:center">
+<a class="btn btn-wa wa" href="https://wa.me/34640757428" target="_blank" rel="noopener"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/></svg><span data-i18n="bookWa">Reservar por WhatsApp</span></a>
+<a class="btn btn-line" href="#precios" data-i18n="seePrices">Ver precios</a>
+</div>
+<p style="margin:0;font-size:14px;color:var(--muted)"><span style="color:var(--gold)">★ 4,6</span> <span data-i18n="rating">en Google · 160 reseñas</span></p>
+</section>
+
+<div class="wrap" style="padding-bottom:56px">
+<div class="row">
+<a class="info" href="#ubicacion"><b data-i18n="lblAddress">DIRECCIÓN</b><span>Carrer Josep Darder, 6 · Palma</span></a>
+<a class="info" href="#horario"><b data-i18n="lblHours">HORARIO</b><span data-i18n="hoursShort">Lun–Sáb 9:00–21:00 · Dom cerrado</span></a>
+<a class="info wa" href="https://wa.me/34640757428" target="_blank" rel="noopener"><b>WHATSAPP</b><span>640 75 74 28</span></a>
+</div>
+</div>
+
+<div class="pole" aria-hidden="true"></div>
+
+<section id="precios" class="sec">
+<div class="wrap">
+<div class="head"><p class="eyebrow" data-i18n="s1">01 · PRECIOS</p><h2 data-i18n="s1t">Servicios</h2></div>
+<div class="row" style="gap:16px">
+<div class="card"><h3 data-i18n="catCuts">Cortes</h3>
+<div class="price"><span data-i18n="svc1">Corte de pelo</span><strong>12 €</strong></div>
+<div class="price"><span data-i18n="svc2">Corte de pelo y barba</span><strong>18 €</strong></div>
+<div class="price"><span data-i18n="svc3">Corte para niños</span><strong>10 €</strong></div>
+</div>
+<div class="card"><h3 data-i18n="catBeard">Barba y cejas</h3>
+<div class="price"><span data-i18n="svc4">Afeitar o arreglar barba</span><strong>8 €</strong></div>
+<div class="price"><span data-i18n="svc5">Cejas con navaja</span><strong>3 €</strong></div>
+<div class="price"><span data-i18n="svc6">Cejas con hilo</span><strong>5 €</strong></div>
+</div>
+<div class="card"><h3 data-i18n="catColor">Color y lavado</h3>
+<div class="price"><span data-i18n="svc7">Mechas rubias</span><strong>15 €</strong></div>
+<div class="price"><span data-i18n="svc8">Lavar el pelo y peinar</span><strong>3 €</strong></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="reserva" class="sec alt">
+<div class="wrap">
+<div class="head"><p class="eyebrow" data-i18n="sF">02 · RESERVA</p><h2 data-i18n="sFt">Pide tu cita</h2><p style="margin:0;color:var(--muted)" data-i18n="fIntro">Rellena el formulario y se abrirá WhatsApp con tu mensaje listo para enviar.</p></div>
+<form id="form" novalidate>
+<div class="field"><label class="l" for="f-name" data-i18n="fName">Tu nombre</label><input id="f-name" type="text" autocomplete="name" data-i18n-ph="fNamePh" placeholder="Nombre y apellido"></div>
+<fieldset>
+<legend data-i18n="fServices">Servicios</legend>
+<div class="row" id="svcs"></div>
+<div class="total"><span data-i18n="fTotal">Total aproximado</span>:<strong id="total">0 €</strong></div>
+</fieldset>
+<div class="row" style="gap:16px">
+<div class="field"><label class="l" for="f-date" data-i18n="fDate">Día</label><input id="f-date" type="date"></div>
+<div class="field"><label class="l" for="f-time" data-i18n="fTime">Hora</label><select id="f-time"></select></div>
+</div>
+<div class="field"><label class="l" for="f-notes" data-i18n="fNotes">Comentarios (opcional)</label><textarea id="f-notes" rows="3" data-i18n-ph="fNotesPh" placeholder="Por ejemplo: degradado bajo, con raya…"></textarea></div>
+<p class="err" id="err" role="alert" hidden></p>
+<button class="btn btn-wa" type="submit" style="font-size:18px;min-height:56px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/></svg><span data-i18n="fSend">Enviar por WhatsApp</span></button>
+<p class="note" style="margin:0" data-i18n="fHint">Te confirmaremos la cita por WhatsApp.</p>
+</form>
+</div>
+</section>
+
+<section id="horario" class="sec">
+<div class="wrap">
+<div class="head"><p class="eyebrow" data-i18n="s2">03 · HORARIO</p><h2 data-i18n="s2t">Abierto y cerrado</h2><span class="status" id="status2"></span></div>
+<div class="week" id="week"></div>
+<p class="note" data-i18n="holiday">En festivos el horario puede cambiar: confírmalo por WhatsApp.</p>
+</div>
+</section>
+
+<section id="galeria" class="sec alt">
+<div class="wrap">
+<div class="head"><p class="eyebrow" data-i18n="s3">04 · GALERÍA</p><h2 data-i18n="s3t">Nuestra barbería</h2></div>
+<div class="row gallery">
+<img src="interior.webp" alt="Interior de la barbería" loading="lazy">
+<img src="degradado.webp" alt="Corte degradado con raya" loading="lazy">
+<img src="afeitado.webp" alt="Afeitado con vapor y espuma" loading="lazy" style="object-position:center 30%">
+</div>
+</div>
+</section>
+
+<section id="ubicacion" class="sec">
+<div class="wrap">
+<div class="head"><p class="eyebrow" data-i18n="s4">05 · UBICACIÓN</p><h2 data-i18n="s4t">Dónde estamos</h2></div>
+<div class="row" style="gap:32px;align-items:center">
+<img src="fachada.webp" alt="Fachada de Barber Shop Osman" loading="lazy" style="flex:1 1 340px;min-width:0;height:300px;object-fit:cover;border-radius:16px">
+<div style="flex:1 1 300px;display:flex;flex-direction:column;gap:18px">
+<p style="margin:0;font-size:22px">Carrer Josep Darder, 6<br>Llevant, 07008 Palma<br>Illes Balears</p>
+<div class="row">
+<a class="btn btn-gold" href="https://maps.google.com/maps/place//data=!4m2!3m1!1s0x129793fe061f6549:0x5553b94b13f564d3?entry=s&hl=es" target="_blank" rel="noopener" data-i18n="directions">Cómo llegar</a>
+<a class="btn btn-wa wa" href="https://wa.me/34640757428" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap row" style="justify-content:space-between;align-items:center">
+<span>© 2026 Barber Shop Osman · Palma</span>
+<span>Carrer Josep Darder, 6 · <a class="wa" href="https://wa.me/34640757428" target="_blank" rel="noopener">WhatsApp 640 75 74 28</a></span>
+</div>
+</footer>
+
+<div class="mbar">
+<a class="btn btn-wa wa" href="https://wa.me/34640757428" target="_blank" rel="noopener" data-i18n="bookWa">Reservar por WhatsApp</a>
+<a class="btn btn-line" href="#reserva" data-i18n="navForm">Cita</a>
+</div>
+
+<script>
+(function () {
+var PHONE = '34640757428';
+var PRICES = [12, 18, 10, 8, 3, 5, 15, 3];
+var T = {
+es: { navPrices:'Precios', navForm:'Cita', navHours:'Horario', navGallery:'Galería', navLocation:'Ubicación', book:'Reservar', tag:'BARBERÍA EN PALMA · LLEVANT', h1a:'Tu corte y tu barba,', h1b:'al detalle', bookWa:'Reservar por WhatsApp', seePrices:'Ver precios', rating:'en Google · 160 reseñas', lblAddress:'DIRECCIÓN', lblHours:'HORARIO', hoursShort:'Lun–Sáb 9:00–21:00 · Dom cerrado', s1:'01 · PRECIOS', s1t:'Servicios', catCuts:'Cortes', svc1:'Corte de pelo', svc2:'Corte de pelo y barba', svc3:'Corte para niños', catBeard:'Barba y cejas', svc4:'Afeitar o arreglar barba', svc5:'Cejas con navaja', svc6:'Cejas con hilo', catColor:'Color y lavado', svc7:'Mechas rubias', svc8:'Lavar el pelo y peinar', sF:'02 · RESERVA', sFt:'Pide tu cita', fIntro:'Rellena el formulario y se abrirá WhatsApp con tu mensaje listo para enviar.', fName:'Tu nombre', fNamePh:'Nombre y apellido', fServices:'Servicios', fTotal:'Total aproximado', fDate:'Día', fTime:'Hora', fTimePh:'Elige una hora', fNotes:'Comentarios (opcional)', fNotesPh:'Por ejemplo: degradado bajo, con raya…', fSend:'Enviar por WhatsApp', fHint:'Te confirmaremos la cita por WhatsApp.', errName:'Escribe tu nombre.', errSvc:'Elige al menos un servicio.', errDate:'Elige un día.', errSunday:'Los domingos está cerrado. Elige otro día.', errTime:'Elige una hora.', s2:'03 · HORARIO', s2t:'Abierto y cerrado', today:'HOY', holiday:'En festivos el horario puede cambiar: confírmalo por WhatsApp.', s3:'04 · GALERÍA', s3t:'Nuestra barbería', s4:'05 · UBICACIÓN', s4t:'Dónde estamos', directions:'Cómo llegar', open:'Abierto', closed:'Cerrado', nowOpen:'Abierto ahora · cierra a las 21:00', nowToday:'Cerrado ahora · abre hoy a las 9:00', nowMon:'Cerrado ahora · abre el lunes a las 9:00', nowTomorrow:'Cerrado ahora · abre mañana a las 9:00', days:['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'], wa:'Hola, quiero reservar cita', mHello:'Hola, quiero reservar cita en Barber Shop Osman.', mName:'Nombre', mSvc:'Servicios', mDay:'Día', mTime:'Hora', mNotes:'Comentarios', mTotal:'total' },
+en: { navPrices:'Prices', navForm:'Book', navHours:'Hours', navGallery:'Gallery', navLocation:'Location', book:'Book', tag:'BARBERSHOP IN PALMA · LLEVANT', h1a:'Your cut and your beard,', h1b:'done right', bookWa:'Book on WhatsApp', seePrices:'See prices', rating:'on Google · 160 reviews', lblAddress:'ADDRESS', lblHours:'OPENING HOURS', hoursShort:'Mon–Sat 9:00–21:00 · Sun closed', s1:'01 · PRICES', s1t:'Services', catCuts:'Haircuts', svc1:'Haircut', svc2:'Haircut and beard', svc3:'Kids haircut', catBeard:'Beard and eyebrows', svc4:'Beard shave or trim', svc5:'Eyebrows with razor', svc6:'Eyebrow threading', catColor:'Colour and wash', svc7:'Blonde highlights', svc8:'Hair wash and styling', sF:'02 · BOOKING', sFt:'Book your appointment', fIntro:'Fill in the form and WhatsApp will open with your message ready to send.', fName:'Your name', fNamePh:'First and last name', fServices:'Services', fTotal:'Approximate total', fDate:'Day', fTime:'Time', fTimePh:'Choose a time', fNotes:'Comments (optional)', fNotesPh:'For example: low fade, with a part…', fSend:'Send on WhatsApp', fHint:'We will confirm your appointment on WhatsApp.', errName:'Please enter your name.', errSvc:'Choose at least one service.', errDate:'Choose a day.', errSunday:'We are closed on Sundays. Please choose another day.', errTime:'Choose a time.', s2:'03 · HOURS', s2t:'Open and closed', today:'TODAY', holiday:'Hours may change on public holidays: check with us on WhatsApp.', s3:'04 · GALLERY', s3t:'Our barbershop', s4:'05 · LOCATION', s4t:'Find us', directions:'Get directions', open:'Open', closed:'Closed', nowOpen:'Open now · closes at 21:00', nowToday:'Closed now · opens today at 9:00', nowMon:'Closed now · opens Monday at 9:00', nowTomorrow:'Closed now · opens tomorrow at 9:00', days:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], wa:"Hello, I'd like to book an appointment", mHello:'Hello, I would like to book an appointment at Barber Shop Osman.', mName:'Name', mSvc:'Services', mDay:'Day', mTime:'Time', mNotes:'Comments', mTotal:'total' }
+};
+var lang = 'es';
+try { var saved = localStorage.getItem('osman-lang'); if (saved === 'en' || saved === 'es') lang = saved; else if ((navigator.language || '').slice(0, 2) !== 'es') lang = 'en'; } catch (e) {}
+var $ = function (id) { return document.getElementById(id); };
+
+function madridNow() {
+  var wd = 1, mins = 600, iso = '';
+  try {
+    var p = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Madrid', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+    var g = function (t) { for (var i = 0; i < p.length; i++) if (p[i].type === t) return p[i].value; };
+    wd = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday'));
+    mins = parseInt(g('hour'), 10) * 60 + parseInt(g('minute'), 10);
+    iso = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  } catch (e) {}
+  return { wd: wd, mins: mins, iso: iso };
+}
+
+// build services checkboxes
+var svcBox = $('svcs');
+PRICES.forEach(function (p, i) {
+  var l = document.createElement('label'); l.className = 'svc';
+  l.innerHTML = '<span><input type="checkbox" value="' + i + '"><em style="font-style:normal" data-i18n="svc' + (i + 1) + '"></em></span><strong>' + p + ' €</strong>';
+  svcBox.appendChild(l);
+});
+svcBox.addEventListener('change', updateTotal);
+function chosen() { return Array.prototype.slice.call(svcBox.querySelectorAll('input:checked')).map(function (c) { return +c.value; }); }
+function updateTotal() { $('total').textContent = chosen().reduce(function (a, i) { return a + PRICES[i]; }, 0) + ' €'; }
+
+// time slots
+function buildSlots() {
+  var sel = $('f-time'), cur = sel.value, t = T[lang];
+  sel.innerHTML = '<option value="">' + t.fTimePh + '</option>';
+  for (var m = 540; m < 1260; m += 30) {
+    var v = Math.floor(m / 60) + ':' + (m % 60 ? '30' : '00');
+    var o = document.createElement('option'); o.value = v; o.textContent = v; sel.appendChild(o);
+  }
+  sel.value = cur;
+}
+
+function renderStatus() {
+  var n = madridNow(), t = T[lang], openDay = n.wd !== 0, isOpen = openDay && n.mins >= 540 && n.mins < 1260, txt;
+  if (isOpen) txt = t.nowOpen; else if (openDay && n.mins < 540) txt = t.nowToday; else if (n.wd === 6) txt = t.nowMon; else txt = t.nowTomorrow;
+  ['status1', 'status2'].forEach(function (id) { var el = $(id); el.textContent = txt; el.className = 'status ' + (isOpen ? 'is-open' : 'is-closed'); });
+  var order = [1,2,3,4,5,6,0], html = '';
+  order.forEach(function (d, i) {
+    var open = d !== 0, today = d === n.wd;
+    html += '<div class="day' + (today ? ' today' : '') + '"><span>' + t.days[i] + (today ? '<span class="tag">' + t.today + '</span>' : '') + '</span><span><span class="hours">' + (open ? '9:00 – 21:00' : '—') + '</span><span class="badge ' + (open ? 'is-open' : 'is-closed') + '">' + (open ? t.open : t.closed) + '</span></span></div>';
+  });
+  $('week').innerHTML = html;
+  if (n.iso) $('f-date').min = n.iso;
+}
+
+function applyLang() {
+  var t = T[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(function (el) { var k = el.getAttribute('data-i18n'); if (t[k]) el.textContent = t[k]; });
+  document.querySelectorAll('[data-i18n-ph]').forEach(function (el) { el.placeholder = t[el.getAttribute('data-i18n-ph')]; });
+  document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false'); });
+  var link = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(t.wa);
+  document.querySelectorAll('a.wa').forEach(function (a) { a.href = link; });
+  buildSlots(); renderStatus();
+  if (!$('err').hidden) validate();
+}
+document.querySelectorAll('.lang button').forEach(function (b) {
+  b.addEventListener('click', function () { lang = b.getAttribute('data-lang'); try { localStorage.setItem('osman-lang', lang); } catch (e) {} applyLang(); });
+});
+
+function validate() {
+  var t = T[lang], name = $('f-name').value.trim(), date = $('f-date').value, time = $('f-time').value, err = '';
+  var sunday = false;
+  if (date) { var p = date.split('-').map(Number); sunday = new Date(p[0], p[1] - 1, p[2]).getDay() === 0; }
+  if (!name) err = t.errName; else if (!chosen().length) err = t.errSvc; else if (!date) err = t.errDate; else if (sunday) err = t.errSunday; else if (!time) err = t.errTime;
+  $('err').textContent = err; $('err').hidden = !err;
+  return !err;
+}
+
+$('form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  if (!validate()) return;
+  var t = T[lang], ids = chosen(), total = ids.reduce(function (a, i) { return a + PRICES[i]; }, 0);
+  var p = $('f-date').value.split('-').map(Number), dt = new Date(p[0], p[1] - 1, p[2]);
+  var lines = [t.mHello,
+    t.mName + ': ' + $('f-name').value.trim(),
+    t.mSvc + ': ' + ids.map(function (i) { return t['svc' + (i + 1)]; }).join(', ') + ' (' + t.mTotal + ' ' + total + ' €)',
+    t.mDay + ': ' + t.days[(dt.getDay() + 6) % 7] + ' ' + p[2] + '/' + p[1] + '/' + p[0],
+    t.mTime + ': ' + $('f-time').value];
+  var notes = $('f-notes').value.trim(); if (notes) lines.push(t.mNotes + ': ' + notes);
+  window.location.href = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(lines.join('\n'));
+});
+
+applyLang();
+setInterval(renderStatus, 60000);
+})();
+</script>
+</body>
+</html>
