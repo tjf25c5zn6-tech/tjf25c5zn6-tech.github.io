@@ -38,30 +38,40 @@ footer{text-align:center;color:var(--mut);font-size:.9rem;padding:34px 20px 10px
 #lb .x{top:calc(14px + env(safe-area-inset-top,0px));right:14px}#lb .p{left:10px;top:50%;margin-top:-24px}#lb .n{right:10px;top:50%;margin-top:-24px}
 #lb .c{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;color:var(--mut);font-size:.9rem}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.lang{display:flex;gap:6px;justify-content:center;margin:10px 0 0}.lang button{font:inherit;font-size:.8rem;color:var(--mut);background:transparent;border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}.lang button[aria-pressed=true]{color:#0b0b0b;background:#C9A24B;border-color:#C9A24B}
 </style>
 </head>
 <body>
 <header>
 <h1>Christian <span>barbero</span></h1>
-<p>Mis trabajos. Toca una foto o un vídeo para verlo en grande.</p>
+<p data-es="Mis trabajos. Toca una foto o un vídeo para verlo en grande." data-en="My work. Tap a photo or video to see it full size."></p>
+<div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-l="es" aria-pressed="true">ES</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
 </header>
 <div class="tabs" role="group" aria-label="Filtrar">
-<button type="button" data-f="all" aria-pressed="true">Todo</button>
-<button type="button" data-f="v" aria-pressed="false">Vídeos</button>
-<button type="button" data-f="f" aria-pressed="false">Fotos</button>
+<button type="button" data-f="all" aria-pressed="true" data-es="Todo" data-en="All">Todo</button>
+<button type="button" data-f="v" aria-pressed="false" data-es="Vídeos" data-en="Videos">Vídeos</button>
+<button type="button" data-f="f" aria-pressed="false" data-es="Fotos" data-en="Photos">Fotos</button>
 </div>
 <main><div class="grid" id="g"></div><p class="vacio" id="vacio">No hay nada en esta sección.</p></main>
-<div id="lb" role="dialog" aria-modal="true" aria-label="Visor"><button class="x" type="button" aria-label="Cerrar">✕</button><button class="p" type="button" aria-label="Anterior">‹</button><div class="box" id="box"></div><button class="n" type="button" aria-label="Siguiente">›</button><div class="c" id="cnt"></div></div>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Visor"><button class="x" type="button" data-al-es="Cerrar" data-al-en="Close" aria-label="Cerrar">✕</button><button class="p" type="button" data-al-es="Anterior" data-al-en="Previous" aria-label="Anterior">‹</button><div class="box" id="box"></div><button class="n" type="button" data-al-es="Siguiente" data-al-en="Next" aria-label="Siguiente">›</button><div class="c" id="cnt"></div></div>
 <script>
 /* GALERÍA: para añadir algo nuevo, se agrega una línea aquí y su archivo. t = v (vídeo) o f (foto) */
 var ITEMS=[["f","f11"],["v","v11"],["v","v10"],["v","v01"],["f","f01"],["v","v02"],["f","f02"],["v","v03"],["f","f03"],["v","v04"],["f","f04"],["v","v05"],["f","f05"],["v","v06"],["f","f06"],["v","v07"],["f","f07"],["v","v08"],["f","f08"],["v","v09"],["f","f09"],["f","f10"]];
+var LANG=(function(){try{var s=localStorage.getItem("lang");if(s)return s}catch(e){}return (navigator.language||"es").slice(0,2)==="es"?"es":"en"})();
+function setLang(l){LANG=l;try{localStorage.setItem("lang",l)}catch(e){}
+document.documentElement.lang=l;
+document.querySelectorAll("[data-es]").forEach(function(e){e.textContent=e.getAttribute("data-"+l)});
+document.querySelectorAll("[data-al-es]").forEach(function(e){e.setAttribute("aria-label",e.getAttribute("data-al-"+l))});
+document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-l")===l)});
+document.title=l==="en"?"Christian · Barber | My cuts":"Christian · Barbero | Mis cortes";
+if(typeof draw==="function"&&g)draw()}
 var g=document.getElementById("g"),lb=document.getElementById("lb"),box=document.getElementById("box"),cnt=document.getElementById("cnt"),cur=[],pos=0,filter="all";
 function full(it){return it[0]==="v"?"vid/"+it[1]+".mp4":"img/"+it[1]+".jpg"}
 function draw(){
   cur=ITEMS.filter(function(i){return filter==="all"||i[0]===filter});
   g.innerHTML="";
   cur.forEach(function(it,k){
-    var b=document.createElement("button");b.type="button";b.className="it";b.setAttribute("aria-label",(it[0]==="v"?"Ver vídeo ":"Ver foto ")+(k+1));
+    var b=document.createElement("button");b.type="button";b.className="it";b.setAttribute("aria-label",(it[0]==="v"?(LANG==="en"?"Watch video ":"Ver vídeo "):(LANG==="en"?"View photo ":"Ver foto "))+(k+1));
     b.innerHTML='<img loading="lazy" decoding="async" alt="Corte de barbería" src="thumb/'+it[1]+'.jpg">'+(it[0]==="v"?'<span class="play"></span>':"");
     b.onclick=function(){open(k)};g.appendChild(b);
   });
@@ -83,6 +93,7 @@ var sx=0;lb.addEventListener("touchstart",function(e){sx=e.touches[0].clientX},{
 lb.addEventListener("touchend",function(e){var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>60&&e.target.tagName!=="VIDEO")go(d<0?1:-1)},{passive:true});
 document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){filter=b.dataset.f;document.querySelectorAll(".tabs button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});draw()}});
 draw();
+document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){setLang(b.getAttribute("data-l"))})});setLang(LANG);
 </script>
 </body>
 </html>
