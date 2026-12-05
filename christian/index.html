@@ -54,7 +54,7 @@ footer{text-align:center;color:var(--mut);font-size:.9rem;padding:34px 20px 10px
 <div id="lb" role="dialog" aria-modal="true" aria-label="Visor"><button class="x" type="button" aria-label="Cerrar">✕</button><button class="p" type="button" aria-label="Anterior">‹</button><div class="box" id="box"></div><button class="n" type="button" aria-label="Siguiente">›</button><div class="c" id="cnt"></div></div>
 <script>
 /* GALERÍA: para añadir algo nuevo, se agrega una línea aquí y su archivo. t = v (vídeo) o f (foto) */
-var ITEMS=[["v","v11"],["v","v10"],["v","v01"],["f","f01"],["v","v02"],["f","f02"],["v","v03"],["f","f03"],["v","v04"],["f","f04"],["v","v05"],["f","f05"],["v","v06"],["f","f06"],["v","v07"],["f","f07"],["v","v08"],["f","f08"],["v","v09"],["f","f09"],["f","f10"]];
+var ITEMS=[["f","f11"],["v","v11"],["v","v10"],["v","v01"],["f","f01"],["v","v02"],["f","f02"],["v","v03"],["f","f03"],["v","v04"],["f","f04"],["v","v05"],["f","f05"],["v","v06"],["f","f06"],["v","v07"],["f","f07"],["v","v08"],["f","f08"],["v","v09"],["f","f09"],["f","f10"]];
 var g=document.getElementById("g"),lb=document.getElementById("lb"),box=document.getElementById("box"),cnt=document.getElementById("cnt"),cur=[],pos=0,filter="all";
 function full(it){return it[0]==="v"?"vid/"+it[1]+".mp4":"img/"+it[1]+".jpg"}
 function draw(){
