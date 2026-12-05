@@ -58,8 +58,9 @@ h2{margin:0;font-family:'Playfair Display',serif;font-weight:800;font-size:clamp
 .row:last-child{border-bottom:0}
 .row span:first-child{font-size:18px;font-weight:600}.row span:last-child{font-size:20px;font-weight:700;color:#E2BF6A}
 .note{margin:0;font-size:15px;color:#A89F8A}
-.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.gal img{width:100%;height:clamp(180px,30vw,380px);object-fit:cover;border-radius:16px;display:block}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gal img,.gal video{width:100%;height:clamp(220px,32vw,420px);background:#121009;object-fit:cover;border-radius:16px;display:block}
 .form{background:#0A0A0A;border:1px solid #3A3220;border-radius:22px;padding:clamp(20px,4vw,40px);display:flex;flex-direction:column;gap:32px}
 .step{display:flex;flex-direction:column;gap:12px}
 .step h3{margin:0;display:flex;align-items:center;gap:12px;font-size:16px;font-weight:700;color:#FFF8E8}
@@ -155,6 +156,8 @@ footer .in{max-width:1200px;margin:0 auto;padding:28px 24px 32px;display:flex;fl
 <img src="corte.webp" data-i18n-alt="alt2" alt="Degradado con diseño lateral" loading="lazy">
 <img src="barbero1.webp" data-i18n-alt="alt3" alt="Barbero con cliente tras un fade" loading="lazy">
 <img src="barbero2.webp" data-i18n-alt="alt4" alt="Barbero y cliente en el sillón" loading="lazy">
+<img src="corte3.webp" data-i18n-alt="alt5" alt="Corte afro con perfilado en V en la nuca" loading="lazy">
+<video src="corte2.mp4" poster="corte2-poster.webp" autoplay muted loop playsinline controls preload="metadata" data-i18n-aria="alt6" aria-label="Vídeo de un corte afro terminado"></video>
 </div>
 </div>
 </section>
@@ -205,7 +208,7 @@ var T={
   everyDay:'Lunes a domingo',directions:'Cómo llegar',openNow:'Abierto ahora',closingSoon:'Cierra pronto',closesAt:'cierra a las 22:00',closedNow:'Cerrado',opensToday:'abre hoy a las 9:00',opensTomorrow:'abre mañana a las 9:00',
   h1a:'Tu corte,',h1b:'a otro nivel.',intro:'Degradados, diseños, barba y cejas con acabado de primera.',bookWa:'Reservar por WhatsApp',
   pricesSub:'Todos nuestros servicios y lo que cuestan.',groupCuts:'Cortes',groupExtras:'Barba y detalles',priceNote:'El precio final dentro de cada rango depende del tipo de corte y el diseño.',
-  gallerySub:'El local y algunos de nuestros trabajos.',alt1:'Interior de la barbería con techo de luces hexagonales',alt2:'Degradado con diseño lateral',alt3:'Barbero con cliente tras un fade',alt4:'Barbero y cliente en el sillón',
+  gallerySub:'El local y algunos de nuestros trabajos.',alt1:'Interior de la barbería con techo de luces hexagonales',alt2:'Degradado con diseño lateral',alt3:'Barbero con cliente tras un fade',alt4:'Barbero y cliente en el sillón',alt5:'Corte afro con perfilado en V en la nuca',alt6:'Vídeo de un corte afro terminado',
   formTitle:'Reserva tu cita',formIntro:'Elige el servicio y el barbero, rellena tus datos y pulsa el botón: se abrirá WhatsApp con tu mensaje listo para enviar.',
   step1:'Servicio',stepBarber:'Barbero',anyBarber:'Sin preferencia',step2:'Tus datos',name:'Nombre',namePh:'Tu nombre',date:'Día',time:'Hora',notes:'Comentarios (opcional)',notesPh:'Ej.: degradado bajo con diseño',
   send:'Enviar por WhatsApp',missing:'Elige servicio y barbero, y escribe tu nombre, día y hora.',
@@ -214,7 +217,7 @@ var T={
   everyDay:'Monday to Sunday',directions:'Get directions',openNow:'Open now',closingSoon:'Closing soon',closesAt:'closes at 22:00',closedNow:'Closed',opensToday:'opens today at 9:00',opensTomorrow:'opens tomorrow at 9:00',
   h1a:'Your cut,',h1b:'next level.',intro:'Fades, designs, beard and eyebrows with a premium finish.',bookWa:'Book on WhatsApp',
   pricesSub:'All our services and what they cost.',groupCuts:'Haircuts',groupExtras:'Beard & details',priceNote:'The final price within each range depends on the style and design.',
-  gallerySub:'Our shop and some of our work.',alt1:'Barbershop interior with hexagon light ceiling',alt2:'Fade with side design',alt3:'Barber with client after a fade',alt4:'Barber and client in the chair',
+  gallerySub:'Our shop and some of our work.',alt1:'Barbershop interior with hexagon light ceiling',alt2:'Fade with side design',alt3:'Barber with client after a fade',alt4:'Barber and client in the chair',alt5:'Afro cut with V-shaped neckline',alt6:'Video of a finished afro cut',
   formTitle:'Book your appointment',formIntro:'Pick a service and a barber, fill in your details and tap the button: WhatsApp opens with your message ready to send.',
   step1:'Service',stepBarber:'Barber',anyBarber:'No preference',step2:'Your details',name:'Name',namePh:'Your name',date:'Day',time:'Time',notes:'Comments (optional)',notesPh:'E.g. low fade with a design',
   send:'Send on WhatsApp',missing:'Pick a service and a barber, then enter your name, day and time.',
