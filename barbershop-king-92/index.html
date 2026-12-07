@@ -6,6 +6,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Barber Shop King 92 · Barbería en Palma</title>
 <meta name="description" content="Barber Shop King 92, barbería en Carrer de Pascual Ribot 16, Palma. Cortes, fades, barba, cejas, mechas y alisados. Reserva tu cita por WhatsApp.">
+<meta property="og:title" content="Barber Shop King 92 · Palma">
+<meta property="og:description" content="Barbería en Palma. Cortes, fades, barba y color. Abierto 7 días. Reserva por WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://tjf25c5zn6-tech.github.io/barbershop-king-92/img/fade.jpg">
+<meta name="theme-color" content="#0d0d0d">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BarberShop","name":"Barber Shop King 92",
+"address":{"@type":"PostalAddress","streetAddress":"Carrer de Pascual Ribot, 16","postalCode":"07011","addressLocality":"Palma","addressRegion":"Illes Balears","addressCountry":"ES"},
+"telephone":"+34631767255","priceRange":"2€–18€","sameAs":["https://www.instagram.com/barbershopking92/"],
+"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"76"},
+"openingHoursSpecification":[
+{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Thursday","Friday","Saturday"],"opens":"08:30","closes":"21:30"},
+{"@type":"OpeningHoursSpecification","dayOfWeek":"Wednesday","opens":"09:00","closes":"21:30"},
+{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"08:30","closes":"21:00"}]}
+</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bebas-neue@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
@@ -63,6 +78,47 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .stars{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.55);border:1px solid var(--line);padding:6px 14px;border-radius:999px;font-size:.9rem;margin-bottom:18px}
 .stars i{color:var(--gold2);font-style:normal;letter-spacing:2px}
 
+/* icons */
+.ic{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:10px;background:rgba(212,167,60,.12);color:var(--gold2);flex:none}
+.ic svg{width:21px;height:21px}
+.big-ic{width:46px;height:46px;margin-bottom:12px}
+/* burger */
+.burger{display:none;background:none;border:0;width:40px;height:40px;cursor:pointer;flex-direction:column;justify-content:center;gap:5px;align-items:center}
+.burger span{width:22px;height:2px;background:var(--txt);border-radius:2px;transition:.25s}
+.burger.x span:nth-child(1){transform:translateY(7px) rotate(45deg)}.burger.x span:nth-child(2){opacity:0}.burger.x span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mmenu{display:none;flex-direction:column;border-top:1px solid var(--line);padding:8px 20px 16px}
+.mmenu a{padding:13px 0;border-bottom:1px solid var(--line);text-decoration:none;font-family:"Bebas Neue",sans-serif;font-size:1.5rem;letter-spacing:.05em}
+.mmenu.on{display:flex}
+@media(max-width:760px){.burger{display:flex}}
+@media(min-width:761px){.mmenu{display:none!important}}
+/* about */
+.about{display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:center}
+@media(max-width:860px){.about{grid-template-columns:1fr;gap:30px}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.stats div{border-left:2px solid var(--gold);padding-left:14px}
+.stats b{display:block;font-family:"Bebas Neue",sans-serif;font-size:2.4rem;font-weight:400;color:var(--txt);line-height:1}
+.stats small{color:var(--mut);font-size:.8rem}
+.feats{display:grid;gap:12px}
+.feat{display:flex;gap:16px;align-items:flex-start;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.feat h3{font-size:1.45rem;margin-bottom:2px}
+.feat p{color:var(--mut);font-size:.9rem}
+/* steps */
+.steps{list-style:none;display:grid;gap:10px;margin-top:24px}
+.steps li{display:flex;align-items:center;gap:14px}
+.steps b{width:32px;height:32px;border-radius:50%;border:1px solid var(--gold);color:var(--gold2);display:grid;place-items:center;font-size:.85rem;flex:none}
+/* faq */
+.faqw{display:grid;grid-template-columns:1fr 1.6fr;gap:40px}
+@media(max-width:860px){.faqw{grid-template-columns:1fr;gap:10px}}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--gold);font-size:1.4rem;line-height:1;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--mut);margin-top:10px}
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
 /* infobar */
 .infobar{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .infobar .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
@@ -133,7 +189,7 @@ form .btn{width:100%;justify-content:center;padding:15px}
 .big-stars{color:var(--gold2);font-size:1.4rem;letter-spacing:3px}
 .themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
 .theme{padding:20px;background:var(--card);border:1px solid var(--line);border-radius:14px}
-.theme h3{font-size:1.4rem;color:var(--gold2);margin-bottom:6px}
+.theme h3{font-size:1.45rem;color:var(--txt);margin-bottom:6px}
 .theme p{color:var(--mut);font-size:.9rem}
 
 /* location */
@@ -167,13 +223,19 @@ footer a:hover{color:var(--txt)}
   <div class="wrap">
     <a class="brand" href="#inicio"><img src="img/logo.jpg" alt="Logo King 92"><b>King <em>92</em></b></a>
     <div class="navlinks">
+      <a href="#nosotros" data-i="navAbout">Nosotros</a>
       <a href="#precios" data-i="navPrices">Precios</a>
       <a href="#galeria" data-i="navGallery">Galería</a>
       <a href="#resenas" data-i="navReviews">Reseñas</a>
       <a href="#ubicacion" data-i="navLoc">Ubicación</a>
       <a class="btn btn-gold" href="#reservar" data-i="navBook">Reservar</a>
+      <button class="burger" id="burger" type="button" aria-label="Menú"><span></span><span></span><span></span></button>
       <button class="lang" id="langBtn" type="button" aria-label="Idioma / Language"><span data-l="es">ES</span><span data-l="en">EN</span></button>
     </div>
+  </div>
+  <div class="mmenu" id="mmenu">
+    <a href="#nosotros" data-i="navAbout">Nosotros</a><a href="#precios" data-i="navPrices">Precios</a><a href="#galeria" data-i="navGallery">Galería</a>
+    <a href="#resenas" data-i="navReviews">Reseñas</a><a href="#reservar" data-i="navBook">Reservar</a><a href="#faq" data-i="navFaq">Preguntas</a><a href="#ubicacion" data-i="navLoc">Ubicación</a>
   </div>
 </nav>
 
@@ -193,10 +255,31 @@ footer a:hover{color:var(--txt)}
 <div class="infobar">
   <div class="wrap">
     <div class="info"><span class="dot" id="openDot"></span><div><small data-i="ibHours">Horario de hoy</small><b id="todayHours"></b></div></div>
-    <a class="info" href="#ubicacion"><span>📍</span><div><small data-i="ibAddr">Dirección</small><b>C/ Pascual Ribot, 16 · Palma</b></div></a>
-    <a class="info" href="https://wa.me/34631767255" target="_blank" rel="noopener"><span>💬</span><div><small>WhatsApp</small><b>631 767 255</b></div></a>
+    <a class="info" href="#ubicacion"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><small data-i="ibAddr">Dirección</small><b>C/ Pascual Ribot, 16 · Palma</b></div></a>
+    <a class="info" href="https://wa.me/34631767255" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg></span><div><small>WhatsApp</small><b>631 767 255</b></div></a>
   </div>
 </div>
+
+<section id="nosotros">
+  <div class="wrap about">
+    <div>
+      <div class="eyebrow" data-i="abEy">Por qué King 92</div>
+      <h2 data-i="abH">Barbería <span>de barrio</span>, acabado de estudio</h2>
+      <p class="lead" data-i="abLead">Cortes clásicos y modernos, degradados, diseños con navaja, barba, color y alisados. Trabajamos sin prisas, con material esterilizado y productos profesionales, los siete días de la semana.</p>
+      <div class="stats">
+        <div><b>4,9★</b><small data-i="st1">Valoración en Google</small></div>
+        <div><b>76</b><small data-i="st2">Reseñas de clientes</small></div>
+        <div><b>7/7</b><small data-i="st3">Abierto todos los días</small></div>
+      </div>
+    </div>
+    <div class="feats">
+      <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></span><div><h3 data-i="f1h">Fades y diseños</h3><p data-i="f1p">Degradados a piel, rayas y dibujos a medida.</p></div></div>
+      <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg></span><div><h3 data-i="f2h">Barba perfilada</h3><p data-i="f2p">Arreglo y perfilado con acabado limpio.</p></div></div>
+      <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.2 1.8 3.5 1.8 3.5-1.8 3.5-1.8M9 9.5h.01M15 9.5h.01"/></svg></span><div><h3 data-i="f3h">Niños bienvenidos</h3><p data-i="f3p">Corte infantil hasta 8 años por 10 €.</p></div></div>
+      <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/></svg></span><div><h3 data-i="f4h">Pago con tarjeta</h3><p data-i="f4p">Visa, Mastercard y efectivo.</p></div></div>
+    </div>
+  </div>
+</section>
 
 <section id="precios">
   <div class="wrap">
@@ -236,10 +319,10 @@ footer a:hover{color:var(--txt)}
          href="https://www.google.com/search?q=opiniones+de+barber+shop+king+92+palma" data-i="rvBtn">Leer reseñas en Google</a>
     </div>
     <div class="themes">
-      <div class="theme"><h3 data-i="t1h">✂ Precisión</h3><p data-i="t1p">Los clientes destacan el detalle en los cortes y el perfilado de barba.</p></div>
-      <div class="theme"><h3 data-i="t2h">👦 Niños</h3><p data-i="t2p">Valoran mucho el trato y la paciencia con los más pequeños.</p></div>
-      <div class="theme"><h3 data-i="t3h">✨ Local limpio</h3><p data-i="t3p">Espacio amplio, luminoso y con buena higiene.</p></div>
-      <div class="theme"><h3 data-i="t4h">⚡ Rapidez</h3><p data-i="t4p">Respuesta rápida al pedir cita y ambiente cercano.</p></div>
+      <div class="theme"><span class="ic big-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></span><h3 data-i="t1h">Precisión</h3><p data-i="t1p">Los clientes destacan el detalle en los cortes y el perfilado de barba.</p></div>
+      <div class="theme"><span class="ic big-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.2 1.8 3.5 1.8 3.5-1.8 3.5-1.8M9 9.5h.01M15 9.5h.01"/></svg></span><h3 data-i="t2h">Niños</h3><p data-i="t2p">Valoran mucho el trato y la paciencia con los más pequeños.</p></div>
+      <div class="theme"><span class="ic big-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></span><h3 data-i="t3h">Local limpio</h3><p data-i="t3p">Espacio amplio, luminoso y con buena higiene.</p></div>
+      <div class="theme"><span class="ic big-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><h3 data-i="t4h">Rapidez</h3><p data-i="t4p">Respuesta rápida al pedir cita y ambiente cercano.</p></div>
     </div>
   </div>
 </section>
@@ -250,6 +333,11 @@ footer a:hover{color:var(--txt)}
       <div class="eyebrow" data-i="bkEy">Pide tu cita</div>
       <h2 data-i="bkH">Reserva por <span>WhatsApp</span></h2>
       <p class="lead" data-i="bkLead">Rellena el formulario y se abrirá WhatsApp con tu mensaje ya escrito. Solo tienes que pulsar enviar y te confirmamos la hora.</p>
+      <ol class="steps">
+        <li><b>1</b><span data-i="s1">Elige servicio, día y hora</span></li>
+        <li><b>2</b><span data-i="s2">Envía el mensaje por WhatsApp</span></li>
+        <li><b>3</b><span data-i="s3">Te confirmamos la cita</span></li>
+      </ol>
       <ul class="contact-list">
         <li><a href="https://wa.me/34631767255" target="_blank" rel="noopener">
           <span class="ico" style="background:var(--wa)"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.4c-.1.1-.2.3-.1.5.6 1 1.3 1.7 2.1 2.3.7.5 1.3.7 1.6.8.2.1.4.1.5-.1l.7-.9c.2-.2.4-.2.6-.1l1.9.9c.2.1.4.2.4.3.1.2.1.7-.1 1.4z"/></svg></span>
@@ -287,6 +375,19 @@ footer a:hover{color:var(--txt)}
 </section>
 
 
+
+<section id="faq">
+  <div class="wrap faqw">
+    <div><div class="eyebrow" data-i="fqEy">Dudas</div><h2 data-i="fqH">Preguntas <span>frecuentes</span></h2></div>
+    <div class="faq">
+      <details><summary data-i="q1">¿Cómo reservo cita?</summary><p data-i="a1">Con el formulario de esta página o escribiendo directamente al WhatsApp 631 767 255. Te respondemos para confirmar la hora.</p></details>
+      <details><summary data-i="q2">¿Qué horario tenéis?</summary><p data-i="a2">Abrimos todos los días: de lunes a sábado de 8:30 a 21:30 (miércoles desde las 9:00) y domingos de 8:30 a 21:00.</p></details>
+      <details><summary data-i="q3">¿Cortáis el pelo a niños?</summary><p data-i="a3">Sí. El corte infantil hasta 8 años cuesta 10 €. También hacemos diseños.</p></details>
+      <details><summary data-i="q4">¿Puedo pagar con tarjeta?</summary><p data-i="a4">Sí, aceptamos Visa, Mastercard y efectivo.</p></details>
+      <details><summary data-i="q5">¿Vendéis productos?</summary><p data-i="a5">Sí, tenemos ceras, polvos de textura y otros productos de peinado en el local.</p></details>
+    </div>
+  </div>
+</section>
 
 <section id="ubicacion">
   <div class="wrap loc">
@@ -346,6 +447,7 @@ loEy:'Dónde estamos',loH:'Visítanos en <span>Palma</span>',dir:'Cómo llegar',
 phName:'Tu nombre',phNotes:'Estilo que quieres, referencia de Instagram, etc.',
 ibHours:'Horario de hoy',ibAddr:'Dirección',open:'Abierto ahora',closed:'Cerrado ahora',fTag:'Tu barbería de confianza en Palma.',fContact:'Contacto',fCall:'Llamar al 631 767 255',fVisit:'Visítanos',fHours:'Ver horario y mapa',
 cats:{cut:'Cortes',beard:'Barba y detalles',color:'Color y tratamientos'},
+navAbout:"Nosotros",navFaq:"Preguntas",abEy:"Por qué King 92",abH:"Barbería <span>de barrio</span>, acabado de estudio",abLead:"Cortes clásicos y modernos, degradados, diseños con navaja, barba, color y alisados. Trabajamos sin prisas, con material esterilizado y productos profesionales, los siete días de la semana.",st1:"Valoración en Google",st2:"Reseñas de clientes",st3:"Abierto todos los días",f1h:"Fades y diseños",f1p:"Degradados a piel, rayas y dibujos a medida.",f2h:"Barba perfilada",f2p:"Arreglo y perfilado con acabado limpio.",f3h:"Niños bienvenidos",f3p:"Corte infantil hasta 8 años por 10 €.",f4h:"Pago con tarjeta",f4p:"Visa, Mastercard y efectivo.",s1:"Elige servicio, día y hora",s2:"Envía el mensaje por WhatsApp",s3:"Te confirmamos la cita",t1h:"Precisión",t2h:"Niños",t3h:"Local limpio",t4h:"Rapidez",fqEy:"Dudas",fqH:"Preguntas <span>frecuentes</span>",q1:"¿Cómo reservo cita?",a1:"Con el formulario de esta página o escribiendo directamente al WhatsApp 631 767 255. Te respondemos para confirmar la hora.",q2:"¿Qué horario tenéis?",a2:"Abrimos todos los días: de lunes a sábado de 8:30 a 21:30 (miércoles desde las 9:00) y domingos de 8:30 a 21:00.",q3:"¿Cortáis el pelo a niños?",a3:"Sí. El corte infantil hasta 8 años cuesta 10 €. También hacemos diseños.",q4:"¿Puedo pagar con tarjeta?",a4:"Sí, aceptamos Visa, Mastercard y efectivo.",q5:"¿Vendéis productos?",a5:"Sí, tenemos ceras, polvos de textura y otros productos de peinado en el local.",
 pickDay:'Elige primero el día',pickTime:'Elige hora',noSlots:'Sin horas libres hoy',today:'hoy',
 err:'Completa nombre, teléfono, servicio, día y hora.',sub:'Hasta 8 años',
 days:['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],
@@ -370,6 +472,7 @@ loEy:'Find us',loH:'Visit us in <span>Palma</span>',dir:'Get directions',call:'C
 phName:'Your name',phNotes:'Style you want, Instagram reference, etc.',
 ibHours:'Today\'s hours',ibAddr:'Address',open:'Open now',closed:'Closed now',fTag:'Your trusted barbershop in Palma.',fContact:'Contact',fCall:'Call 631 767 255',fVisit:'Visit us',fHours:'See hours and map',
 cats:{cut:'Haircuts',beard:'Beard & details',color:'Colour & treatments'},
+navAbout:"About",navFaq:"FAQ",abEy:"Why King 92",abH:"Neighbourhood barber, <span>studio finish</span>",abLead:"Classic and modern cuts, fades, razor designs, beard, colour and straightening. We take our time, use sterilised tools and professional products, seven days a week.",st1:"Google rating",st2:"Client reviews",st3:"Open every day",f1h:"Fades & designs",f1p:"Skin fades, parts and custom designs.",f2h:"Sharp beard",f2p:"Trim and line-up with a clean finish.",f3h:"Kids welcome",f3p:"Kids haircut up to age 8 for €10.",f4h:"Card payment",f4p:"Visa, Mastercard and cash.",s1:"Choose service, day and time",s2:"Send the message on WhatsApp",s3:"We confirm your appointment",t1h:"Precision",t2h:"Kids",t3h:"Clean shop",t4h:"Fast",fqEy:"Questions",fqH:"Frequently <span>asked</span>",q1:"How do I book?",a1:"Use the form on this page or message us directly on WhatsApp 631 767 255. We will reply to confirm your time.",q2:"What are your hours?",a2:"Open every day: Monday to Saturday 8:30–21:30 (Wednesday from 9:00) and Sunday 8:30–21:00.",q3:"Do you cut kids' hair?",a3:"Yes. Kids haircut up to age 8 is €10. We also do designs.",q4:"Can I pay by card?",a4:"Yes, we accept Visa, Mastercard and cash.",q5:"Do you sell products?",a5:"Yes, we stock waxes, texture powders and other styling products in the shop.",
 pickDay:'Choose a day first',pickTime:'Choose a time',noSlots:'No times left today',today:'today',
 err:'Please fill in name, phone, service, day and time.',sub:'Up to 8 years old',
 days:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
@@ -477,6 +580,12 @@ document.querySelectorAll('.gallery img').forEach(i=>i.onclick=()=>{lb.querySele
 lb.onclick=()=>lb.classList.remove('on');
 document.getElementById('yr').textContent=now.getFullYear();
 setLang(lang);
+const bg=document.getElementById('burger'),mm=document.getElementById('mmenu');
+bg.onclick=()=>{mm.classList.toggle('on');bg.classList.toggle('x');};
+mm.querySelectorAll('a').forEach(a=>a.onclick=()=>{mm.classList.remove('on');bg.classList.remove('x');});
+document.querySelectorAll('section .wrap > *, .price, .feat, .theme, .gallery figure').forEach(el=>el.classList.add('rv'));
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));}else document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
 </script>
 </body>
 </html>
