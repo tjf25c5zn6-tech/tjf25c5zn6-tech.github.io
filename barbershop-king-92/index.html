@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="img/logo.jpg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barber Shop King 92 · Barbería en Palma</title>
+<meta name="description" content="Barber Shop King 92, barbería en Carrer de Pascual Ribot 16, Palma. Cortes, fades, barba, cejas, mechas y alisados. Reserva tu cita por WhatsApp.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bebas-neue@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<style>
+:root{
+  --bg:#0d0d0d;--bg2:#161616;--card:#1c1c1c;--line:#2c2c2c;
+  --gold:#d4a73c;--gold2:#f1cf72;--red:#b3262d;--txt:#f3f0ea;--mut:#a8a39a;
+  --wa:#25d366;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,-apple-system,sans-serif;line-height:1.55;font-size:16px}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spacing:.04em;line-height:1}
+h2{font-size:clamp(2.4rem,6vw,3.4rem);margin-bottom:.3em}
+h2 span{color:var(--gold)}
+.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.2em;font-size:.75rem;font-weight:600;margin-bottom:.6rem}
+section{padding:80px 0;border-top:1px solid var(--line)}
+.lead{color:var(--mut);max-width:560px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(13,13,13,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:42px;height:42px;border-radius:50%;border:1px solid var(--gold)}
+.brand b{font-family:"Bebas Neue",sans-serif;font-size:1.5rem;letter-spacing:.05em;font-weight:400}
+.brand b em{color:var(--gold);font-style:normal}
+.navlinks{display:flex;gap:22px;align-items:center}
+.navlinks a{text-decoration:none;font-size:.9rem;color:var(--mut)}
+.navlinks a:hover{color:var(--txt)}
+@media(max-width:760px){.navlinks a:not(.btn){display:none}}
+
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:.95rem;font-family:inherit;transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#111!important}
+.btn-ghost{border:1px solid var(--line);color:var(--txt)}
+.btn-wa{background:var(--wa);color:#062e15!important}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:#111;padding:3px;cursor:pointer;font:600 .75rem Inter,sans-serif}
+.lang span{padding:5px 9px;border-radius:999px;color:var(--mut)}
+.lang span.on{background:var(--gold);color:#111}
+.navlinks .btn{padding:9px 18px;font-size:.85rem}
+
+/* hero */
+.hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;padding:0 0 70px;border:0;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:url(img/fade.jpg) center 30%/cover no-repeat;filter:saturate(.9)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,13,13,.35) 0%,rgba(13,13,13,.55) 45%,var(--bg) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hero-logo{width:110px;height:110px;border-radius:50%;border:2px solid var(--gold);margin-bottom:22px;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.hero h1{font-size:clamp(3.4rem,11vw,7rem)}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero p{font-size:1.1rem;color:#ddd;max-width:520px;margin:14px 0 26px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.stars{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.55);border:1px solid var(--line);padding:6px 14px;border-radius:999px;font-size:.9rem;margin-bottom:18px}
+.stars i{color:var(--gold2);font-style:normal;letter-spacing:2px}
+
+/* infobar */
+.infobar{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.infobar .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.info{display:flex;align-items:center;gap:12px;padding:18px 16px;text-decoration:none;border-left:1px solid var(--line)}
+.info:first-child{border-left:0}
+.info small{display:block;color:var(--mut);font-size:.72rem;text-transform:uppercase;letter-spacing:.12em}
+.info b{font-size:.95rem}
+.dot{width:10px;height:10px;border-radius:50%;background:#555;flex:none}
+.dot.open{background:var(--wa);box-shadow:0 0 0 4px rgba(37,211,102,.2)}
+@media(max-width:700px){.infobar .wrap{grid-template-columns:1fr}.info{border-left:0;border-top:1px solid var(--line);padding:14px 4px}.info:first-child{border-top:0}}
+/* prices */
+.pcat{margin-top:34px}
+.pcat h4{font:600 .78rem Inter,sans-serif;text-transform:uppercase;letter-spacing:.18em;color:var(--mut);margin-bottom:12px;display:flex;align-items:center;gap:12px}
+.pcat h4::after{content:"";flex:1;height:1px;background:var(--line)}
+.pcat .price-grid{margin-top:0}
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:36px}
+.price{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:20px 22px;background:var(--card);border:1px solid var(--line);border-radius:14px;cursor:pointer;transition:border-color .2s}
+.price:hover{border-color:var(--gold)}
+.price h3{font-size:1.6rem}
+.price small{display:block;color:var(--mut);font-size:.8rem;font-family:Inter,sans-serif;letter-spacing:0;margin-top:4px}
+.price .dots{flex:1;border-bottom:1px dashed #444;transform:translateY(-6px)}
+.price .eur{font-family:"Bebas Neue",sans-serif;font-size:2rem;color:var(--gold)}
+.price.star{border-color:var(--gold);background:linear-gradient(135deg,#231d10,var(--card))}
+.tag{display:inline-block;background:var(--red);color:#fff;font-size:.65rem;padding:2px 8px;border-radius:999px;font-family:Inter,sans-serif;letter-spacing:.08em;vertical-align:middle;margin-left:6px}
+.note{color:var(--mut);font-size:.85rem;margin-top:18px}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:36px}
+.gallery figure{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:3/4;background:var(--card);cursor:zoom-in}
+.gallery figure img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gallery figure:hover img{transform:scale(1.05)}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:.85rem}
+@media(max-width:820px){.gallery{grid-template-columns:repeat(2,1fr)}}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:100;padding:20px;cursor:zoom-out}
+.lightbox.on{display:flex}
+.lightbox img{max-height:90vh;border-radius:12px}
+
+/* booking */
+.book{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:start}
+@media(max-width:860px){.book{grid-template-columns:1fr}}
+.contact-list{list-style:none;margin-top:26px;display:grid;gap:12px}
+.contact-list a{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;text-decoration:none}
+.contact-list a:hover{border-color:var(--gold)}
+.ico{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;flex:none}
+.ico svg{width:22px;height:22px}
+.contact-list small{display:block;color:var(--mut);font-size:.78rem}
+form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+label{display:block;font-size:.8rem;color:var(--mut);margin:0 0 6px;font-weight:600;letter-spacing:.03em}
+.field{margin-bottom:16px}
+input,select,textarea{width:100%;background:#111;border:1px solid #333;color:var(--txt);border-radius:10px;padding:12px 14px;font:inherit;font-size:16px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+textarea{resize:vertical;min-height:80px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid #333;border-radius:999px;cursor:pointer;font-weight:400;color:var(--txt);font-size:.85rem;background:#111}
+.chips input{display:none}
+.chips label:has(input:checked){border-color:var(--gold);background:#2a2210;color:var(--gold2)}
+.total{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-top:1px dashed #333;margin-top:6px;margin-bottom:16px}
+.total b{font-family:"Bebas Neue",sans-serif;font-size:2rem;color:var(--gold)}
+.err{color:#ff8b8b;font-size:.85rem;min-height:1.2em;margin-bottom:8px}
+form .btn{width:100%;justify-content:center;padding:15px}
+.fine{color:var(--mut);font-size:.78rem;margin-top:10px;text-align:center}
+
+/* reviews */
+.rating-box{display:flex;gap:30px;align-items:center;flex-wrap:wrap;margin-top:30px;padding:28px;background:var(--card);border:1px solid var(--line);border-radius:18px}
+.big{font-family:"Bebas Neue",sans-serif;font-size:5rem;color:var(--gold);line-height:1}
+.big-stars{color:var(--gold2);font-size:1.4rem;letter-spacing:3px}
+.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+.theme{padding:20px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.theme h3{font-size:1.4rem;color:var(--gold2);margin-bottom:6px}
+.theme p{color:var(--mut);font-size:.9rem}
+
+/* location */
+.loc{display:grid;grid-template-columns:1fr 1.3fr;gap:30px}
+@media(max-width:860px){.loc{grid-template-columns:1fr}}
+.hours{width:100%;border-collapse:collapse;margin-top:20px}
+.hours td{padding:10px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;color:var(--gold2)}
+.hours tr.today td{color:var(--txt);font-weight:600}
+.hours tr.today td:first-child::after{content:" · hoy";color:var(--gold);font-weight:400}
+.map{border-radius:18px;overflow:hidden;border:1px solid var(--line);min-height:360px}
+.map iframe{width:100%;height:100%;min-height:360px;border:0;filter:grayscale(.3) contrast(1.05)}
+
+footer{border-top:1px solid var(--line);padding:50px 0 100px;color:var(--mut);font-size:.9rem;background:var(--bg2)}
+.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:30px}
+@media(max-width:760px){.fgrid{grid-template-columns:1fr}}
+footer img{width:64px;border-radius:50%;margin-bottom:10px}
+.fbrand{display:block;color:var(--txt);font-family:"Bebas Neue",sans-serif;font-size:1.5rem;font-weight:400;letter-spacing:.05em}
+footer h5{color:var(--gold);font:600 .75rem Inter,sans-serif;text-transform:uppercase;letter-spacing:.18em;margin-bottom:12px}
+footer a,footer span{display:block;text-decoration:none;margin-bottom:6px}
+footer a:hover{color:var(--txt)}
+.copy{text-align:center;margin-top:36px;padding-top:20px;border-top:1px solid var(--line);font-size:.8rem}
+
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.wa-float svg{width:32px;height:32px;fill:#fff}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#inicio"><img src="img/logo.jpg" alt="Logo King 92"><b>King <em>92</em></b></a>
+    <div class="navlinks">
+      <a href="#precios" data-i="navPrices">Precios</a>
+      <a href="#galeria" data-i="navGallery">Galería</a>
+      <a href="#resenas" data-i="navReviews">Reseñas</a>
+      <a href="#ubicacion" data-i="navLoc">Ubicación</a>
+      <a class="btn btn-gold" href="#reservar" data-i="navBook">Reservar</a>
+      <button class="lang" id="langBtn" type="button" aria-label="Idioma / Language"><span data-l="es">ES</span><span data-l="en">EN</span></button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="wrap">
+    <img class="hero-logo" src="img/logo.jpg" alt="Barber Shop King 92">
+    <div class="stars"><i>★★★★★</i> <span data-i="heroRating">4,9 en Google · 76 reseñas</span></div>
+    <h1>Barber Shop<br><em>King 92</em></h1>
+    <p data-i="heroText">Fades, diseños, barba y color en el barrio de Ponent, Palma. Abierto todos los días.</p>
+    <div class="ctas">
+      <a class="btn btn-gold" href="#reservar" data-i="ctaBook">Reservar cita</a>
+      <a class="btn btn-ghost" href="#precios" data-i="ctaPrices">Ver precios</a>
+    </div>
+  </div>
+</header>
+
+<div class="infobar">
+  <div class="wrap">
+    <div class="info"><span class="dot" id="openDot"></span><div><small data-i="ibHours">Horario de hoy</small><b id="todayHours"></b></div></div>
+    <a class="info" href="#ubicacion"><span>📍</span><div><small data-i="ibAddr">Dirección</small><b>C/ Pascual Ribot, 16 · Palma</b></div></a>
+    <a class="info" href="https://wa.me/34631767255" target="_blank" rel="noopener"><span>💬</span><div><small>WhatsApp</small><b>631 767 255</b></div></a>
+  </div>
+</div>
+
+<section id="precios">
+  <div class="wrap">
+    <div class="eyebrow" data-i="prEy">Lista de precios</div>
+    <h2 data-i="prH">Servicios <span>&amp; tarifas</span></h2>
+    <p class="lead" data-i="prLead">Toca un servicio para reservarlo directamente.</p>
+    <div id="priceGrid"></div>
+    <p class="note" data-i="prNote">Precios en euros, IVA incluido. Aceptamos tarjeta (Visa, Mastercard) y efectivo.</p>
+  </div>
+</section>
+
+<section id="galeria">
+  <div class="wrap">
+    <div class="eyebrow" data-i="gaEy">Nuestro trabajo</div>
+    <h2 data-i="gaH">Galería <span>King 92</span></h2>
+    <p class="lead" data-i="gaLead">Un local amplio y luminoso, con sillones de barbero clásicos y los mejores productos de peinado.</p>
+    <div class="gallery">
+      <figure><img src="img/fade.jpg" alt="Skin fade con raya"><figcaption data-i="c1">Skin fade con raya</figcaption></figure>
+      <figure><img src="img/nino.jpg" alt="Corte infantil con diseño"><figcaption data-i="c2">Corte niño con diseño</figcaption></figure>
+      <figure><img src="img/barbero.jpg" alt="Barbero trabajando"><figcaption data-i="c3">En el sillón</figcaption></figure>
+      <figure><img src="img/local.jpg" alt="Interior de la barbería"><figcaption data-i="c4">Nuestro local y productos</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="resenas">
+  <div class="wrap">
+    <div class="eyebrow" data-i="rvEy">Opiniones</div>
+    <h2 data-i="rvH">Lo que dicen <span>nuestros clientes</span></h2>
+    <div class="rating-box">
+      <div class="big">4,9</div>
+      <div>
+        <div class="big-stars">★★★★★</div>
+        <div style="color:var(--mut)" data-i="rvCount">76 reseñas en Google</div>
+      </div>
+      <a class="btn btn-gold" style="margin-left:auto" target="_blank" rel="noopener"
+         href="https://www.google.com/search?q=opiniones+de+barber+shop+king+92+palma" data-i="rvBtn">Leer reseñas en Google</a>
+    </div>
+    <div class="themes">
+      <div class="theme"><h3 data-i="t1h">✂ Precisión</h3><p data-i="t1p">Los clientes destacan el detalle en los cortes y el perfilado de barba.</p></div>
+      <div class="theme"><h3 data-i="t2h">👦 Niños</h3><p data-i="t2p">Valoran mucho el trato y la paciencia con los más pequeños.</p></div>
+      <div class="theme"><h3 data-i="t3h">✨ Local limpio</h3><p data-i="t3p">Espacio amplio, luminoso y con buena higiene.</p></div>
+      <div class="theme"><h3 data-i="t4h">⚡ Rapidez</h3><p data-i="t4p">Respuesta rápida al pedir cita y ambiente cercano.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="reservar">
+  <div class="wrap book">
+    <div>
+      <div class="eyebrow" data-i="bkEy">Pide tu cita</div>
+      <h2 data-i="bkH">Reserva por <span>WhatsApp</span></h2>
+      <p class="lead" data-i="bkLead">Rellena el formulario y se abrirá WhatsApp con tu mensaje ya escrito. Solo tienes que pulsar enviar y te confirmamos la hora.</p>
+      <ul class="contact-list">
+        <li><a href="https://wa.me/34631767255" target="_blank" rel="noopener">
+          <span class="ico" style="background:var(--wa)"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.4c-.1.1-.2.3-.1.5.6 1 1.3 1.7 2.1 2.3.7.5 1.3.7 1.6.8.2.1.4.1.5-.1l.7-.9c.2-.2.4-.2.6-.1l1.9.9c.2.1.4.2.4.3.1.2.1.7-.1 1.4z"/></svg></span>
+          <span><b>631 767 255</b><small data-i="waSub">WhatsApp · Llamadas</small></span></a></li>
+        <li><a href="https://www.instagram.com/barbershopking92/" target="_blank" rel="noopener">
+          <span class="ico" style="background:linear-gradient(45deg,#f9a825,#e91e63,#7b1fa2)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg></span>
+          <span><b>@barbershopking92</b><small data-i="igSub">Síguenos en Instagram</small></span></a></li>
+      </ul>
+    </div>
+
+    <form id="bookForm" novalidate>
+      <div class="row">
+        <div class="field"><label for="fName" data-i="lName">Nombre *</label><input id="fName" autocomplete="name" placeholder="Tu nombre" data-ph="phName"></div>
+        <div class="field"><label for="fPhone" data-i="lPhone">Teléfono *</label><input id="fPhone" type="tel" autocomplete="tel" placeholder="600 000 000"></div>
+      </div>
+      <div class="field">
+        <label data-i="lSvc">Servicios * <span style="font-weight:400">(puedes elegir varios)</span></label>
+        <div class="chips" id="svcChips"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="fDate" data-i="lDate">Día *</label><input id="fDate" type="date"></div>
+        <div class="field"><label for="fTime" data-i="lTime">Hora *</label><select id="fTime"><option value="">Elige primero el día</option></select></div>
+      </div>
+      <div class="field"><label for="fPeople" data-i="people">Personas</label>
+        <select id="fPeople"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+      <div class="field"><label for="fNotes" data-i="lNotes">Comentarios</label><textarea id="fNotes" placeholder="Estilo que quieres, referencia de Instagram, etc." data-ph="phNotes"></textarea></div>
+      <div class="total"><span data-i="lTotal">Precio orientativo</span><b id="total">0€</b></div>
+      <div class="err" id="err"></div>
+      <button class="btn btn-wa" type="submit">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
+        <span data-i="send">Enviar reserva por WhatsApp</span></button>
+      <p class="fine" data-i="fine">La cita queda confirmada cuando la barbería te responda.</p>
+    </form>
+  </div>
+</section>
+
+
+
+<section id="ubicacion">
+  <div class="wrap loc">
+    <div>
+      <div class="eyebrow" data-i="loEy">Dónde estamos</div>
+      <h2 data-i="loH">Visítanos en <span>Palma</span></h2>
+      <p class="lead">Carrer de Pascual Ribot, 16<br>07011 Palma, Illes Balears</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+        <a class="btn btn-gold" target="_blank" rel="noopener" href="https://maps.google.com/maps/place//data=!4m2!3m1!1s0x12979300713dde3b:0x25fe5c56ed4d3b86" data-i="dir">Cómo llegar</a>
+        <a class="btn btn-ghost" href="tel:+34631767255" data-i="call">Llamar</a>
+      </div>
+      <table class="hours" id="hours"></table>
+    </div>
+    <div class="map">
+      <iframe loading="lazy" title="Mapa Barber Shop King 92"
+        src="https://www.google.com/maps?q=Carrer+de+Pascual+Ribot+16,+07011+Palma&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap fgrid">
+    <div><img src="img/logo.jpg" alt=""><b class="fbrand">Barber Shop King 92</b><p data-i="fTag">Tu barbería de confianza en Palma.</p></div>
+    <div><h5 data-i="fContact">Contacto</h5>
+      <a href="https://wa.me/34631767255" target="_blank" rel="noopener">WhatsApp 631 767 255</a>
+      <a href="tel:+34631767255" data-i="fCall">Llamar al 631 767 255</a>
+      <a href="https://www.instagram.com/barbershopking92/" target="_blank" rel="noopener">Instagram @barbershopking92</a></div>
+    <div><h5 data-i="fVisit">Visítanos</h5>
+      <span>Carrer de Pascual Ribot, 16</span><span>07011 Palma, Illes Balears</span>
+      <a href="#ubicacion" data-i="fHours">Ver horario y mapa</a></div>
+  </div>
+  <div class="copy">© <span id="yr"></span> Barber Shop King 92</div>
+</footer>
+
+<a class="wa-float" href="#reservar" aria-label="Reservar por WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.4c-.1.1-.2.3-.1.5.6 1 1.3 1.7 2.1 2.3.7.5 1.3.7 1.6.8.2.1.4.1.5-.1l.7-.9c.2-.2.4-.2.6-.1l1.9.9c.2.1.4.2.4.3.1.2.1.7-.1 1.4z"/></svg></a>
+
+<div class="lightbox" id="lb"><img alt=""></div>
+
+<script>
+const I18N={
+es:{navPrices:'Precios',navGallery:'Galería',navReviews:'Reseñas',navLoc:'Ubicación',navBook:'Reservar',
+heroRating:'4,9 en Google · 76 reseñas',heroText:'Fades, diseños, barba y color en el barrio de Ponent, Palma. Abierto todos los días.',
+ctaBook:'Reservar cita',ctaPrices:'Ver precios',prEy:'Lista de precios',prH:'Servicios <span>&amp; tarifas</span>',
+prLead:'Toca un servicio para reservarlo directamente.',prNote:'Precios en euros, IVA incluido. Aceptamos tarjeta (Visa, Mastercard) y efectivo.',
+gaEy:'Nuestro trabajo',gaH:'Galería <span>King 92</span>',gaLead:'Un local amplio y luminoso, con sillones de barbero clásicos y los mejores productos de peinado.',
+c1:'Skin fade con raya',c2:'Corte niño con diseño',c3:'En el sillón',c4:'Nuestro local y productos',
+bkEy:'Pide tu cita',bkH:'Reserva por <span>WhatsApp</span>',bkLead:'Rellena el formulario y se abrirá WhatsApp con tu mensaje ya escrito. Solo tienes que pulsar enviar y te confirmamos la hora.',
+waSub:'WhatsApp · Llamadas',igSub:'Síguenos en Instagram',lName:'Nombre *',lPhone:'Teléfono *',
+lSvc:'Servicios * <span style="font-weight:400">(puedes elegir varios)</span>',lDate:'Día *',lTime:'Hora *',people:'Personas',
+lNotes:'Comentarios',lTotal:'Precio orientativo',send:'Enviar reserva por WhatsApp',fine:'La cita queda confirmada cuando la barbería te responda.',
+rvEy:'Opiniones',rvH:'Lo que dicen <span>nuestros clientes</span>',rvCount:'76 reseñas en Google',rvBtn:'Leer reseñas en Google',
+t1h:'✂ Precisión',t1p:'Los clientes destacan el detalle en los cortes y el perfilado de barba.',
+t2h:'👦 Niños',t2p:'Valoran mucho el trato y la paciencia con los más pequeños.',
+t3h:'✨ Local limpio',t3p:'Espacio amplio, luminoso y con buena higiene.',
+t4h:'⚡ Rapidez',t4p:'Respuesta rápida al pedir cita y ambiente cercano.',
+loEy:'Dónde estamos',loH:'Visítanos en <span>Palma</span>',dir:'Cómo llegar',call:'Llamar',
+phName:'Tu nombre',phNotes:'Estilo que quieres, referencia de Instagram, etc.',
+ibHours:'Horario de hoy',ibAddr:'Dirección',open:'Abierto ahora',closed:'Cerrado ahora',fTag:'Tu barbería de confianza en Palma.',fContact:'Contacto',fCall:'Llamar al 631 767 255',fVisit:'Visítanos',fHours:'Ver horario y mapa',
+cats:{cut:'Cortes',beard:'Barba y detalles',color:'Color y tratamientos'},
+pickDay:'Elige primero el día',pickTime:'Elige hora',noSlots:'Sin horas libres hoy',today:'hoy',
+err:'Completa nombre, teléfono, servicio, día y hora.',sub:'Hasta 8 años',
+days:['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],
+svc:{adulto:'Corte adulto',cortebarba:'Corte + barba',nino:'Corte niños',barba:'Arreglo barba',lavado:'Lavado de cabeza',cejas:'Cejas',alisado:'Alisados',mechas:'Mechas'},
+msg:{hi:'Hola King 92 👑, quiero reservar una cita:',name:'Nombre',phone:'Teléfono',svc:'Servicio',day:'Día',time:'Hora',people:'Personas',total:'Total aprox.',notes:'Comentarios',end:'¿Está disponible? Gracias.'}},
+en:{navPrices:'Prices',navGallery:'Gallery',navReviews:'Reviews',navLoc:'Location',navBook:'Book',
+heroRating:'4.9 on Google · 76 reviews',heroText:'Fades, designs, beard and colour in the Ponent area of Palma. Open every day.',
+ctaBook:'Book now',ctaPrices:'See prices',prEy:'Price list',prH:'Services <span>&amp; prices</span>',
+prLead:'Tap a service to book it straight away.',prNote:'Prices in euros, VAT included. We accept card (Visa, Mastercard) and cash.',
+gaEy:'Our work',gaH:'King 92 <span>gallery</span>',gaLead:'A big, bright shop with classic barber chairs and top styling products.',
+c1:'Skin fade with part',c2:'Kids cut with design',c3:'In the chair',c4:'Our shop and products',
+bkEy:'Get your appointment',bkH:'Book on <span>WhatsApp</span>',bkLead:'Fill in the form and WhatsApp will open with your message ready. Just hit send and we will confirm your time.',
+waSub:'WhatsApp · Calls',igSub:'Follow us on Instagram',lName:'Name *',lPhone:'Phone *',
+lSvc:'Services * <span style="font-weight:400">(choose one or more)</span>',lDate:'Day *',lTime:'Time *',people:'People',
+lNotes:'Comments',lTotal:'Estimated price',send:'Send booking on WhatsApp',fine:'Your appointment is confirmed once the barbershop replies.',
+rvEy:'Reviews',rvH:'What our <span>clients say</span>',rvCount:'76 reviews on Google',rvBtn:'Read reviews on Google',
+t1h:'✂ Precision',t1p:'Clients highlight the detail in the cuts and beard lines.',
+t2h:'👦 Kids',t2p:'Parents value the care and patience with little ones.',
+t3h:'✨ Clean shop',t3p:'Spacious, bright and hygienic.',
+t4h:'⚡ Fast',t4p:'Quick replies when booking and a friendly atmosphere.',
+loEy:'Find us',loH:'Visit us in <span>Palma</span>',dir:'Get directions',call:'Call',
+phName:'Your name',phNotes:'Style you want, Instagram reference, etc.',
+ibHours:'Today\'s hours',ibAddr:'Address',open:'Open now',closed:'Closed now',fTag:'Your trusted barbershop in Palma.',fContact:'Contact',fCall:'Call 631 767 255',fVisit:'Visit us',fHours:'See hours and map',
+cats:{cut:'Haircuts',beard:'Beard & details',color:'Colour & treatments'},
+pickDay:'Choose a day first',pickTime:'Choose a time',noSlots:'No times left today',today:'today',
+err:'Please fill in name, phone, service, day and time.',sub:'Up to 8 years old',
+days:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
+svc:{adulto:'Adult haircut',cortebarba:'Haircut + beard',nino:'Kids haircut',barba:'Beard trim',lavado:'Hair wash',cejas:'Eyebrows',alisado:'Hair straightening',mechas:'Highlights'},
+msg:{hi:'Hi King 92 👑, I would like to book an appointment:',name:'Name',phone:'Phone',svc:'Service',day:'Day',time:'Time',people:'People',total:'Approx. total',notes:'Comments',end:'Is it available? Thanks.'}}
+};
+const SERVICES=[
+  {id:'adulto',price:12,cat:'cut'},{id:'cortebarba',price:18,star:true,cat:'cut'},{id:'nino',price:10,sub:true,cat:'cut'},{id:'barba',price:8,cat:'beard'},
+  {id:'cejas',price:2,cat:'beard'},{id:'lavado',price:2,cat:'beard'},{id:'mechas',price:15,cat:'color'},{id:'alisado',price:15,cat:'color'}
+];
+const HOURS={0:['08:30','21:00'],1:['08:30','21:30'],2:['08:30','21:30'],3:['09:00','21:30'],4:['08:30','21:30'],5:['08:30','21:30'],6:['08:30','21:30']};
+let lang='es';
+try{const s=localStorage.getItem('k92lang');if(s)lang=s;else if(!(navigator.language||'es').toLowerCase().startsWith('es'))lang='en';}catch(e){}
+const T=()=>I18N[lang];
+
+const grid=document.getElementById('priceGrid'),chips=document.getElementById('svcChips');
+const fDate=document.getElementById('fDate'),fTime=document.getElementById('fTime'),ht=document.getElementById('hours');
+const pad=n=>String(n).padStart(2,'0');const now=new Date();const today=now.getDay();
+fDate.min=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+
+function renderServices(){
+  const checked=new Set([...chips.querySelectorAll('input:checked')].map(i=>i.value));
+  grid.innerHTML='';chips.innerHTML='';const boxes={};
+  ['cut','beard','color'].forEach(c=>{const w=document.createElement('div');w.className='pcat';w.innerHTML=`<h4>${T().cats[c]}</h4><div class="price-grid"></div>`;grid.appendChild(w);boxes[c]=w.lastChild;});
+  SERVICES.forEach(s=>{
+    const name=T().svc[s.id];
+    const d=document.createElement('div');d.className='price'+(s.star?' star':'');
+    d.innerHTML=`<div><h3>${name}${s.star?'<span class="tag">TOP</span>':''}</h3>${s.sub?`<small>${T().sub}</small>`:''}</div><span class="dots"></span><span class="eur">${s.price}€</span>`;
+    d.onclick=()=>{chips.querySelectorAll('input').forEach(i=>i.checked=i.value===s.id);calc();document.getElementById('reservar').scrollIntoView();};
+    boxes[s.cat].appendChild(d);
+    const l=document.createElement('label');
+    l.innerHTML=`<input type="checkbox" value="${s.id}"${checked.has(s.id)?' checked':''}>${name} · ${s.price}€`;
+    chips.appendChild(l);
+  });
+}
+function renderHours(){
+  ht.innerHTML='';
+  [1,2,3,4,5,6,0].forEach(d=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${T().days[d]}${d===today?` <span style="color:var(--gold);font-weight:400">· ${T().today}</span>`:''}</td><td>${HOURS[d][0]} – ${HOURS[d][1]}</td>`;
+    if(d===today)tr.style.fontWeight='600';ht.appendChild(tr);
+  });
+}
+function renderToday(){
+  const [o,c]=HOURS[today];const mins=now.getHours()*60+now.getMinutes();
+  const toM=x=>{const[a,b]=x.split(':').map(Number);return a*60+b};
+  const isOpen=mins>=toM(o)&&mins<toM(c);
+  document.getElementById('openDot').className='dot'+(isOpen?' open':'');
+  document.getElementById('todayHours').textContent=`${o} – ${c} · ${isOpen?T().open:T().closed}`;
+}
+function renderTimes(){
+  const keep=fTime.value;
+  if(!fDate.value){fTime.innerHTML=`<option value="">${T().pickDay}</option>`;return;}
+  const dt=new Date(fDate.value+'T12:00');const [o,c]=HOURS[dt.getDay()];
+  let [h,m]=o.split(':').map(Number);const [ch,cm]=c.split(':').map(Number);
+  const isToday=fDate.value===fDate.min;
+  fTime.innerHTML=`<option value="">${T().pickTime}</option>`;
+  while(h*60+m<=ch*60+cm-30){
+    if(!(isToday&&(h*60+m)<=now.getHours()*60+now.getMinutes())){const v=`${pad(h)}:${pad(m)}`;fTime.add(new Option(v,v));}
+    m+=30;if(m>=60){m-=60;h++;}
+  }
+  if(fTime.options.length===1)fTime.innerHTML=`<option value="">${T().noSlots}</option>`;
+  else fTime.value=keep;
+}
+function setLang(l){
+  lang=l;try{localStorage.setItem('k92lang',l);}catch(e){}
+  document.documentElement.lang=l;
+  document.querySelectorAll('[data-i]').forEach(el=>{const v=T()[el.dataset.i];if(v!=null)el.innerHTML=v;});
+  document.querySelectorAll('[data-ph]').forEach(el=>el.placeholder=T()[el.dataset.ph]);
+  document.querySelectorAll('#langBtn span').forEach(s=>s.classList.toggle('on',s.dataset.l===l));
+  document.getElementById('err').textContent='';
+  document.title=l==='es'?'Barber Shop King 92 · Barbería en Palma':'Barber Shop King 92 · Barbershop in Palma';
+  renderServices();renderHours();renderTimes();renderToday();calc();
+}
+document.getElementById('langBtn').onclick=()=>setLang(lang==='es'?'en':'es');
+
+function selected(){return [...chips.querySelectorAll('input:checked')].map(i=>SERVICES.find(s=>s.id===i.value));}
+function calc(){
+  const n=+document.getElementById('fPeople').value;
+  document.getElementById('total').textContent=selected().reduce((a,s)=>a+s.price,0)*n+'€';
+}
+chips.addEventListener('change',calc);
+document.getElementById('fPeople').addEventListener('change',calc);
+fDate.addEventListener('change',renderTimes);
+
+document.getElementById('bookForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=document.getElementById('fName').value.trim();
+  const phone=document.getElementById('fPhone').value.trim();
+  const svcs=selected();const err=document.getElementById('err');
+  if(!name||!phone||!svcs.length||!fDate.value||!fTime.value){err.textContent=T().err;return;}
+  err.textContent='';
+  const M=T().msg;const n=document.getElementById('fPeople').value;
+  const dt=new Date(fDate.value+'T12:00');
+  const fecha=`${T().days[dt.getDay()]} ${dt.getDate()}/${dt.getMonth()+1}/${dt.getFullYear()}`;
+  const notes=document.getElementById('fNotes').value.trim();
+  const msg=`${M.hi}\n\n👤 ${M.name}: ${name}\n📞 ${M.phone}: ${phone}\n✂️ ${M.svc}: ${svcs.map(s=>`${T().svc[s.id]} (${s.price}€)`).join(', ')}\n`+
+    `📅 ${M.day}: ${fecha}\n🕐 ${M.time}: ${fTime.value}\n👥 ${M.people}: ${n}\n💶 ${M.total}: ${document.getElementById('total').textContent}`+
+    (notes?`\n📝 ${M.notes}: ${notes}`:'')+`\n\n${M.end}`;
+  window.open(`https://wa.me/34631767255?text=${encodeURIComponent(msg)}`,'_blank');
+});
+
+const lb=document.getElementById('lb');
+document.querySelectorAll('.gallery img').forEach(i=>i.onclick=()=>{lb.querySelector('img').src=i.src;lb.classList.add('on');});
+lb.onclick=()=>lb.classList.remove('on');
+document.getElementById('yr').textContent=now.getFullYear();
+setLang(lang);
+</script>
+</body>
+</html>
