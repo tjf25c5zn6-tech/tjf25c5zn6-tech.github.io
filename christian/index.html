@@ -73,7 +73,7 @@ function draw(){
   g.innerHTML="";
   cur.forEach(function(it,k){
     var b=document.createElement("button");b.type="button";b.className="it";b.setAttribute("aria-label",(it[0]==="v"?(LANG==="en"?"Watch video ":"Ver vídeo "):(LANG==="en"?"View photo ":"Ver foto "))+(k+1));
-    b.innerHTML='<img onload="if(this.naturalWidth>this.naturalHeight)this.className='ls'" loading="lazy" decoding="async" alt="Corte de barbería" src="thumb/'+it[1]+'.jpg">'+(it[0]==="v"?'<span class="play"></span>':"");
+    b.innerHTML='<img onload="if(this.naturalWidth>this.naturalHeight)this.className=\'ls\'" loading="lazy" decoding="async" alt="Corte de barbería" src="thumb/'+it[1]+'.jpg">'+(it[0]==="v"?'<span class="play"></span>':"");
     b.onclick=function(){open(k)};g.appendChild(b);
   });
   document.getElementById("vacio").style.display=cur.length?"none":"block";
