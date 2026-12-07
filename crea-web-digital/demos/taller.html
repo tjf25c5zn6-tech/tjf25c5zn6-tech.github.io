@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Demostración: web para taller mecánico | Crea Web Digital</title>
+<meta name="description" content="Página de ejemplo de una web para taller mecánico, creada por Crea Web Digital. Datos de ejemplo.">
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#1b1f27">
+<style>
+*,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;line-height:1.15;margin:0 0 .5em}
+.w{max-width:1000px;margin:0 auto}
+label{display:grid;gap:6px;font-weight:600;font-size:.93rem}
+input,select{font:inherit;color:#222;background:#fff;border:1px solid #d6d0c4;border-radius:12px;padding:12px 14px;width:100%}
+:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ab{display:grid;gap:26px;align-items:center;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.ab .pic2{height:240px;border-radius:20px;background:var(--hg)}
+.hrs{background:var(--nb);color:#fff;padding:34px 20px;text-align:center}.hrs h3{color:var(--a)}.hrs p{margin:4px 0;color:rgba(255,255,255,.85)}
+.hl .di b{font-size:1.1rem}
+.bk{max-width:620px;margin:0 auto 34px;background:#fff;border-radius:18px;padding:22px;box-shadow:0 8px 26px rgba(0,0,0,.08);color:#222}
+.bd7{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}.bd7 button{flex:0 0 auto;min-width:64px;border:1px solid #d6d0c4;background:#fff;border-radius:14px;padding:8px 10px;font:600 .82rem system-ui,sans-serif;cursor:pointer;color:#222;text-align:center}
+.bd7 button b{display:block;font-size:1.15rem}.bd7 button.on{background:var(--nb);color:#fff;border-color:var(--nb)}
+.bs{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;margin:6px 0 12px}
+.bs button{border:1px solid var(--a);background:#fff;color:#222;border-radius:10px;padding:9px 0;font:600 .9rem system-ui,sans-serif;cursor:pointer}
+.bs button.on{background:var(--a);color:var(--bt)}
+.bs button:disabled{background:#eceae4;border-color:#e0ddd4;color:#a7a396;text-decoration:line-through;cursor:not-allowed}
+.lg{display:flex;gap:16px;font-size:.82rem;color:#666;margin-bottom:10px}.lg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}.lg .fr{border:1px solid var(--a);background:#fff}.lg .oc{background:#eceae4}
+.sm{font-weight:600;margin:8px 0 12px}.bb2{display:flex;flex-wrap:wrap;gap:8px}.db.s2{background:transparent;color:var(--tc);border:2px solid var(--tc)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.dtop{position:fixed;top:0;left:0;right:0;z-index:80;height:36px;background:var(--gold);color:var(--navy);font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px;white-space:nowrap}
+.dtop a{color:var(--navy);text-decoration:underline}
+body{background:var(--bg);color:var(--ink);padding-top:36px}
+.dn{position:sticky;top:36px;z-index:70;background:var(--nb);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;flex-wrap:wrap}
+.dn b{font-family:Georgia,serif;font-size:1.2rem;color:var(--a)}
+.dn div{display:flex;gap:4px;flex-wrap:wrap}
+.dn button{background:none;border:0;color:rgba(255,255,255,.78);font:600 .9rem system-ui,sans-serif;padding:8px 12px;border-radius:999px;cursor:pointer}
+.dn button.on,.dn button:hover{color:#fff;background:rgba(255,255,255,.14)}
+.dv{display:none;animation:up .5s ease both}.dv.on{display:block}
+.dh{padding:90px 20px;background:var(--hg);color:#fff;text-align:center}
+.dh h1{color:#fff;font-size:clamp(2rem,6vw,3.4rem);margin:0 auto 14px;max-width:18ch}.dh h1::after{display:none}
+.dh p{max-width:46ch;margin:0 auto 26px;color:rgba(255,255,255,.88)}
+.db{display:inline-block;background:var(--a);color:var(--bt);font:700 1rem system-ui,sans-serif;border:0;border-radius:999px;padding:13px 26px;cursor:pointer;margin:4px}
+.db.s{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7)}
+.ds{padding:60px 20px;max-width:1000px;margin:0 auto}.ds h3{font-size:1.8rem;color:var(--tc)}
+.dg{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.di{background:#fff;border-radius:16px;padding:20px;box-shadow:0 6px 20px rgba(0,0,0,.07);color:#222}
+.di b{display:flex;justify-content:space-between;gap:10px;font-family:Georgia,serif;font-size:1.05rem}.di b span{color:var(--tc)}
+.di p{margin:6px 0 0;font-size:.9rem;color:#666}
+.di .pic{height:130px;border-radius:12px;margin:-4px 0 12px;background:var(--hg)}
+.dform{max-width:520px;margin:0 auto;display:grid;gap:12px}.dform label{color:#222}
+.dok{display:none;background:#fff;border-left:5px solid var(--a);padding:14px 16px;border-radius:10px;color:#222;margin-top:6px}
+.dc{padding:60px 20px;max-width:700px;margin:0 auto;text-align:center}.dc p{margin:8px 0;color:#444}
+.dfoot{text-align:center;padding:26px 20px 40px;font-size:.82rem;color:#777}
+
+.dfoot a{color:inherit}
+</style></head>
+<body style="--bg:#f2f3f5;--nb:#1b1f27;--a:#f08a24;--bt:#1b1f27;--tc:#b45f0c;--hg:linear-gradient(135deg,#1b1f27,#3d4656)">
+<div class="dtop"><span>Demostración · datos de ejemplo</span><a href="../#demos">← Volver</a></div>
+<div class="dn"><b>Taller Mecánico Ejemplo</b><div><button type="button" data-v="h" class="on">Inicio</button><button type="button" data-v="l" class="">Servicios</button><button type="button" data-v="f" class="">Pedir cita</button><button type="button" data-v="c" class="">Contacto</button></div></div>
+<div class="dv on" data-v="h"><div class="dh"><h1>Tu coche en buenas manos</h1><p>Mantenimiento, reparación y revisión previa a la ITV. Pide cita o presupuesto sin llamar.</p><button type="button" class="db" data-go="l">Pedir cita</button><button type="button" class="db s" data-go="c">Contacto</button></div><div class="ds hl"><div class="dg"><div class="di"><b>Presupuesto claro</b><p>Te explicamos qué hay que hacer y cuánto cuesta.</p></div><div class="di"><b>Cita previa online</b><p>Elige día y hora libres desde el móvil.</p></div><div class="di"><b>Revisión completa</b><p>Frenos, aceite, neumáticos y más.</p></div></div></div><div class="ds"><div class="ab"><div><h3 style="color:var(--tc);font-size:1.8rem">Sobre el taller</h3><p style="color:#444">Aquí contarías cuánto tiempo lleváis, qué marcas reparáis y qué os diferencia.</p><button type="button" class="db" data-go="l" style="margin-left:0">Pedir cita</button></div><div class="pic2" aria-hidden="true"></div></div></div><div class="hrs"><h3>Horario</h3><p>Lunes a viernes: 8:30–14:00 y 16:00–19:30</p><p>Sábados: cerrado</p><p>Domingos: cerrado</p></div></div><div class="dv" data-v="l"><div class="ds"><h2 style="color:var(--tc)">Servicios del taller</h2><p style="color:#777;font-size:.85rem">Servicios y precios de ejemplo</p><div class="dg"><div class="di"><b>Cambio de aceite y filtros<span>Desde 59 €</span></b><p>Con revisión de niveles.</p></div><div class="di"><b>Frenos<span>Presupuesto</span></b><p>Pastillas y discos.</p></div><div class="di"><b>Neumáticos<span>Presupuesto</span></b><p>Montaje, equilibrado y alineación.</p></div><div class="di"><b>Revisión pre-ITV<span>35 €</span></b><p>Comprobación completa.</p></div><div class="di"><b>Diagnosis electrónica<span>30 €</span></b><p>Lectura de averías.</p></div><div class="di"><b>Aire acondicionado<span>Desde 49 €</span></b><p>Recarga y revisión.</p></div></div></div></div><div class="dv" data-v="f"><div class="ds"><h2 style="text-align:center;color:var(--tc)">Pide cita en el taller</h2><div class="bk" data-slots='["08:30", "09:30", "10:30", "11:30", "12:30", "13:30", "16:00", "17:00", "18:00"]'><h3 style="font-size:1.1rem;color:var(--tc)">Elige día y hora para tu coche</h3><div class="bd7" role="group" aria-label="Día"></div><div class="bs" role="group" aria-label="Hora"></div><div class="lg"><span><i class="fr"></i>Libre</span><span><i class="oc"></i>Ocupado</span></div><div class="sm" aria-live="polite">Aún no has elegido hueco.</div><div class="bb2"><button type="button" class="db" data-ok="1">Confirmar cita</button><button type="button" class="db s2" data-pay="1">Pagar señal online</button></div><div class="dok" id="bk-ok" role="status"></div></div><form class="dform" novalidate><label>Nombre<input type="text"></label><label>Teléfono<input type="tel"></label><label>Servicio<select><option>Cambio de aceite</option><option>Frenos</option><option>Neumáticos</option><option>Revisión pre-ITV</option><option>Otra avería</option></select></label><label>Marca y modelo<input type="text"></label><button type="submit" class="db" style="margin:6px 0">Solicitar cita</button><div class="dok" role="status">Esto es una demostración: en tu web real, este botón te enviaría la solicitud directamente a tu WhatsApp.</div></form></div></div><div class="dv" data-v="c"><div class="dc"><h2 style="color:var(--tc)">Cómo llegar</h2><p>📍 Polígono Ejemplo, nave 4 · Tu ciudad</p><p>🕒 Lunes a viernes, 8:30–14:00 y 16:00–19:30</p><p>📞 600 000 000</p><p style="margin-top:18px"><button type="button" class="db" data-wa="1">Escribir por WhatsApp</button></p><div class="dok" id="wk" role="status">Esto es una demostración: en tu web real, este botón abriría tu WhatsApp.</div></div></div>
+<div class="dfoot">Maqueta ilustrativa creada por Crea Web Digital. No es un negocio real.<br>Otras demostraciones: <a href="barberia.html">Barbería</a> · <a href="restaurante.html">Restaurante</a> · <a href="inmobiliaria.html">Inmobiliaria</a> · <a href="estetica.html">Estética</a> · <a href="peluqueria.html">Peluquería</a> · <a href="tienda.html">Tienda</a><br><a href="../#presupuesto">Quiero una web así para mi negocio</a></div>
+<script>
+(function(){var views=document.querySelectorAll(".dv"),btns=document.querySelectorAll(".dn button");
+function show(k,push){var ok=false;views.forEach(function(x){var m=x.dataset.v===k;x.classList.toggle("on",m);if(m)ok=true});if(!ok)return;btns.forEach(function(b){b.classList.toggle("on",b.dataset.v===k)});if(push)history.replaceState(null,"","#"+k);window.scrollTo(0,0)}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-v],[data-go],[data-wa]");if(!b)return;if(b.dataset.wa){document.getElementById("wk").style.display="block";return}if(b.dataset.go)show(b.dataset.go,true);else if(b.closest(".dn"))show(b.dataset.v,true)});
+document.querySelectorAll("form").forEach(function(f){f.addEventListener("submit",function(e){e.preventDefault();f.querySelector(".dok").style.display="block"})});
+(function(){var bk=document.querySelector(".bk");if(!bk)return;var sl=JSON.parse(bk.dataset.slots),dd=bk.querySelector(".bd7"),bs=bk.querySelector(".bs"),sm=bk.querySelector(".sm"),ok=bk.querySelector("#bk-ok"),day=0,pick=null,N=["dom","lun","mar","mié","jue","vie","sáb"],MS=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+var base=new Date();base.setHours(12,0,0,0);var days=[];for(var i=0;i<10;i++){var x=new Date(base);x.setDate(base.getDate()+i);days.push(x)}
+function busy(di,si){return ((di*7+si*5+3)%11)%3===0||((di+si)%5===0&&si%2===1)}
+function lab(x){return N[x.getDay()]+" "+x.getDate()+" "+MS[x.getMonth()]}
+function drawD(){dd.innerHTML="";days.forEach(function(x,i){var b=document.createElement("button");b.type="button";b.className=i===day?"on":"";b.innerHTML=N[x.getDay()]+"<b>"+x.getDate()+"</b>";b.onclick=function(){day=i;pick=null;drawD();drawS();sum()};dd.appendChild(b)})}
+function drawS(){bs.innerHTML="";sl.forEach(function(h,i){var b=document.createElement("button");b.type="button";b.textContent=h;var oc=busy(day,i);if(oc){b.disabled=true;b.setAttribute("aria-label",h+" ocupado")}else{b.setAttribute("aria-label",h+" libre")}if(pick===i)b.className="on";b.onclick=function(){pick=i;drawS();sum()};bs.appendChild(b)})}
+function sum(){ok.style.display="none";sm.textContent=pick===null?"Aún no has elegido hueco.":"Has elegido: "+lab(days[day])+", "+sl[pick]}
+bk.addEventListener("click",function(e){var b=e.target.closest("[data-ok],[data-pay]");if(!b)return;ok.style.display="block";if(pick===null){ok.textContent="Elige primero un hueco libre.";return}ok.textContent=b.dataset.pay?"Demostración: aquí se abriría el pago seguro de la señal (por ejemplo con Stripe), y el dinero iría a la cuenta del negocio.":"Demostración: en tu web real, el hueco "+lab(days[day])+", "+sl[pick]+" quedaría reservado y pasaría a verse como ocupado."});
+drawD();drawS();sum()})();
+
+var h=location.hash.slice(1);if(h)show(h,false)})();
+</script></body></html>
