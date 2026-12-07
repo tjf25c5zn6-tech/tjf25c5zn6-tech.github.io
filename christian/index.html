@@ -56,7 +56,7 @@ footer{text-align:center;color:var(--mut);font-size:.9rem;padding:34px 20px 10px
 <div id="lb" role="dialog" aria-modal="true" aria-label="Visor"><button class="x" type="button" data-al-es="Cerrar" data-al-en="Close" aria-label="Cerrar">✕</button><button class="p" type="button" data-al-es="Anterior" data-al-en="Previous" aria-label="Anterior">‹</button><div class="box" id="box"></div><button class="n" type="button" data-al-es="Siguiente" data-al-en="Next" aria-label="Siguiente">›</button><div class="c" id="cnt"></div></div>
 <script>
 /* GALERÍA: para añadir algo nuevo, se agrega una línea aquí y su archivo. t = v (vídeo) o f (foto) */
-var ITEMS=[["v","v16"],["v","v15"],["v","v12"],["v","v13"],["v","v14"],["f","f12"],["f","f11"],["v","v11"],["v","v10"],["v","v01"],["f","f01"],["v","v02"],["f","f02"],["v","v03"],["f","f03"],["v","v04"],["v","v05"],["f","f05"],["v","v06"],["f","f06"],["v","v07"],["f","f07"],["v","v08"],["f","f08"],["v","v09"],["f","f09"],["f","f10"]];
+var ITEMS=[["v","v17"],["v","v16"],["v","v15"],["v","v12"],["v","v13"],["v","v14"],["f","f12"],["f","f11"],["v","v11"],["v","v10"],["v","v01"],["f","f01"],["v","v02"],["f","f02"],["v","v03"],["f","f03"],["v","v04"],["v","v05"],["f","f05"],["v","v06"],["f","f06"],["v","v07"],["f","f07"],["v","v08"],["f","f08"],["v","v09"],["f","f09"],["f","f10"]];
 var LANG=(function(){try{var s=localStorage.getItem("lang");if(s)return s}catch(e){}return (navigator.language||"es").slice(0,2)==="es"?"es":"en"})();
 function setLang(l){LANG=l;try{localStorage.setItem("lang",l)}catch(e){}
 document.documentElement.lang=l;
