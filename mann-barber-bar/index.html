@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MANN Barber &amp; Bar · Barbería en Palma de Mallorca</title>
-<meta name="description" content="MANN Barber & Bar: tus barberos de confianza en Palma de Mallorca. Tres barberías en el centro: Palma Nº5, Palma Nº8 y Old Town. Reserva online o por WhatsApp.">
+<meta name="description" id="metaDesc" content="MANN Barber & Bar: tus barberos de confianza en Palma de Mallorca. Tres barberías en el centro: Palma Nº5, Palma Nº8 y Old Town. Reserva online o por WhatsApp.">
 <meta name="theme-color" content="#0e141c">
 <meta property="og:title" content="MANN Barber & Bar · Palma de Mallorca">
 <meta property="og:description" content="Corte, barba y afeitado clásico. Reserva tu cita online.">
@@ -45,6 +45,9 @@ button{font:inherit;cursor:pointer}
 header{position:sticky;top:0;z-index:30;background:rgba(14,20,28,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:10px;padding-bottom:10px}
 nav .logo img{height:58px;width:auto;mix-blend-mode:lighten}
+.lang{background:var(--bg);color:var(--text);border:1px solid #3a4858;min-height:44px;padding:0 34px 0 12px;font:500 13px Inter,sans-serif;letter-spacing:.06em;cursor:pointer;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#d4b06a 50%),linear-gradient(135deg,#d4b06a 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.lang:focus{outline:2px solid var(--gold);outline-offset:1px}
+@media(max-width:760px){nav .menu{gap:10px}.lang{padding-right:28px;font-size:12px}nav .menu .btn{white-space:nowrap;letter-spacing:.06em;padding:12px 14px}}
 nav .menu{display:flex;align-items:center;gap:32px;font-size:13px;letter-spacing:.16em;text-transform:uppercase}
 nav .menu a:not(.btn){color:#c9c2b6}nav .menu a:not(.btn):hover{color:var(--gold)}
 @media(max-width:760px){nav .menu a:not(.btn){display:none}nav .menu .btn{padding:12px 18px}}
@@ -174,71 +177,73 @@ footer{background:var(--bg3);border-top:1px solid var(--line)}
 </svg>
 
 <div class="topbar"><div class="wrap">
-<span>Nº5 · Nº8 · Old Town — Centro de Palma</span>
+<span data-i18n="top">Nº5 · Nº8 · Old Town — Centro de Palma</span>
 <div class="links"><a href="https://www.instagram.com/mannbarberbar/">Instagram</a><a href="https://www.tiktok.com/@mannbarberbar">TikTok</a><a href="mailto:info@mannbarberbar.com">info@mannbarberbar.com</a></div>
 </div></div>
 
 <header><nav class="wrap">
-<a class="logo" href="#inicio" aria-label="MANN Barber & Bar, inicio"><img src="img/logo.jpg" alt="MANN Barber & Bar"></a>
-<div class="menu"><a href="#servicios">Servicios</a><a href="#equipo">Equipo</a><a href="#sedes">Sedes</a><a class="btn btn-gold" href="#reservar">Reservar cita</a></div>
+<a class="logo" href="#inicio" data-i18n-aria="ariaHome" aria-label="MANN Barber & Bar, inicio"><img src="img/logo.jpg" alt="MANN Barber & Bar"></a>
+<div class="menu"><a href="#servicios" data-i18n="navServices">Servicios</a><a href="#equipo" data-i18n="navTeam">Equipo</a><a href="#sedes" data-i18n="navShops">Sedes</a>
+<select id="lang" class="lang" data-i18n-aria="langLabel" aria-label="Idioma"><option value="es">ES · Español</option><option value="en">EN · English</option><option value="it">IT · Italiano</option><option value="pt">PT · Português</option><option value="sv">SV · Svenska</option></select>
+<a class="btn btn-gold" href="#reservar" data-i18n="navBook">Reservar cita</a></div>
 </nav></header>
 
 <main>
 <section id="inicio" class="wrap hero">
 <div class="hero-text">
 <p class="eyebrow">Barber &amp; Bar · Palma de Mallorca</p>
-<h1 class="serif">Tus barberos de <em>confianza</em> en Palma</h1>
-<p class="lead">Corte, barba y afeitado clásico, con una copa mientras esperas. Tres barberías en el centro y un equipo que habla tu idioma.</p>
-<div class="cta"><a class="btn btn-gold" href="#reservar">Reservar cita online</a><a class="btn btn-line" href="#servicios">Ver precios</a></div>
-<div class="stats"><div><b>3</b><span>Barberías</span></div><div><b>8</b><span>Barberos</span></div><div><b>5</b><span>Idiomas</span></div></div>
+<h1 class="serif" data-i18n-html="heroH1">Tus barberos de <em>confianza</em> en Palma</h1>
+<p class="lead" data-i18n="heroLead">Corte, barba y afeitado clásico, con una copa mientras esperas. Tres barberías en el centro y un equipo que habla tu idioma.</p>
+<div class="cta"><a class="btn btn-gold" href="#reservar" data-i18n="ctaBook">Reservar cita online</a><a class="btn btn-line" href="#servicios" data-i18n="ctaPrices">Ver precios</a></div>
+<div class="stats"><div><b>3</b><span data-i18n="statShops">Barberías</span></div><div><b>8</b><span data-i18n="statBarbers">Barberos</span></div><div><b>5</b><span data-i18n="statLangs">Idiomas</span></div></div>
 </div>
 <div class="mosaic">
-<img src="img/rodrigo.jpg" alt="Rodrigo, barbero de MANN">
-<img src="img/cristian.jpg" alt="Cristian, barbero de MANN">
-<img src="img/gio.jpg" alt="Gio, barbero de MANN">
-<img src="img/gabriel.jpg" alt="Gabriel, barbero de MANN">
+<img src="img/rodrigo.jpg" data-alt-barber="Rodrigo" alt="Rodrigo, barbero de MANN">
+<img src="img/cristian.jpg" data-alt-barber="Cristian" alt="Cristian, barbero de MANN">
+<img src="img/gio.jpg" data-alt-barber="Gio" alt="Gio, barbero de MANN">
+<img src="img/gabriel.jpg" data-alt-barber="Gabriel" alt="Gabriel, barbero de MANN">
 </div>
 </section>
 
 <section id="servicios" class="sec sec-alt"><div class="wrap">
-<div class="sec-head"><div><p class="eyebrow">01 — Carta</p><h2 class="serif">Servicios y precios</h2></div><p>Toca un servicio para empezar tu reserva.</p></div>
+<div class="sec-head"><div><p class="eyebrow" data-i18n="svcEyebrow">01 — Carta</p><h2 class="serif" data-i18n="svcTitle">Servicios y precios</h2></div><p data-i18n="svcSub">Toca un servicio para empezar tu reserva.</p></div>
 <div class="menu-grid" id="menuGrid"></div>
 <div class="lux">
-<div><p class="eyebrow" style="letter-spacing:.3em">La experiencia completa · 90 min</p><h3 class="serif">MANN Experiencia de lujo</h3><p>Nuestro servicio más completo, sin prisas y con todo el cuidado.</p></div>
-<div class="price"><span>80 €</span><a class="btn btn-gold" href="#reservar" data-svc="MANN Experiencia de lujo">Reservar</a></div>
+<div><p class="eyebrow" style="letter-spacing:.3em" data-i18n="luxEyebrow">La experiencia completa · 90 min</p><h3 class="serif" data-i18n-svc="lux">MANN Experiencia de lujo</h3><p data-i18n="luxDesc">Nuestro servicio más completo, sin prisas y con todo el cuidado.</p></div>
+<div class="price"><span>80 €</span><a class="btn btn-gold" href="#reservar" data-svc="lux" data-i18n="book">Reservar</a></div>
 </div>
 </div></section>
 
 <section id="equipo" class="sec"><div class="wrap">
-<div class="sec-head"><div><p class="eyebrow">02 — Equipo</p><h2 class="serif">Nuestros barberos</h2></div><p>Elige a tu barbero y reserva tu hueco en un minuto.</p></div>
+<div class="sec-head"><div><p class="eyebrow" data-i18n="teamEyebrow">02 — Equipo</p><h2 class="serif" data-i18n="teamTitle">Nuestros barberos</h2></div><p data-i18n="teamSub">Elige a tu barbero y reserva tu hueco en un minuto.</p></div>
 <div class="team" id="team"></div>
 </div></section>
 
 <section id="sedes" class="sec sec-alt"><div class="wrap">
-<div class="sec-head"><div><p class="eyebrow">03 — Sedes</p><h2 class="serif">Tres barberías en el centro</h2></div></div>
+<div class="sec-head"><div><p class="eyebrow" data-i18n="shopsEyebrow">03 — Sedes</p><h2 class="serif" data-i18n="shopsTitle">Tres barberías en el centro</h2></div></div>
 <div class="shops" id="shops"></div>
 </div></section>
 
 <section id="reservar" class="sec"><div class="wrap">
-<div class="sec-head"><div><p class="eyebrow">04 — Reserva</p><h2 class="serif">Reserva tu cita</h2></div><p>Cinco pasos y listo. Solo verás las horas que están libres.</p></div>
+<div class="sec-head"><div><p class="eyebrow" data-i18n="bookEyebrow">04 — Reserva</p><h2 class="serif" data-i18n="bookTitle">Reserva tu cita</h2></div><p data-i18n="bookSub">Cinco pasos y listo. Solo verás las horas que están libres.</p></div>
 
 <div id="bookDone" class="done" hidden>
 <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#d4b06a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>
 <h3 class="serif" id="doneTitle"></h3>
 <p id="doneText" style="white-space:pre-line"></p>
-<div class="cta" style="justify-content:center"><a class="btn btn-wa" id="doneWa" href="#"><svg class="ico"><use href="#i-wa"/></svg>Enviar por WhatsApp</a><button type="button" class="btn btn-line" id="doneReset">Hacer otra reserva</button></div>
+<div class="cta" style="justify-content:center"><a class="btn btn-wa" id="doneWa" href="#"><svg class="ico"><use href="#i-wa"/></svg>Enviar por WhatsApp</a><button type="button" class="btn btn-line" id="doneReset" data-i18n="again">Hacer otra reserva</button></div>
 </div>
 
 <div id="bookFlow">
-<ol class="steps" id="steps" aria-label="Pasos de la reserva"></ol>
+<ol class="steps" id="steps" data-i18n-aria="stepsAria" aria-label="Pasos de la reserva"></ol>
 <div class="book">
 <div class="panel">
 <div><span class="k" id="stepK"></span><h3 class="serif" id="stepTitle"></h3></div>
 <div id="stepBody"></div>
 <p class="err" id="bookErr" hidden></p>
-<div class="navrow"><button type="button" class="btn btn-line" id="backBtn">← Atrás</button><button type="button" class="btn btn-gold" id="nextBtn">Siguiente →</button></div>
+<div class="navrow"><button type="button" class="btn btn-line" id="backBtn" data-i18n="back">← Atrás</button><button type="button" class="btn btn-gold" id="nextBtn">Siguiente →</button></div>
 </div>
-<aside class="sum" aria-live="polite"><h3 class="serif">Resumen</h3><div id="sumRows"></div><div class="sum-total"><span>Total</span><b id="sumTotal">—</b></div></aside>
+<aside class="sum" aria-live="polite"><h3 class="serif" data-i18n="summary">Resumen</h3><div id="sumRows"></div><div class="sum-total"><span data-i18n="total">Total</span><b id="sumTotal">—</b></div></aside>
 </div>
 </div>
 </div></section>
@@ -246,10 +251,10 @@ footer{background:var(--bg3);border-top:1px solid var(--line)}
 
 <footer>
 <div class="wrap fgrid">
-<div class="fcol"><img src="img/logo.jpg" alt="MANN Barber & Bar" style="width:180px;mix-blend-mode:lighten"><span style="color:var(--dim)">Your trusted barbers in Palma de Mallorca.</span></div>
-<div class="fcol"><h4>Sedes</h4><span>Palma Nº5 · C/ Baró de Santa Maria del Sepulcre, 5</span><span>Palma Nº8 · C/ Baró de Santa Maria del Sepulcre, 8</span><span>Old Town · C/ de la Corderia, 9</span></div>
+<div class="fcol"><img src="img/logo.jpg" alt="MANN Barber & Bar" style="width:180px;mix-blend-mode:lighten"><span style="color:var(--dim)" data-i18n="footTag">Tus barberos de confianza en Palma de Mallorca.</span></div>
+<div class="fcol"><h4 data-i18n="footShops">Sedes</h4><span>Palma Nº5 · C/ Baró de Santa Maria del Sepulcre, 5</span><span>Palma Nº8 · C/ Baró de Santa Maria del Sepulcre, 8</span><span>Old Town · C/ de la Corderia, 9</span></div>
 <div class="fcol" id="footWa"><h4>WhatsApp</h4></div>
-<div class="fcol"><h4>Síguenos</h4>
+<div class="fcol"><h4 data-i18n="footFollow">Síguenos</h4>
 <a href="https://www.instagram.com/mannbarberbar/"><svg class="ico" style="width:18px;height:18px"><use href="#i-ig"/></svg>Instagram @mannbarberbar</a>
 <a href="https://www.tiktok.com/@mannbarberbar"><svg class="ico" style="width:18px;height:18px"><use href="#i-tt"/></svg>TikTok @mannbarberbar</a>
 <a href="mailto:info@mannbarberbar.com">info@mannbarberbar.com</a></div>
@@ -258,8 +263,8 @@ footer{background:var(--bg3);border-top:1px solid var(--line)}
 </footer>
 
 <div class="fab">
-<div class="fab-menu" id="fabMenu" role="dialog" aria-label="Elige barbería para WhatsApp" hidden><p>¿A qué barbería escribes?</p></div>
-<button type="button" class="fab-btn" id="fabBtn" aria-expanded="false" aria-controls="fabMenu" aria-label="WhatsApp de las barberías"><svg class="ico" style="width:28px;height:28px"><use href="#i-wa"/></svg></button>
+<div class="fab-menu" id="fabMenu" role="dialog" data-i18n-aria="fabTitle" aria-label="¿A qué barbería escribes?" hidden><p data-i18n="fabTitle">¿A qué barbería escribes?</p></div>
+<button type="button" class="fab-btn" id="fabBtn" aria-expanded="false" aria-controls="fabMenu" data-i18n-aria="fabAria" aria-label="WhatsApp de las barberías"><svg class="ico" style="width:28px;height:28px"><use href="#i-wa"/></svg></button>
 </div>
 
 <script>
@@ -274,23 +279,225 @@ const SHOPS = [
   { id: 'n8', n: '02', name: 'Palma Nº8', short: 'Nº8', addr: 'Carrer del Baró de Santa Maria del Sepulcre, 8\n07012 Palma de Mallorca', wa: '34692399940', phone: '692 399 940', map: 'Carrer del Baró de Santa Maria del Sepulcre 8, 07012 Palma' },
   { id: 'ot', n: '03', name: 'Palma Old Town', short: 'Old Town', addr: 'Carrer de la Corderia, 9\nCentre · 07002 Palma', wa: '34871531800', phone: '871 531 800', map: 'Carrer de la Corderia 9, 07002 Palma' }
 ];
+// [grupo, id, duración, precio] — los nombres de cada idioma están en I18N[..].svc
 const SERVICES = [
-  ['Corte', 'Corte de pelo', '45 min', '35 €'], ['Corte', 'Cabello y barba', '60 min', '55 €'], ['Corte', 'Corte niños', '30 min', '30 €'],
-  ['Barba y afeitado', 'Barba', '30 min', '30 €'], ['Barba y afeitado', 'Afeitado cabeza y barba', '45 min', '45 €'], ['Barba y afeitado', 'Cejas', '15 min', '15 €'],
-  ['Color', 'Color pelo', '30 min', '30 €'], ['Color', 'Color barba', '30 min', '25 €'],
-  ['Lujo', 'MANN Experiencia de lujo', '90 min', '80 €']
+  ['cut', 'cut', '45 min', '35 €'], ['cut', 'cutBeard', '60 min', '55 €'], ['cut', 'kids', '30 min', '30 €'],
+  ['beard', 'beard', '30 min', '30 €'], ['beard', 'shave', '45 min', '45 €'], ['beard', 'brows', '15 min', '15 €'],
+  ['color', 'colorHair', '30 min', '30 €'], ['color', 'colorBeard', '30 min', '25 €'],
+  ['lux', 'lux', '90 min', '80 €']
 ];
-// Barbería de cada barbero: 'Palma Nº5', 'Palma Nº8' o 'Palma Old Town' 
+// [nombre, idiomas que habla, barbería]
 const BARBERS = [
-  ['Gio', ['Español', 'Inglés'], 'Palma Nº5'],
-  ['Merly', ['Español', 'Inglés'], 'Palma Nº5'],
-  ['Cristian', ['Español', 'Inglés'], 'Palma Nº5'],
-  ['Daniele', ['Español', 'Inglés', 'Italiano'], 'Palma Old Town'],
-  ['Rodrigo', ['Español', 'Inglés', 'Italiano', 'Portugués'], 'Palma Nº8'],
-  ['Gabriele', ['Español', 'Inglés', 'Italiano'], 'Palma Nº8'],
-  ['Gabriel', ['Español', 'Inglés'], 'Palma Old Town'],
-  ['Rael', ['Inglés', 'Sueco'], 'Palma Nº8']
+  ['Gio', ['es', 'en'], 'Palma Nº5'],
+  ['Merly', ['es', 'en'], 'Palma Nº5'],
+  ['Cristian', ['es', 'en'], 'Palma Nº5'],
+  ['Daniele', ['es', 'en', 'it'], 'Palma Old Town'],
+  ['Rodrigo', ['es', 'en', 'it', 'pt'], 'Palma Nº8'],
+  ['Gabriele', ['es', 'en', 'it'], 'Palma Nº8'],
+  ['Gabriel', ['es', 'en'], 'Palma Old Town'],
+  ['Rael', ['en', 'sv'], 'Palma Nº8']
 ];
+
+/* ============ TRADUCCIONES ============ */
+const I18N = {
+  es: {
+    locale: 'es-ES', pageTitle: 'MANN Barber & Bar · Barbería en Palma de Mallorca',
+    metaDesc: 'MANN Barber & Bar: tus barberos de confianza en Palma de Mallorca. Tres barberías en el centro: Palma Nº5, Palma Nº8 y Old Town. Reserva online o por WhatsApp.',
+    langLabel: 'Idioma', ariaHome: 'MANN Barber & Bar, inicio', top: 'Nº5 · Nº8 · Old Town — Centro de Palma',
+    navServices: 'Servicios', navTeam: 'Equipo', navShops: 'Sedes', navBook: 'Reservar cita',
+    heroH1: 'Tus barberos de <em>confianza</em> en Palma',
+    heroLead: 'Corte, barba y afeitado clásico, con una copa mientras esperas. Tres barberías en el centro y un equipo que habla tu idioma.',
+    ctaBook: 'Reservar cita online', ctaPrices: 'Ver precios', statShops: 'Barberías', statBarbers: 'Barberos', statLangs: 'Idiomas',
+    altBarber: '{n}, barbero de MANN',
+    svcEyebrow: '01 — Carta', svcTitle: 'Servicios y precios', svcSub: 'Toca un servicio para empezar tu reserva.',
+    luxEyebrow: 'La experiencia completa · 90 min', luxDesc: 'Nuestro servicio más completo, sin prisas y con todo el cuidado.', book: 'Reservar',
+    teamEyebrow: '02 — Equipo', teamTitle: 'Nuestros barberos', teamSub: 'Elige a tu barbero y reserva tu hueco en un minuto.',
+    shopsEyebrow: '03 — Sedes', shopsTitle: 'Tres barberías en el centro',
+    bookEyebrow: '04 — Reserva', bookTitle: 'Reserva tu cita', bookSub: 'Cinco pasos y listo. Solo verás las horas que están libres.',
+    again: 'Hacer otra reserva', stepsAria: 'Pasos de la reserva', back: '← Atrás', next: 'Siguiente →', summary: 'Resumen', total: 'Total',
+    footTag: 'Tus barberos de confianza en Palma de Mallorca.', footShops: 'Sedes', footFollow: 'Síguenos',
+    fabAria: 'WhatsApp de las barberías', fabTitle: '¿A qué barbería escribes?',
+    groups: { cut: 'Corte', beard: 'Barba y afeitado', color: 'Color' },
+    svc: { cut: 'Corte de pelo', cutBeard: 'Cabello y barba', kids: 'Corte niños', beard: 'Barba', shave: 'Afeitado cabeza y barba', brows: 'Cejas', colorHair: 'Color pelo', colorBeard: 'Color barba', lux: 'MANN Experiencia de lujo' },
+    langs: { es: 'Español', en: 'Inglés', it: 'Italiano', pt: 'Portugués', sv: 'Sueco' },
+    bookWith: 'Reservar con {n}', bookOnline: 'Reservar online', directions: 'Cómo llegar',
+    waHello: 'Hola MANN {shop}, quería información / reservar una cita.',
+    labels: ['Barbería', 'Servicio', 'Barbero', 'Día y hora', 'Tus datos'],
+    titles: ['¿En qué barbería?', '¿Qué te hacemos?', '¿Con quién?', '¿Qué día y a qué hora?', 'Tus datos de contacto'],
+    today: 'Hoy', tomorrow: 'Mañana', stepOf: 'Paso {n} de 5', sumDay: 'Día', sumTime: 'Hora',
+    checking: 'Comprobando huecos libres…', unavailable: '{t}, no disponible', struck: 'Las horas tachadas ya no están disponibles.',
+    noSlots: 'No quedan huecos este día con {b}. Prueba otro día u otro barbero.',
+    name: 'Nombre', phone: 'Teléfono (WhatsApp)', sending: 'Reservando…', confirm: 'Confirmar cita', sendReq: 'Enviar solicitud',
+    errCheck: 'No se pudo comprobar la disponibilidad. Inténtalo de nuevo o escríbenos por WhatsApp.',
+    errTaken: 'Lo sentimos, esa hora se acaba de ocupar. Elige otra.',
+    errSave: 'No se pudo guardar la cita. Inténtalo de nuevo o escríbenos por WhatsApp.',
+    whenAt: '{day} a las {time}', svcWith: '{svc} con {b}',
+    msgBooked: 'Hola MANN {shop}, he reservado: {svc} con {b}, {when}. Nombre: {name}, tel: {phone}.',
+    msgWant: 'Hola MANN {shop}, quiero reservar: {svc} con {b}, {when}. Nombre: {name}, tel: {phone}.',
+    openWaAgain: 'Abrir WhatsApp de nuevo', reqTitle: 'Solicitud lista, {name}', reqNote: 'Envía el mensaje de WhatsApp y la barbería te confirmará la cita.',
+    sendConfWa: 'Enviar confirmación por WhatsApp', confirmed: '¡Cita confirmada, {name}!'
+  },
+  en: {
+    locale: 'en-GB', pageTitle: 'MANN Barber & Bar · Barbershop in Palma de Mallorca',
+    metaDesc: 'MANN Barber & Bar: your trusted barbers in Palma de Mallorca. Three barbershops in the city centre: Palma Nº5, Palma Nº8 and Old Town. Book online or via WhatsApp.',
+    langLabel: 'Language', ariaHome: 'MANN Barber & Bar, home', top: 'Nº5 · Nº8 · Old Town — Palma city centre',
+    navServices: 'Services', navTeam: 'Team', navShops: 'Locations', navBook: 'Book now',
+    heroH1: 'Your <em>trusted</em> barbers in Palma',
+    heroLead: 'Haircuts, beards and classic shaves, with a drink while you wait. Three barbershops in the city centre and a team that speaks your language.',
+    ctaBook: 'Book online', ctaPrices: 'See prices', statShops: 'Barbershops', statBarbers: 'Barbers', statLangs: 'Languages',
+    altBarber: '{n}, barber at MANN',
+    svcEyebrow: '01 — Menu', svcTitle: 'Services & prices', svcSub: 'Tap a service to start your booking.',
+    luxEyebrow: 'The full experience · 90 min', luxDesc: 'Our most complete service, unhurried and with every detail taken care of.', book: 'Book',
+    teamEyebrow: '02 — Team', teamTitle: 'Our barbers', teamSub: 'Choose your barber and book your slot in a minute.',
+    shopsEyebrow: '03 — Locations', shopsTitle: 'Three barbershops in the city centre',
+    bookEyebrow: '04 — Booking', bookTitle: 'Book your appointment', bookSub: 'Five steps and you’re done. You’ll only see times that are free.',
+    again: 'Make another booking', stepsAria: 'Booking steps', back: '← Back', next: 'Next →', summary: 'Summary', total: 'Total',
+    footTag: 'Your trusted barbers in Palma de Mallorca.', footShops: 'Locations', footFollow: 'Follow us',
+    fabAria: 'Barbershops on WhatsApp', fabTitle: 'Which barbershop are you messaging?',
+    groups: { cut: 'Haircut', beard: 'Beard & shave', color: 'Colour' },
+    svc: { cut: 'Haircut', cutBeard: 'Haircut & beard', kids: 'Kids’ haircut', beard: 'Beard', shave: 'Head & beard shave', brows: 'Eyebrows', colorHair: 'Hair colour', colorBeard: 'Beard colour', lux: 'MANN Luxury Experience' },
+    langs: { es: 'Spanish', en: 'English', it: 'Italian', pt: 'Portuguese', sv: 'Swedish' },
+    bookWith: 'Book with {n}', bookOnline: 'Book online', directions: 'Get directions',
+    waHello: 'Hi MANN {shop}, I’d like some information / to book an appointment.',
+    labels: ['Barbershop', 'Service', 'Barber', 'Date & time', 'Your details'],
+    titles: ['Which barbershop?', 'What can we do for you?', 'Who with?', 'Which day and time?', 'Your contact details'],
+    today: 'Today', tomorrow: 'Tomorrow', stepOf: 'Step {n} of 5', sumDay: 'Date', sumTime: 'Time',
+    checking: 'Checking available times…', unavailable: '{t}, unavailable', struck: 'Crossed-out times are no longer available.',
+    noSlots: 'No times left this day with {b}. Try another day or another barber.',
+    name: 'Name', phone: 'Phone (WhatsApp)', sending: 'Booking…', confirm: 'Confirm appointment', sendReq: 'Send request',
+    errCheck: 'We couldn’t check availability. Please try again or message us on WhatsApp.',
+    errTaken: 'Sorry, that time has just been taken. Please choose another one.',
+    errSave: 'We couldn’t save your appointment. Please try again or message us on WhatsApp.',
+    whenAt: '{day} at {time}', svcWith: '{svc} with {b}',
+    msgBooked: 'Hi MANN {shop}, I’ve booked: {svc} with {b}, {when}. Name: {name}, phone: {phone}.',
+    msgWant: 'Hi MANN {shop}, I’d like to book: {svc} with {b}, {when}. Name: {name}, phone: {phone}.',
+    openWaAgain: 'Open WhatsApp again', reqTitle: 'Request ready, {name}', reqNote: 'Send the WhatsApp message and the barbershop will confirm your appointment.',
+    sendConfWa: 'Send confirmation via WhatsApp', confirmed: 'Appointment confirmed, {name}!'
+  },
+  it: {
+    locale: 'it-IT', pageTitle: 'MANN Barber & Bar · Barberia a Palma di Maiorca',
+    metaDesc: 'MANN Barber & Bar: i tuoi barbieri di fiducia a Palma di Maiorca. Tre barberie in centro: Palma Nº5, Palma Nº8 e Old Town. Prenota online o su WhatsApp.',
+    langLabel: 'Lingua', ariaHome: 'MANN Barber & Bar, home', top: 'Nº5 · Nº8 · Old Town — Centro di Palma',
+    navServices: 'Servizi', navTeam: 'Team', navShops: 'Sedi', navBook: 'Prenota',
+    heroH1: 'I tuoi barbieri di <em>fiducia</em> a Palma',
+    heroLead: 'Taglio, barba e rasatura classica, con un drink mentre aspetti. Tre barberie in centro e un team che parla la tua lingua.',
+    ctaBook: 'Prenota online', ctaPrices: 'Vedi i prezzi', statShops: 'Barberie', statBarbers: 'Barbieri', statLangs: 'Lingue',
+    altBarber: '{n}, barbiere di MANN',
+    svcEyebrow: '01 — Listino', svcTitle: 'Servizi e prezzi', svcSub: 'Tocca un servizio per iniziare la prenotazione.',
+    luxEyebrow: 'L’esperienza completa · 90 min', luxDesc: 'Il nostro servizio più completo, senza fretta e curato in ogni dettaglio.', book: 'Prenota',
+    teamEyebrow: '02 — Team', teamTitle: 'I nostri barbieri', teamSub: 'Scegli il tuo barbiere e prenota il tuo posto in un minuto.',
+    shopsEyebrow: '03 — Sedi', shopsTitle: 'Tre barberie in centro',
+    bookEyebrow: '04 — Prenotazione', bookTitle: 'Prenota il tuo appuntamento', bookSub: 'Cinque passaggi e hai finito. Vedrai solo gli orari liberi.',
+    again: 'Fai un’altra prenotazione', stepsAria: 'Passaggi della prenotazione', back: '← Indietro', next: 'Avanti →', summary: 'Riepilogo', total: 'Totale',
+    footTag: 'I tuoi barbieri di fiducia a Palma di Maiorca.', footShops: 'Sedi', footFollow: 'Seguici',
+    fabAria: 'WhatsApp delle barberie', fabTitle: 'A quale barberia scrivi?',
+    groups: { cut: 'Taglio', beard: 'Barba e rasatura', color: 'Colore' },
+    svc: { cut: 'Taglio di capelli', cutBeard: 'Capelli e barba', kids: 'Taglio bambini', beard: 'Barba', shave: 'Rasatura testa e barba', brows: 'Sopracciglia', colorHair: 'Colore capelli', colorBeard: 'Colore barba', lux: 'MANN Esperienza di lusso' },
+    langs: { es: 'Spagnolo', en: 'Inglese', it: 'Italiano', pt: 'Portoghese', sv: 'Svedese' },
+    bookWith: 'Prenota con {n}', bookOnline: 'Prenota online', directions: 'Come arrivare',
+    waHello: 'Ciao MANN {shop}, vorrei informazioni / prenotare un appuntamento.',
+    labels: ['Barberia', 'Servizio', 'Barbiere', 'Giorno e ora', 'I tuoi dati'],
+    titles: ['In quale barberia?', 'Cosa ti facciamo?', 'Con chi?', 'Che giorno e a che ora?', 'I tuoi dati di contatto'],
+    today: 'Oggi', tomorrow: 'Domani', stepOf: 'Passaggio {n} di 5', sumDay: 'Giorno', sumTime: 'Ora',
+    checking: 'Verifico gli orari liberi…', unavailable: '{t}, non disponibile', struck: 'Gli orari barrati non sono più disponibili.',
+    noSlots: 'Nessun orario libero in questo giorno con {b}. Prova un altro giorno o un altro barbiere.',
+    name: 'Nome', phone: 'Telefono (WhatsApp)', sending: 'Prenotazione in corso…', confirm: 'Conferma appuntamento', sendReq: 'Invia richiesta',
+    errCheck: 'Non è stato possibile verificare la disponibilità. Riprova o scrivici su WhatsApp.',
+    errTaken: 'Ci dispiace, quell’orario è appena stato occupato. Scegline un altro.',
+    errSave: 'Non è stato possibile salvare l’appuntamento. Riprova o scrivici su WhatsApp.',
+    whenAt: '{day} alle {time}', svcWith: '{svc} con {b}',
+    msgBooked: 'Ciao MANN {shop}, ho prenotato: {svc} con {b}, {when}. Nome: {name}, tel: {phone}.',
+    msgWant: 'Ciao MANN {shop}, vorrei prenotare: {svc} con {b}, {when}. Nome: {name}, tel: {phone}.',
+    openWaAgain: 'Apri di nuovo WhatsApp', reqTitle: 'Richiesta pronta, {name}', reqNote: 'Invia il messaggio su WhatsApp e la barberia ti confermerà l’appuntamento.',
+    sendConfWa: 'Invia conferma su WhatsApp', confirmed: 'Appuntamento confermato, {name}!'
+  },
+  pt: {
+    locale: 'pt-PT', pageTitle: 'MANN Barber & Bar · Barbearia em Palma de Maiorca',
+    metaDesc: 'MANN Barber & Bar: os teus barbeiros de confiança em Palma de Maiorca. Três barbearias no centro: Palma Nº5, Palma Nº8 e Old Town. Marca online ou pelo WhatsApp.',
+    langLabel: 'Língua', ariaHome: 'MANN Barber & Bar, início', top: 'Nº5 · Nº8 · Old Town — Centro de Palma',
+    navServices: 'Serviços', navTeam: 'Equipa', navShops: 'Lojas', navBook: 'Marcar',
+    heroH1: 'Os teus barbeiros de <em>confiança</em> em Palma',
+    heroLead: 'Corte, barba e barbear clássico, com uma bebida enquanto esperas. Três barbearias no centro e uma equipa que fala a tua língua.',
+    ctaBook: 'Marcar online', ctaPrices: 'Ver preços', statShops: 'Barbearias', statBarbers: 'Barbeiros', statLangs: 'Línguas',
+    altBarber: '{n}, barbeiro da MANN',
+    svcEyebrow: '01 — Carta', svcTitle: 'Serviços e preços', svcSub: 'Toca num serviço para começar a tua marcação.',
+    luxEyebrow: 'A experiência completa · 90 min', luxDesc: 'O nosso serviço mais completo, sem pressas e com todo o cuidado.', book: 'Marcar',
+    teamEyebrow: '02 — Equipa', teamTitle: 'Os nossos barbeiros', teamSub: 'Escolhe o teu barbeiro e marca a tua hora num minuto.',
+    shopsEyebrow: '03 — Lojas', shopsTitle: 'Três barbearias no centro',
+    bookEyebrow: '04 — Marcação', bookTitle: 'Marca a tua hora', bookSub: 'Cinco passos e está feito. Só verás as horas livres.',
+    again: 'Fazer outra marcação', stepsAria: 'Passos da marcação', back: '← Voltar', next: 'Seguinte →', summary: 'Resumo', total: 'Total',
+    footTag: 'Os teus barbeiros de confiança em Palma de Maiorca.', footShops: 'Lojas', footFollow: 'Segue-nos',
+    fabAria: 'WhatsApp das barbearias', fabTitle: 'Para que barbearia escreves?',
+    groups: { cut: 'Corte', beard: 'Barba e barbear', color: 'Coloração' },
+    svc: { cut: 'Corte de cabelo', cutBeard: 'Cabelo e barba', kids: 'Corte criança', beard: 'Barba', shave: 'Barbear cabeça e barba', brows: 'Sobrancelhas', colorHair: 'Coloração do cabelo', colorBeard: 'Coloração da barba', lux: 'MANN Experiência de luxo' },
+    langs: { es: 'Espanhol', en: 'Inglês', it: 'Italiano', pt: 'Português', sv: 'Sueco' },
+    bookWith: 'Marcar com {n}', bookOnline: 'Marcar online', directions: 'Como chegar',
+    waHello: 'Olá MANN {shop}, gostaria de informações / marcar uma hora.',
+    labels: ['Barbearia', 'Serviço', 'Barbeiro', 'Dia e hora', 'Os teus dados'],
+    titles: ['Em que barbearia?', 'O que vamos fazer?', 'Com quem?', 'Que dia e a que horas?', 'Os teus dados de contacto'],
+    today: 'Hoje', tomorrow: 'Amanhã', stepOf: 'Passo {n} de 5', sumDay: 'Dia', sumTime: 'Hora',
+    checking: 'A verificar horas livres…', unavailable: '{t}, indisponível', struck: 'As horas riscadas já não estão disponíveis.',
+    noSlots: 'Não há horas livres neste dia com {b}. Experimenta outro dia ou outro barbeiro.',
+    name: 'Nome', phone: 'Telefone (WhatsApp)', sending: 'A marcar…', confirm: 'Confirmar marcação', sendReq: 'Enviar pedido',
+    errCheck: 'Não foi possível verificar a disponibilidade. Tenta de novo ou escreve-nos pelo WhatsApp.',
+    errTaken: 'Lamentamos, essa hora acabou de ser ocupada. Escolhe outra.',
+    errSave: 'Não foi possível guardar a marcação. Tenta de novo ou escreve-nos pelo WhatsApp.',
+    whenAt: '{day} às {time}', svcWith: '{svc} com {b}',
+    msgBooked: 'Olá MANN {shop}, fiz uma marcação: {svc} com {b}, {when}. Nome: {name}, tel: {phone}.',
+    msgWant: 'Olá MANN {shop}, gostaria de marcar: {svc} com {b}, {when}. Nome: {name}, tel: {phone}.',
+    openWaAgain: 'Abrir o WhatsApp de novo', reqTitle: 'Pedido pronto, {name}', reqNote: 'Envia a mensagem pelo WhatsApp e a barbearia confirmará a tua marcação.',
+    sendConfWa: 'Enviar confirmação por WhatsApp', confirmed: 'Marcação confirmada, {name}!'
+  },
+  sv: {
+    locale: 'sv-SE', pageTitle: 'MANN Barber & Bar · Barbershop i Palma de Mallorca',
+    metaDesc: 'MANN Barber & Bar: dina pålitliga barberare i Palma de Mallorca. Tre barbershoppar i centrum: Palma Nº5, Palma Nº8 och Old Town. Boka online eller via WhatsApp.',
+    langLabel: 'Språk', ariaHome: 'MANN Barber & Bar, startsida', top: 'Nº5 · Nº8 · Old Town — Palmas centrum',
+    navServices: 'Tjänster', navTeam: 'Team', navShops: 'Salonger', navBook: 'Boka tid',
+    heroH1: 'Dina <em>pålitliga</em> barberare i Palma',
+    heroLead: 'Klippning, skägg och klassisk rakning, med en drink medan du väntar. Tre barbershoppar i centrum och ett team som talar ditt språk.',
+    ctaBook: 'Boka online', ctaPrices: 'Se priser', statShops: 'Barbershoppar', statBarbers: 'Barberare', statLangs: 'Språk',
+    altBarber: '{n}, barberare på MANN',
+    svcEyebrow: '01 — Meny', svcTitle: 'Tjänster och priser', svcSub: 'Tryck på en tjänst för att börja din bokning.',
+    luxEyebrow: 'Hela upplevelsen · 90 min', luxDesc: 'Vår mest kompletta tjänst, utan stress och med omsorg om varje detalj.', book: 'Boka',
+    teamEyebrow: '02 — Team', teamTitle: 'Våra barberare', teamSub: 'Välj din barberare och boka din tid på en minut.',
+    shopsEyebrow: '03 — Salonger', shopsTitle: 'Tre barbershoppar i centrum',
+    bookEyebrow: '04 — Bokning', bookTitle: 'Boka din tid', bookSub: 'Fem steg och klart. Du ser bara lediga tider.',
+    again: 'Gör en ny bokning', stepsAria: 'Bokningssteg', back: '← Tillbaka', next: 'Nästa →', summary: 'Sammanfattning', total: 'Totalt',
+    footTag: 'Dina pålitliga barberare i Palma de Mallorca.', footShops: 'Salonger', footFollow: 'Följ oss',
+    fabAria: 'Barbershopparnas WhatsApp', fabTitle: 'Vilken barbershop vill du skriva till?',
+    groups: { cut: 'Klippning', beard: 'Skägg och rakning', color: 'Färgning' },
+    svc: { cut: 'Klippning', cutBeard: 'Hår och skägg', kids: 'Barnklippning', beard: 'Skägg', shave: 'Rakning av huvud och skägg', brows: 'Ögonbryn', colorHair: 'Hårfärgning', colorBeard: 'Skäggfärgning', lux: 'MANN Lyxupplevelse' },
+    langs: { es: 'Spanska', en: 'Engelska', it: 'Italienska', pt: 'Portugisiska', sv: 'Svenska' },
+    bookWith: 'Boka hos {n}', bookOnline: 'Boka online', directions: 'Vägbeskrivning',
+    waHello: 'Hej MANN {shop}, jag vill ha information / boka en tid.',
+    labels: ['Barbershop', 'Tjänst', 'Barberare', 'Dag och tid', 'Dina uppgifter'],
+    titles: ['Vilken barbershop?', 'Vad vill du göra?', 'Hos vem?', 'Vilken dag och tid?', 'Dina kontaktuppgifter'],
+    today: 'Idag', tomorrow: 'Imorgon', stepOf: 'Steg {n} av 5', sumDay: 'Dag', sumTime: 'Tid',
+    checking: 'Kollar lediga tider…', unavailable: '{t}, inte ledig', struck: 'Överstrukna tider är inte längre lediga.',
+    noSlots: 'Inga lediga tider den här dagen hos {b}. Prova en annan dag eller en annan barberare.',
+    name: 'Namn', phone: 'Telefon (WhatsApp)', sending: 'Bokar…', confirm: 'Bekräfta bokning', sendReq: 'Skicka förfrågan',
+    errCheck: 'Vi kunde inte kontrollera lediga tider. Försök igen eller skriv till oss på WhatsApp.',
+    errTaken: 'Tyvärr blev den tiden precis bokad. Välj en annan.',
+    errSave: 'Vi kunde inte spara din bokning. Försök igen eller skriv till oss på WhatsApp.',
+    whenAt: '{day} kl. {time}', svcWith: '{svc} hos {b}',
+    msgBooked: 'Hej MANN {shop}, jag har bokat: {svc} hos {b}, {when}. Namn: {name}, tel: {phone}.',
+    msgWant: 'Hej MANN {shop}, jag vill boka: {svc} hos {b}, {when}. Namn: {name}, tel: {phone}.',
+    openWaAgain: 'Öppna WhatsApp igen', reqTitle: 'Förfrågan klar, {name}', reqNote: 'Skicka WhatsApp-meddelandet så bekräftar barbershoppen din tid.',
+    sendConfWa: 'Skicka bekräftelse via WhatsApp', confirmed: 'Bokningen är bekräftad, {name}!'
+  }
+};
+const LANGS = Object.keys(I18N);
+const pickLang = () => {
+  try { const q = new URLSearchParams(location.search).get('lang'); if (LANGS.includes(q)) return q; } catch (e) {}
+  try { const s = localStorage.getItem('mann-lang'); if (LANGS.includes(s)) return s; } catch (e) {}
+  const nav = (navigator.languages || [navigator.language || 'es']).map((l) => String(l).slice(0, 2).toLowerCase());
+  return nav.find((l) => LANGS.includes(l)) || 'es';
+};
+let LANG = pickLang();
+const T = () => I18N[LANG];
+const t = (k, v = {}) => String(T()[k] ?? I18N.es[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? '');
+const svcName = (id, lang) => (I18N[lang || LANG].svc[id] || id);
+
 const barberShop = (n) => (BARBERS.find((b) => b[0] === n) || [])[2] || null;
 const worksAt = (n, shop) => !shop || !barberShop(n) || barberShop(n) === shop;
 
@@ -311,49 +518,59 @@ const mapLink = (q) => 'https://www.google.com/maps/search/?api=1&query=' + enco
 const shopByName = (n) => SHOPS.find((s) => s.name === n);
 $('yr').textContent = new Date().getFullYear();
 
-/* ============ secciones estáticas ============ */
-['Corte', 'Barba y afeitado', 'Color'].forEach((g) => {
-  $('menuGrid').append(el('div', {}, el('h3', { text: g }),
-    SERVICES.filter((s) => s[0] === g).map(([, n, t, p]) => el('a', { class: 'svc', href: '#reservar', 'data-svc': n, 'aria-label': 'Reservar ' + n + ', ' + p },
-      el('span', { class: 'svc-row' }, el('span', { class: 'svc-name', text: n }), el('span', { class: 'svc-dots' }), el('span', { class: 'svc-price', text: p })),
-      el('span', { class: 'svc-time', text: t })))));
-});
-BARBERS.forEach(([n, langs, shop]) => {
-  $('team').append(el('div', { class: 'card' },
-    el('img', { src: 'img/' + n.toLowerCase() + '.jpg', alt: n + ', barbero de MANN', loading: 'lazy' }),
+/* ============ textos fijos y secciones ============ */
+function applyStatic() {
+  document.documentElement.lang = LANG;
+  document.title = t('pageTitle');
+  $('metaDesc').setAttribute('content', t('metaDesc'));
+  $('lang').value = LANG;
+  document.querySelectorAll('[data-i18n]').forEach((e) => { e.textContent = t(e.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-html]').forEach((e) => { e.innerHTML = t(e.dataset.i18nHtml); }); // solo textos propios, nunca datos del usuario
+  document.querySelectorAll('[data-i18n-aria]').forEach((e) => { e.setAttribute('aria-label', t(e.dataset.i18nAria)); });
+  document.querySelectorAll('[data-i18n-svc]').forEach((e) => { e.textContent = svcName(e.dataset.i18nSvc); });
+  document.querySelectorAll('[data-alt-barber]').forEach((e) => { e.alt = t('altBarber', { n: e.dataset.altBarber }); });
+}
+
+function buildSections() {
+  $('menuGrid').replaceChildren(...['cut', 'beard', 'color'].map((g) => el('div', {}, el('h3', { text: T().groups[g] }),
+    SERVICES.filter((s) => s[0] === g).map(([, id, time, p]) => el('a', { class: 'svc', href: '#reservar', 'data-svc': id, 'aria-label': t('book') + ': ' + svcName(id) + ', ' + p },
+      el('span', { class: 'svc-row' }, el('span', { class: 'svc-name', text: svcName(id) }), el('span', { class: 'svc-dots' }), el('span', { class: 'svc-price', text: p })),
+      el('span', { class: 'svc-time', text: time }))))));
+  $('team').replaceChildren(...BARBERS.map(([n, langs, shop]) => el('div', { class: 'card' },
+    el('img', { src: 'img/' + n.toLowerCase() + '.jpg', alt: t('altBarber', { n }), loading: 'lazy' }),
     el('div', { class: 'card-body' }, el('h3', { class: 'serif', text: n }),
       shop ? el('span', { style: 'color:var(--gold);font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-top:-6px', text: shop }) : null,
-      el('div', { class: 'chips' }, langs.map((l) => el('span', { text: l }))),
-      el('a', { class: 'card-link', href: '#reservar', 'data-barber': n }, 'Reservar con ' + n, el('span', { 'aria-hidden': 'true', text: '→' })))));
-});
-SHOPS.forEach((s) => {
-  const msg = 'Hola MANN ' + s.name + ', quería información / reservar una cita.';
-  $('shops').append(el('div', { class: 'shop' },
-    el('div', { class: 'shop-top' }, el('div', { class: 't' }, el('span', { text: s.n }), el('h3', { class: 'serif', text: s.name })), el('p', { text: s.addr, style: 'white-space:pre-line' })),
-    el('div', { class: 'shop-bot' },
-      el('a', { class: 'btn btn-wa', href: waLink(s.wa, msg), 'aria-label': 'WhatsApp ' + s.name + ', ' + s.phone }, waIcon(22), 'WhatsApp', el('span', { class: 'n', text: s.phone })),
-      el('div', { class: 'two' }, el('a', { class: 'btn btn-gold', href: '#reservar', 'data-shop': s.name, text: 'Reservar online' }), el('a', { class: 'btn btn-line', href: mapLink(s.map), text: 'Cómo llegar' })))));
-  $('footWa').append(el('a', { href: waLink(s.wa, msg) }, waIcon(16), s.short + ' · ' + s.phone));
-  $('fabMenu').append(el('a', { href: waLink(s.wa, msg) }, el('span', { class: 'dot' }, waIcon(18)), el('span', {}, el('b', { text: s.name }), el('small', { text: s.phone }))));
-});
+      el('div', { class: 'chips' }, langs.map((l) => el('span', { text: T().langs[l] }))),
+      el('a', { class: 'card-link', href: '#reservar', 'data-barber': n }, t('bookWith', { n }), el('span', { 'aria-hidden': 'true', text: '→' }))))));
+  const foot = $('footWa').querySelector('h4'), fabP = $('fabMenu').querySelector('p');
+  $('shops').replaceChildren(); $('footWa').replaceChildren(foot); $('fabMenu').replaceChildren(fabP);
+  SHOPS.forEach((s) => {
+    const href = waLink(s.wa, t('waHello', { shop: s.name }));
+    $('shops').append(el('div', { class: 'shop' },
+      el('div', { class: 'shop-top' }, el('div', { class: 't' }, el('span', { text: s.n }), el('h3', { class: 'serif', text: s.name })), el('p', { text: s.addr, style: 'white-space:pre-line' })),
+      el('div', { class: 'shop-bot' },
+        el('a', { class: 'btn btn-wa', href, 'aria-label': 'WhatsApp ' + s.name + ', ' + s.phone }, waIcon(22), 'WhatsApp', el('span', { class: 'n', text: s.phone })),
+        el('div', { class: 'two' }, el('a', { class: 'btn btn-gold', href: '#reservar', 'data-shop': s.name, text: t('bookOnline') }), el('a', { class: 'btn btn-line', href: mapLink(s.map), text: t('directions') })))));
+    $('footWa').append(el('a', { href }, waIcon(16), s.short + ' · ' + s.phone));
+    $('fabMenu').append(el('a', { href }, el('span', { class: 'dot' }, waIcon(18)), el('span', {}, el('b', { text: s.name }), el('small', { text: s.phone }))));
+  });
+}
 $('fabBtn').addEventListener('click', () => { const m = $('fabMenu'); m.hidden = !m.hidden; $('fabBtn').setAttribute('aria-expanded', String(!m.hidden)); });
 document.addEventListener('click', (e) => { if (!e.target.closest('.fab')) { $('fabMenu').hidden = true; $('fabBtn').setAttribute('aria-expanded', 'false'); } });
 
 /* ============ reserva ============ */
-const WD = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'], WDL = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
-const MO = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 const today = new Date(); today.setHours(0, 0, 0, 0);
 const DAYS = [...Array(14)].map((_, i) => new Date(today.getFullYear(), today.getMonth(), today.getDate() + i));
 const iso = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-const dayLong = (i) => (i === 0 ? 'Hoy, ' : i === 1 ? 'Mañana, ' : WDL[DAYS[i].getDay()] + ' ') + DAYS[i].getDate() + ' ' + MO[DAYS[i].getMonth()];
+const fmt = (d, o, lang) => d.toLocaleDateString(I18N[lang || LANG].locale, o);
+const dm = (i, lang) => DAYS[i].getDate() + ' ' + fmt(DAYS[i], { month: 'short' }, lang).replace('.', '');
+const dayLong = (i, lang) => (i < 2 ? I18N[lang || LANG][i === 0 ? 'today' : 'tomorrow'] + ', ' : fmt(DAYS[i], { weekday: 'long' }, lang) + ' ') + dm(i, lang);
 const TIMES = []; for (let m = OPEN_MIN; m <= CLOSE_MIN; m += STEP_MIN) TIMES.push(String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'));
-const LABELS = ['Barbería', 'Servicio', 'Barbero', 'Día y hora', 'Tus datos'];
-const TITLES = ['¿En qué barbería?', '¿Qué te hacemos?', '¿Con quién?', '¿Qué día y a qué hora?', 'Tus datos de contacto'];
 
 const S = { step: 1, shop: null, svc: null, barber: null, day: 0, time: null, name: '', phone: '', taken: new Set(), loading: false, sending: false, err: '' };
 const ok = () => [!!S.shop, !!S.svc, !!S.barber, !!S.time, !!(S.name.trim() && S.phone.trim())];
 const firstOpen = () => { const i = [S.shop, S.svc, S.barber, S.time].findIndex((x) => !x); return i < 0 ? 5 : i + 1; };
-const pastToday = (t) => { if (S.day !== 0) return false; const n = new Date(); return (+t.slice(0, 2) * 60 + +t.slice(3)) <= n.getHours() * 60 + n.getMinutes() + 30; };
+const pastToday = (tm) => { if (S.day !== 0) return false; const n = new Date(); return (+tm.slice(0, 2) * 60 + +tm.slice(3)) <= n.getHours() * 60 + n.getMinutes() + 30; };
 
 let reqId = 0;
 async function loadTaken() {
@@ -366,7 +583,7 @@ async function loadTaken() {
     if (id !== reqId) return;
     S.taken = new Set(Array.isArray(j.taken) ? j.taken : []);
     if (S.time && S.taken.has(S.time)) S.time = null;
-  } catch (e) { if (id === reqId) S.err = 'No se pudo comprobar la disponibilidad. Inténtalo de nuevo o escríbenos por WhatsApp.'; }
+  } catch (e) { if (id === reqId) S.err = 'errCheck'; }
   if (id === reqId) { S.loading = false; render(); }
 }
 
@@ -378,25 +595,25 @@ function stepBody() {
     SHOPS.map((s) => el('button', { type: 'button', class: 'opt opt-shop', 'aria-pressed': String(S.shop === s.name), onclick: () => go(worksAt(S.barber, s.name) ? { shop: s.name, time: null } : { shop: s.name, barber: null, time: null }) },
       el('span', { class: 'ot', text: s.name }), el('span', { class: 'os', text: s.addr, style: 'white-space:pre-line' })))));
   if (S.step === 2) b.append(el('div', { class: 'opts', style: 'grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))' },
-    SERVICES.map(([, n, t, p]) => el('button', { type: 'button', class: 'opt opt-svc', 'aria-pressed': String(S.svc === n), onclick: () => go({ svc: n }) },
-      el('span', {}, el('span', { class: 'ot', text: n }), el('span', { class: 'os', text: t })), el('span', { class: 'op', text: p })))));
+    SERVICES.map(([, id, time, p]) => el('button', { type: 'button', class: 'opt opt-svc', 'aria-pressed': String(S.svc === id), onclick: () => go({ svc: id }) },
+      el('span', {}, el('span', { class: 'ot', text: svcName(id) }), el('span', { class: 'os', text: time })), el('span', { class: 'op', text: p })))));
   if (S.step === 3) b.append(el('div', { class: 'opts', style: 'grid-template-columns:repeat(auto-fill,minmax(140px,1fr))' },
     BARBERS.filter(([n]) => worksAt(n, S.shop)).map(([n, l]) => el('button', { type: 'button', class: 'opt opt-bar', 'aria-pressed': String(S.barber === n), onclick: () => go({ barber: n, time: null }) },
-      el('img', { src: 'img/' + n.toLowerCase() + '.jpg', alt: '' }), el('span', { class: 'ot', text: n }), el('span', { class: 'os', text: l.join(' · ') })))));
+      el('img', { src: 'img/' + n.toLowerCase() + '.jpg', alt: '' }), el('span', { class: 'ot', text: n }), el('span', { class: 'os', text: l.map((x) => T().langs[x]).join(' · ') })))));
   if (S.step === 4) {
     b.append(el('div', { class: 'days' }, DAYS.map((d, i) => el('button', { type: 'button', class: 'day', 'aria-pressed': String(S.day === i), 'aria-label': dayLong(i), onclick: () => go({ day: i, time: null, step: 4 }) },
-      el('span', { text: i === 0 ? 'Hoy' : WD[d.getDay()] }), el('b', { text: d.getDate() }), el('span', { text: MO[d.getMonth()] })))));
-    if (S.loading) b.append(el('p', { class: 'note', style: 'padding-top:20px', text: 'Comprobando huecos libres…' }));
+      el('span', { text: i === 0 ? t('today') : fmt(d, { weekday: 'short' }).replace('.', '') }), el('b', { text: d.getDate() }), el('span', { text: fmt(d, { month: 'short' }).replace('.', '') })))));
+    if (S.loading) b.append(el('p', { class: 'note', style: 'padding-top:20px', text: t('checking') }));
     else {
-      const free = TIMES.filter((t) => !S.taken.has(t) && !pastToday(t));
-      b.append(el('div', { class: 'slots' }, TIMES.map((t) => { const off = S.taken.has(t) || pastToday(t);
-        return el('button', { type: 'button', class: 'slot', disabled: off ? '' : false, 'aria-pressed': String(S.time === t), 'aria-label': off ? t + ', no disponible' : t, text: t, onclick: () => go({ time: t, step: 4 }) }); })));
-      b.append(el('p', { class: 'note', style: 'margin-top:14px', text: free.length ? 'Las horas tachadas ya no están disponibles.' : 'No quedan huecos este día con ' + S.barber + '. Prueba otro día u otro barbero.' }));
+      const free = TIMES.filter((tm) => !S.taken.has(tm) && !pastToday(tm));
+      b.append(el('div', { class: 'slots' }, TIMES.map((tm) => { const off = S.taken.has(tm) || pastToday(tm);
+        return el('button', { type: 'button', class: 'slot', disabled: off ? '' : false, 'aria-pressed': String(S.time === tm), 'aria-label': off ? t('unavailable', { t: tm }) : tm, text: tm, onclick: () => go({ time: tm, step: 4 }) }); })));
+      b.append(el('p', { class: 'note', style: 'margin-top:14px', text: free.length ? t('struck') : t('noSlots', { b: S.barber }) }));
     }
   }
   if (S.step === 5) b.append(el('div', { class: 'fields' },
-    el('label', {}, 'Nombre', el('input', { type: 'text', autocomplete: 'name', value: S.name, oninput: (e) => { S.name = e.target.value; renderNav(); } })),
-    el('label', {}, 'Teléfono (WhatsApp)', el('input', { type: 'tel', autocomplete: 'tel', inputmode: 'tel', value: S.phone, oninput: (e) => { S.phone = e.target.value; renderNav(); } }))));
+    el('label', {}, t('name'), el('input', { type: 'text', autocomplete: 'name', value: S.name, oninput: (e) => { S.name = e.target.value; renderNav(); } })),
+    el('label', {}, t('phone'), el('input', { type: 'tel', autocomplete: 'tel', inputmode: 'tel', value: S.phone, oninput: (e) => { S.phone = e.target.value; renderNav(); } }))));
   return b;
 }
 
@@ -404,67 +621,80 @@ function renderNav() {
   const can = ok()[S.step - 1] && !S.sending;
   $('backBtn').disabled = S.step === 1;
   $('nextBtn').disabled = !can;
-  $('nextBtn').textContent = S.step === 5 ? (S.sending ? 'Reservando…' : API ? 'Confirmar cita' : 'Enviar solicitud') : 'Siguiente →';
+  $('nextBtn').textContent = S.step === 5 ? (S.sending ? t('sending') : API ? t('confirm') : t('sendReq')) : t('next');
   const svc = SERVICES.find((s) => s[1] === S.svc);
-  $('sumRows').replaceChildren(...[['Barbería', S.shop], ['Servicio', S.svc], ['Barbero', S.barber], ['Día', S.barber ? dayLong(S.day) : null], ['Hora', S.time]]
+  const L = T().labels;
+  $('sumRows').replaceChildren(...[[L[0], S.shop], [L[1], S.svc && svcName(S.svc)], [L[2], S.barber], [t('sumDay'), S.barber ? dayLong(S.day) : null], [t('sumTime'), S.time]]
     .map(([k, v]) => el('div', { class: 'sum-row' }, el('span', { text: k }), el('span', { text: v || '—' }))));
   $('sumTotal').textContent = svc ? svc[3] : '—';
 }
 
 function render() {
   const o = ok();
-  $('steps').replaceChildren(...LABELS.map((l, i) => {
+  $('steps').replaceChildren(...T().labels.map((l, i) => {
     const n = i + 1, cur = S.step === n, done = o[i] && !cur, open = o.slice(0, i).every(Boolean);
     return el('li', { class: cur ? 'cur' : done ? 'ok' : '' }, el('button', { type: 'button', disabled: open ? false : '', 'aria-current': cur ? 'step' : false, onclick: () => { S.step = n; render(); } },
       el('span', { class: 'num', text: done ? '✓' : n }), el('span', { class: 'lbl', text: l })));
   }));
-  $('stepK').textContent = 'Paso ' + S.step + ' de 5';
-  $('stepTitle').textContent = TITLES[S.step - 1];
+  $('stepK').textContent = t('stepOf', { n: S.step });
+  $('stepTitle').textContent = T().titles[S.step - 1];
   $('stepBody').replaceChildren(stepBody());
-  $('bookErr').hidden = !S.err; $('bookErr').textContent = S.err;
+  $('bookErr').hidden = !S.err; $('bookErr').textContent = S.err ? t(S.err) : '';
   renderNav();
 }
 
-function showDone(title, text, waUrl) {
+let DONE = null; // última cita, para poder traducir la pantalla final
+function showDone() {
+  const d = DONE, sv = svcName(d.svc);
+  const when = t('whenAt', { day: dayLong(d.day), time: d.time });
+  const text = t('svcWith', { svc: sv, b: d.barber }) + '\n' + when + '\n' + d.shop;
+  const msg = t(d.confirmed ? 'msgBooked' : 'msgWant', { shop: d.shop, svc: sv, b: d.barber, when, name: d.name, phone: d.phone });
   $('bookFlow').hidden = true; $('bookDone').hidden = false;
-  $('doneTitle').textContent = title; $('doneText').textContent = text; $('doneWa').href = waUrl;
-  $('reservar').scrollIntoView({ behavior: 'smooth' });
+  $('doneTitle').textContent = d.confirmed ? t('confirmed', { name: d.name }) : t('reqTitle', { name: d.name });
+  $('doneText').textContent = d.confirmed ? text : text + '\n\n' + t('reqNote');
+  $('doneWa').href = waLink(shopByName(d.shop).wa, msg);
+  $('doneWa').replaceChildren(waIcon(), d.confirmed ? t('sendConfWa') : t('openWaAgain'));
+  return $('doneWa').href;
 }
 
 async function submit() {
-  const shop = shopByName(S.shop);
-  const when = dayLong(S.day) + ' a las ' + S.time;
-  const text = S.svc + ' con ' + S.barber + '\n' + when + '\n' + S.shop;
-  const msg = 'Hola MANN ' + S.shop + ', ' + (API ? 'he reservado' : 'quiero reservar') + ': ' + S.svc + ' con ' + S.barber + ', ' + when + '. Nombre: ' + S.name.trim() + ', tel: ' + S.phone.trim() + '.';
+  const base = { shop: S.shop, svc: S.svc, barber: S.barber, day: S.day, time: S.time, name: S.name.trim(), phone: S.phone.trim() };
   if (!API) { // sin base de datos: la solicitud se envía por WhatsApp y la barbería confirma
-    const url = waLink(shop.wa, msg);
-    window.open(url, '_blank', 'noopener');
-    $('doneWa').innerHTML = ''; $('doneWa').append(waIcon(), 'Abrir WhatsApp de nuevo');
-    return showDone('Solicitud lista, ' + S.name.trim(), text + '\n\nEnvía el mensaje de WhatsApp y la barbería te confirmará la cita.', url);
+    DONE = Object.assign(base, { confirmed: false });
+    window.open(showDone(), '_blank', 'noopener');
+    return $('reservar').scrollIntoView({ behavior: 'smooth' });
   }
   S.sending = true; S.err = ''; renderNav();
   try {
     const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ shop: S.shop, service: S.svc, barber: S.barber, date: iso(DAYS[S.day]), time: S.time, name: S.name.trim(), phone: S.phone.trim() }) });
+      body: JSON.stringify({ shop: S.shop, service: svcName(S.svc, 'es'), barber: S.barber, date: iso(DAYS[S.day]), time: S.time, name: base.name, phone: base.phone, lang: LANG }) });
     const j = await r.json();
     S.sending = false;
-    if (j.ok) { $('doneWa').innerHTML = ''; $('doneWa').append(waIcon(), 'Enviar confirmación por WhatsApp'); return showDone('¡Cita confirmada, ' + S.name.trim() + '!', text, waLink(shop.wa, msg)); }
-    if (j.error === 'taken') { S.time = null; S.step = 4; S.err = 'Lo sentimos, esa hora se acaba de ocupar. Elige otra.'; await loadTaken(); return; }
+    if (j.ok) { DONE = Object.assign(base, { confirmed: true }); showDone(); return $('reservar').scrollIntoView({ behavior: 'smooth' }); }
+    if (j.error === 'taken') { S.time = null; S.step = 4; await loadTaken(); S.err = 'errTaken'; render(); return; }
     throw new Error(j.error || 'error');
-  } catch (e) { S.sending = false; S.err = 'No se pudo guardar la cita. Inténtalo de nuevo o escríbenos por WhatsApp.'; render(); }
+  } catch (e) { S.sending = false; S.err = 'errSave'; render(); }
 }
 
 $('backBtn').addEventListener('click', () => { if (S.step > 1) { S.step--; S.err = ''; render(); } });
 $('nextBtn').addEventListener('click', () => { if (!ok()[S.step - 1]) return; if (S.step === 5) submit(); else { S.step++; render(); } });
-$('doneReset').addEventListener('click', () => { Object.assign(S, { svc: null, barber: null, time: null, err: '' }); S.step = firstOpen(); $('bookDone').hidden = true; $('bookFlow').hidden = false; render(); loadTaken(); });
+$('doneReset').addEventListener('click', () => { DONE = null; Object.assign(S, { svc: null, barber: null, time: null, err: '' }); S.step = firstOpen(); $('bookDone').hidden = true; $('bookFlow').hidden = false; render(); loadTaken(); });
 document.addEventListener('click', (e) => {
   const a = e.target.closest('[data-svc],[data-barber],[data-shop]'); if (!a) return;
-  $('bookDone').hidden = true; $('bookFlow').hidden = false;
+  DONE = null; $('bookDone').hidden = true; $('bookFlow').hidden = false;
   if (a.dataset.svc) go({ svc: a.dataset.svc });
   if (a.dataset.barber) go({ barber: a.dataset.barber, shop: barberShop(a.dataset.barber) || S.shop, time: null });
   if (a.dataset.shop) go(worksAt(S.barber, a.dataset.shop) ? { shop: a.dataset.shop, time: null } : { shop: a.dataset.shop, barber: null, time: null });
 });
-render();
+
+function setLang(l) {
+  if (!LANGS.includes(l)) return;
+  LANG = l;
+  try { localStorage.setItem('mann-lang', l); } catch (e) {}
+  applyStatic(); buildSections(); render(); if (DONE) showDone();
+}
+$('lang').addEventListener('change', (e) => setLang(e.target.value));
+setLang(LANG);
 </script>
 </body>
 </html>
