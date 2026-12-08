@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pretty Nails · Aleja Londoño · Manicurista en Palma de Mallorca</title>
+<meta property="og:title" content="Pretty Nails · Aleja Londoño">
+<meta property="og:image" content="img/logo.webp">
+<meta name="theme-color" content="#a8174f">
+<meta name="description" content="Pretty Nails by Aleja Londoño: manicura, pedicura, uñas de gel y acrílicas, nail art, pestañas y cejas en Palma de Mallorca. Nail studio in Palma.">
+<link rel="icon" href="img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blush:#fbeaf0; --blush-2:#f4d3df; --raspberry:#a8174f; --raspberry-dark:#7c0f3a;
+    --gold:#c9a24a; --gold-light:#e7cf8f; --leaf:#6e7d52; --ink:#3a2a30; --muted:#6d5a61; --white:#fffdfb;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-padding-top:70px}
+  body{font-family:'Montserrat',sans-serif;color:var(--ink);background:var(--white);line-height:1.65}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:600;color:var(--raspberry);line-height:1.15}
+  .script{font-family:'Great Vibes',cursive;font-weight:400}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  .eyebrow{display:inline-block;font-size:.74rem;letter-spacing:.25em;text-transform:uppercase;color:var(--leaf);font-weight:600}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 26px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.9rem;letter-spacing:.03em;transition:transform .2s;cursor:pointer;border:0;font-family:inherit}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--raspberry);color:#fff;box-shadow:0 8px 22px -8px rgba(168,23,79,.6)}
+  .btn-outline{border:1.5px solid var(--gold);color:var(--raspberry);background:#fff}
+
+  /* ---------- Header ---------- */
+  header{position:sticky;top:0;z-index:40;background:rgba(255,253,251,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--blush-2)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .brand img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1.5px solid var(--gold)}
+  .brand span{font-family:'Great Vibes',cursive;font-size:1.9rem;color:var(--raspberry);line-height:1}
+  .menu{display:flex;gap:24px;list-style:none}
+  .menu a{text-decoration:none;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;font-weight:500}
+  .menu a:hover{color:var(--raspberry)}
+  .nav-right{display:flex;align-items:center;gap:12px}
+  .lang{display:flex;border:1.5px solid var(--gold);border-radius:999px;overflow:hidden}
+  .lang button{background:#fff;border:0;padding:6px 11px;font:600 .75rem 'Montserrat';color:var(--raspberry);cursor:pointer;letter-spacing:.05em}
+  .lang button.on{background:var(--raspberry);color:#fff}
+  .nav .btn{padding:9px 18px;font-size:.78rem}
+  .burger{display:none;background:none;border:0;width:40px;height:40px;cursor:pointer;color:var(--raspberry)}
+  .burger svg{width:26px;height:26px}
+
+  /* ---------- Hero ---------- */
+  .hero{background:radial-gradient(circle at 12% 18%,#fff 0,transparent 45%),radial-gradient(circle at 88% 85%,var(--blush-2) 0,transparent 50%),var(--blush)}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:40px;padding-top:64px;padding-bottom:72px}
+  .hero h1{font-size:clamp(2.4rem,5vw,3.7rem);margin:14px 0 4px}
+  .hero h1 em{font-style:italic;color:var(--raspberry-dark)}
+  .hero .by{font-size:2.3rem;color:var(--gold);display:block;margin-bottom:16px}
+  .hero p{max-width:480px;margin-bottom:28px;color:var(--muted)}
+  .actions{display:flex;flex-wrap:wrap;gap:12px}
+  .logo-frame{justify-self:center;width:min(420px,100%);aspect-ratio:1;border-radius:50%;background:#fff;padding:14px;box-shadow:0 30px 60px -25px rgba(168,23,79,.45),0 0 0 1px var(--gold-light)}
+  .logo-frame img{width:100%;height:100%;object-fit:contain;border-radius:50%}
+
+  /* ---------- Key facts strip ---------- */
+  .facts{background:var(--raspberry-dark);color:#fbe3ec}
+  .facts .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding-top:22px;padding-bottom:22px}
+  .fact{display:flex;align-items:center;gap:12px;font-size:.86rem;line-height:1.35}
+  .fact .i{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--gold-light);display:grid;place-items:center;font-size:1.05rem}
+  .fact b{display:block;color:#fff;font-weight:600}
+  .fact a{text-decoration:none}
+
+  /* ---------- Sections ---------- */
+  section{padding:88px 0}
+  .head{text-align:center;margin-bottom:46px}
+  .divider{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--gold);margin-bottom:10px}
+  .divider::before,.divider::after{content:"";height:1px;width:60px;background:linear-gradient(90deg,transparent,var(--gold))}
+  .divider::after{transform:scaleX(-1)}
+  .head h2{font-size:clamp(2rem,4vw,2.8rem)}
+  .head p{max-width:580px;margin:8px auto 0;color:var(--muted)}
+  .alt{background:var(--blush)}
+
+  /* Services */
+  .svc-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .svc{background:#fff;border:1px solid var(--blush-2);border-radius:24px;padding:30px 26px;display:flex;flex-direction:column}
+  .svc-top{display:flex;align-items:center;gap:14px;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--blush-2)}
+  .svc-top .i{width:52px;height:52px;border-radius:50%;background:var(--blush);border:1px solid var(--gold-light);display:grid;place-items:center;font-size:1.45rem}
+  .svc h3{font-size:1.65rem}
+  .svc ul{list-style:none;flex:1}
+  .svc li{padding:9px 0;border-bottom:1px dashed var(--blush-2)}
+  .svc li:last-child{border-bottom:0}
+  .svc li b{display:block;font-weight:600;font-size:.95rem}
+  .svc li span{font-size:.85rem;color:var(--muted)}
+  .svc-note{text-align:center;margin-top:28px;font-size:.9rem;color:var(--muted)}
+
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
+  .step{text-align:center;padding:10px 18px}
+  .step .n{width:62px;height:62px;margin:0 auto 14px;border-radius:50%;background:#fff;border:1.5px solid var(--gold);display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--raspberry);font-weight:600}
+  .step h3{font-size:1.45rem;margin-bottom:6px}
+  .step p{font-size:.92rem;color:var(--muted)}
+  .steps-cta{text-align:center;margin-top:30px}
+
+  /* Booking form */
+  .booking{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:start}
+  .booking .steps{grid-template-columns:1fr;gap:8px}
+  .booking .step{display:flex;gap:16px;text-align:left;align-items:flex-start;padding:10px 0}
+  .booking .step .n{margin:0;flex:none;width:52px;height:52px;font-size:1.5rem}
+  .form{background:#fff;border-radius:26px;padding:30px;border:1px solid var(--blush-2);box-shadow:0 30px 60px -40px rgba(124,15,58,.5)}
+  .form h3{font-size:1.7rem;margin-bottom:4px}
+  .form .sub{font-size:.88rem;color:var(--muted);margin-bottom:20px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .field{margin-bottom:16px}
+  .field label,.field legend{display:block;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--raspberry);margin-bottom:6px}
+  .field input,.field select,.field textarea{width:100%;font:inherit;font-size:.95rem;padding:12px 14px;border:1.5px solid var(--blush-2);border-radius:12px;background:var(--white);color:var(--ink);outline:none;transition:border-color .2s}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
+  .field textarea{min-height:80px;resize:vertical}
+  fieldset.field{border:0}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips label{margin:0;text-transform:none;letter-spacing:0;font-weight:500;font-size:.86rem;color:var(--ink);cursor:pointer}
+  .chips input{position:absolute;opacity:0;pointer-events:none}
+  .chips span{display:inline-block;padding:8px 14px;border-radius:999px;border:1.5px solid var(--blush-2);background:var(--white);transition:all .15s}
+  .chips input:checked + span{background:var(--raspberry);border-color:var(--raspberry);color:#fff}
+  .chips input:focus-visible + span{outline:2px solid var(--gold)}
+  .err{display:none;background:#fde8ee;color:var(--raspberry-dark);border-radius:10px;padding:10px 14px;font-size:.86rem;margin-bottom:14px}
+  .err.show{display:block}
+  .form .btn{width:100%;padding:15px;font-size:1rem;background:#25d366;box-shadow:0 10px 22px -10px rgba(37,211,102,.8)}
+  .form .btn svg{width:20px;height:20px;fill:#fff}
+  .form .hint{text-align:center;font-size:.78rem;color:var(--muted);margin-top:10px}
+
+  /* Gallery */
+  .gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+  .gallery figure{border-radius:20px;overflow:hidden;background:#fff;border:4px solid #fff;box-shadow:0 14px 30px -20px rgba(124,15,58,.5)}
+  .gallery img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .gallery figure:hover img{transform:scale(1.05)}
+  .g1,.g2{grid-column:span 3;aspect-ratio:4/3.3}
+  .g3,.g4,.g5{grid-column:span 2;aspect-ratio:3/3.8}
+
+  /* About */
+  .about{display:grid;grid-template-columns:1fr 1.2fr;gap:54px;align-items:center}
+  .about-img{border-radius:200px 200px 24px 24px;overflow:hidden;border:6px solid #fff;box-shadow:0 0 0 1px var(--gold-light),0 30px 60px -30px rgba(124,15,58,.5)}
+  .about-img img{aspect-ratio:3/4;object-fit:cover;width:100%}
+  .about h2{font-size:clamp(2rem,4vw,2.8rem);margin:8px 0 14px}
+  .about h2 .script{color:var(--gold);font-size:1.25em}
+  .about p{color:var(--muted)}
+  .values{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+  .value{background:#fff;border:1px solid var(--blush-2);border-radius:16px;padding:14px;text-align:center;font-size:.85rem}
+  .value .i{font-size:1.3rem;display:block;margin-bottom:4px}
+
+  /* FAQ */
+  .faq{max-width:760px;margin:0 auto}
+  details{background:#fff;border:1px solid var(--blush-2);border-radius:16px;margin-bottom:12px;padding:0 22px}
+  summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:600;display:flex;justify-content:space-between;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--gold);font-size:1.4rem;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{padding:0 0 18px;color:var(--muted);font-size:.93rem}
+
+  /* Contact */
+  .info{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:22px}
+  .box{background:#fff;border-radius:22px;padding:28px;border:1px solid var(--blush-2)}
+  .box h3{font-size:1.6rem;margin-bottom:14px}
+  .hours{width:100%;border-collapse:collapse;font-size:.92rem}
+  .hours td{padding:7px 0;border-bottom:1px dashed var(--blush-2)}
+  .hours td:last-child{text-align:right;font-weight:500}
+  .hours tr.today td{color:var(--raspberry);font-weight:600}
+  .closed{color:#a0848e}
+  .cl{display:flex;gap:12px;margin-bottom:15px;font-size:.93rem}
+  .cl b{display:block;color:var(--raspberry)}
+  .map{border-radius:22px;overflow:hidden;border:4px solid #fff;box-shadow:0 0 0 1px var(--gold-light);min-height:340px}
+  .map iframe{width:100%;height:100%;min-height:340px;border:0;display:block}
+
+  footer{background:var(--raspberry-dark);color:#f8dbe6;padding:50px 0 30px}
+  footer .cols{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:30px}
+  footer .script{font-size:2.6rem;color:#fff;display:block;line-height:1}
+  footer h4{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--gold-light);margin-bottom:10px}
+  footer ul{list-style:none;font-size:.88rem}
+  footer li{padding:3px 0}
+  footer a{text-decoration:none}
+  footer a:hover{color:#fff}
+  footer small{display:block;text-align:center;margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,.15);opacity:.7;font-size:.76rem}
+
+  .wa-float{position:fixed;right:18px;bottom:18px;z-index:50;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 24px -6px rgba(0,0,0,.35)}
+  .wa-float svg{width:30px;height:30px;fill:#fff}
+
+  @media (max-width:900px){
+    .burger{display:block}
+    .nav .btn-primary{display:none}
+    .menu{display:none;position:absolute;top:66px;left:0;right:0;flex-direction:column;gap:0;background:var(--white);border-bottom:1px solid var(--blush-2);box-shadow:0 20px 30px -20px rgba(0,0,0,.2)}
+    .menu.open{display:flex}
+    .menu a{display:block;padding:15px 22px;border-top:1px solid var(--blush)}
+    .hero .wrap{grid-template-columns:1fr;text-align:center;padding-top:36px}
+    .hero p{margin-left:auto;margin-right:auto}
+    .actions{justify-content:center}
+    .logo-frame{width:min(290px,78%);grid-row:1}
+    .facts .wrap{grid-template-columns:1fr 1fr;gap:18px}
+    .svc-groups,.steps,.booking{grid-template-columns:1fr}
+    .booking{gap:20px}
+    .form{padding:24px 18px}
+    .form .btn{margin-bottom:10px}
+    .about{grid-template-columns:1fr}
+    .about-img{max-width:320px;margin:0 auto}
+    .info,footer .cols{grid-template-columns:1fr}
+    .g1,.g2,.g5{grid-column:span 6}
+    .g3,.g4{grid-column:span 3}
+    .g5{aspect-ratio:4/3.3}
+    section{padding:66px 0}
+  }
+  @media (max-width:480px){
+    .facts .wrap{grid-template-columns:1fr}
+    .values{grid-template-columns:1fr}
+    .row{grid-template-columns:1fr;gap:0}
+    .brand span{font-size:1.6rem;white-space:nowrap}
+  }
+
+  /* ---------- Pages ---------- */
+  .page{display:none}
+  .page.active{display:block;animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .menu a.on{color:var(--raspberry);border-bottom:2px solid var(--gold);padding-bottom:3px}
+  .page-cta{text-align:center;margin-top:34px}
+  .home-links{padding:76px 0}
+  .qgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .q{position:relative;display:flex;flex-direction:column;min-height:230px;padding:26px 22px;border-radius:24px;background:#fff;border:1px solid var(--blush-2);text-decoration:none;transition:transform .25s,box-shadow .25s}
+  .q:hover{transform:translateY(-4px);box-shadow:0 22px 40px -26px rgba(124,15,58,.5)}
+  .q .qi{width:50px;height:50px;border-radius:50%;background:var(--blush);border:1px solid var(--gold-light);display:grid;place-items:center;font-size:1.4rem;margin-bottom:14px}
+  .q h3{font-size:1.6rem;margin-bottom:4px}
+  .q p{font-size:.88rem;color:var(--muted);flex:1}
+  .q .more{margin-top:14px;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+  .q-img{background-size:cover;background-position:center;justify-content:flex-end;border:0}
+  .q-img h3,.q-img p{color:#fff}
+  .q-img .more{color:var(--gold-light)}
+  .q-main{background:var(--raspberry);border:0}
+  .q-main h3{color:#fff}.q-main p{color:#f8dbe6}.q-main .qi{background:rgba(255,255,255,.15);border-color:var(--gold-light)}
+  .q-main .more{color:var(--gold-light)}
+  .tabbar{display:none}
+  .menu{gap:18px}
+  .menu a{white-space:nowrap;font-size:.74rem}
+  .brand span{white-space:nowrap}
+  @media (max-width:1180px) and (min-width:901px){ .nav .btn-primary{display:none} }
+  @media (max-width:900px){
+    .qgrid{grid-template-columns:1fr 1fr}
+    .q{min-height:190px;padding:20px 16px}
+    .q h3{font-size:1.35rem}
+    .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:45;background:rgba(255,253,251,.97);backdrop-filter:blur(8px);border-top:1px solid var(--blush-2);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+    .tabbar a{display:flex;flex-direction:column;align-items:center;gap:1px;text-decoration:none;font-size:.62rem;color:var(--muted);padding:4px 0;border-radius:12px}
+    .tabbar a span{font-size:1.2rem;filter:grayscale(.6);opacity:.7}
+    .tabbar a b{font-weight:600}
+    .tabbar a.on{color:var(--raspberry)}
+    .tabbar a.on span{filter:none;opacity:1}
+    .tabbar .tb-main.on,.tabbar .tb-main{color:var(--raspberry)}
+    body{padding-bottom:70px}
+    .wa-float{bottom:84px;width:52px;height:52px}
+  }
+  @media (max-width:420px){ .qgrid{grid-template-columns:1fr} .q{min-height:150px} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#inicio" class="brand"><img src="img/logo.webp" alt="Pretty Nails"><span>Pretty Nails</span></a>
+    <ul class="menu" id="menu">
+      <li><a href="#inicio" data-i="tHome"></a></li>
+      <li><a href="#servicios" data-i="nav1"></a></li>
+      <li><a href="#reservar" data-i="nav2"></a></li>
+      <li><a href="#galeria" data-i="nav3"></a></li>
+      <li><a href="#sobre-mi" data-i="nav4"></a></li>
+      <li><a href="#faq" data-i="nav5"></a></li>
+      <li><a href="#contacto" data-i="nav6"></a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button data-lang="es">ES</button><button data-lang="en">EN</button>
+      </div>
+      <a class="btn btn-primary" href="#reservar" data-i="book"></a>
+      <button class="burger" id="burger" aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<!-- 1. HERO -->
+<main class="page" id="inicio">
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow" data-i="heroEyebrow"></span>
+      <h1 data-i="heroTitle"></h1>
+      <span class="script by">by Aleja Londoño</span>
+      <p data-i="heroText"></p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#reservar" data-i="heroCta1"></a>
+        <a class="btn btn-outline" href="#servicios" data-i="heroCta2"></a>
+      </div>
+    </div>
+    <div class="logo-frame"><img src="img/logo.webp" alt="Pretty Nails · Aleja Londoño"></div>
+  </div>
+</section>
+
+<!-- 2. KEY FACTS -->
+<div class="facts">
+  <div class="wrap">
+    <div class="fact"><span class="i">★</span><div><b>4,6 Google</b><span data-i="fRating"></span></div></div>
+    <div class="fact"><span class="i">📍</span><div><b>Llevant, Palma</b>C/ d'Aragó, 128</div></div>
+    <div class="fact"><span class="i">🕙</span><div><b data-i="fHoursT"></b><span data-i="fHours"></span></div></div>
+    <a class="fact" href="tel:+34643496012"><span class="i">📞</span><div><b data-i="fPhoneT"></b>643 49 60 12</div></a>
+  </div>
+</div>
+
+
+<section class="home-links">
+  <div class="wrap">
+    <div class="head"><div class="divider">✦</div><h2 data-i="homeTitle"></h2><p data-i="homeSub"></p></div>
+    <div class="qgrid">
+      <a class="q" href="#servicios"><span class="qi">💅</span><h3 data-i="nav1"></h3><p data-i="qSvc"></p><span class="more" data-i="more"></span></a>
+      <a class="q q-img" href="#galeria" style="background-image:linear-gradient(180deg,rgba(124,15,58,.05),rgba(124,15,58,.85)),url('img/trabajo1.webp')"><h3 data-i="nav3"></h3><p data-i="qGal"></p><span class="more" data-i="more"></span></a>
+      <a class="q q-main" href="#reservar"><span class="qi">📅</span><h3 data-i="nav2"></h3><p data-i="qBook"></p><span class="more" data-i="more"></span></a>
+      <a class="q" href="#contacto"><span class="qi">📍</span><h3 data-i="nav6"></h3><p data-i="qCt"></p><span class="more" data-i="more"></span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- 3. SERVICES -->
+<section class="page" id="servicios">
+  <div class="wrap">
+    <div class="head"><div class="divider">✦</div><h2 data-i="svcTitle"></h2><p data-i="svcSub"></p></div>
+    <div class="svc-groups">
+      <div class="svc">
+        <div class="svc-top"><span class="i">💅</span><h3 data-i="g1"></h3></div>
+        <ul>
+          <li><b data-i="s1"></b><span data-i="s1d"></span></li>
+          <li><b data-i="s2"></b><span data-i="s2d"></span></li>
+          <li><b data-i="s3"></b><span data-i="s3d"></span></li>
+          <li><b data-i="s4"></b><span data-i="s4d"></span></li>
+        </ul>
+      </div>
+      <div class="svc">
+        <div class="svc-top"><span class="i">🌸</span><h3 data-i="g2"></h3></div>
+        <ul>
+          <li><b data-i="s5"></b><span data-i="s5d"></span></li>
+          <li><b data-i="s6"></b><span data-i="s6d"></span></li>
+          <li><b data-i="s7"></b><span data-i="s7d"></span></li>
+        </ul>
+      </div>
+      <div class="svc">
+        <div class="svc-top"><span class="i">👁️</span><h3 data-i="g3"></h3></div>
+        <ul>
+          <li><b data-i="s8"></b><span data-i="s8d"></span></li>
+          <li><b data-i="s9"></b><span data-i="s9d"></span></li>
+          <li><b data-i="s10"></b><span data-i="s10d"></span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="svc-note" data-i="svcNote"></p>
+    <div class="page-cta"><a class="btn btn-primary" href="#reservar" data-i="heroCta1"></a></div>
+  </div>
+</section>
+
+<!-- 4. HOW TO BOOK -->
+<section class="page alt" id="reservar">
+  <div class="wrap">
+    <div class="head"><div class="divider">✦</div><h2 data-i="stepsTitle"></h2><p data-i="stepsSub"></p></div>
+    <div class="booking">
+      <div class="steps">
+        <div class="step"><div class="n">1</div><div><h3 data-i="st1"></h3><p data-i="st1d"></p></div></div>
+        <div class="step"><div class="n">2</div><div><h3 data-i="st2"></h3><p data-i="st2d"></p></div></div>
+        <div class="step"><div class="n">3</div><div><h3 data-i="st3"></h3><p data-i="st3d"></p></div></div>
+      </div>
+
+      <form class="form" id="bookForm" novalidate>
+        <h3 data-i="fTitle"></h3>
+        <p class="sub" data-i="fSub"></p>
+        <div class="row">
+          <div class="field"><label for="fName" data-i="lName"></label><input id="fName" autocomplete="name" required></div>
+          <div class="field"><label for="fTel" data-i="lTel"></label><input id="fTel" type="tel" autocomplete="tel" required></div>
+        </div>
+        <fieldset class="field">
+          <legend data-i="lSvc"></legend>
+          <div class="chips" id="svcChips">
+            <label><input type="checkbox" value="s1"><span data-i="s1"></span></label>
+            <label><input type="checkbox" value="s2"><span data-i="s2"></span></label>
+            <label><input type="checkbox" value="s3"><span data-i="s3"></span></label>
+            <label><input type="checkbox" value="s4"><span data-i="s4"></span></label>
+            <label><input type="checkbox" value="s5"><span data-i="s5"></span></label>
+            <label><input type="checkbox" value="s7"><span data-i="s7"></span></label>
+            <label><input type="checkbox" value="s8"><span data-i="s8"></span></label>
+            <label><input type="checkbox" value="s9"><span data-i="s9"></span></label>
+            <label><input type="checkbox" value="s10"><span data-i="s10"></span></label>
+            <label><input type="checkbox" value="rm"><span data-i="sRm"></span></label>
+          </div>
+        </fieldset>
+        <div class="row">
+          <div class="field"><label for="fDate" data-i="lDate"></label><input id="fDate" type="date" required></div>
+          <div class="field"><label for="fTime" data-i="lTime"></label>
+            <select id="fTime">
+              <option value="any" data-i="tAny"></option>
+              <option value="am" data-i="tAm"></option>
+              <option value="pm" data-i="tPm"></option>
+              <option>10:00</option><option>11:00</option><option>12:00</option><option>13:00</option>
+              <option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option>18:00</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label for="fNotes" data-i="lNotes"></label><textarea id="fNotes" data-ph="phNotes"></textarea></div>
+        <div class="err" id="fErr"></div>
+        <button type="submit" class="btn btn-primary"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.3.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.3 1.1 1.2-4.2-.3-.4c-1-1.6-1.5-3.5-1.5-5.4C5.4 9.8 10.1 5.2 16 5.2s10.6 4.6 10.6 10.4S21.9 26.1 16 26.1z"/></svg><span data-i="fSend"></span></button>
+        <p class="hint" data-i="fHint"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- 5. GALLERY -->
+<section class="page" id="galeria">
+  <div class="wrap">
+    <div class="head"><div class="divider">✦</div><h2 data-i="galTitle"></h2><p data-i="galSub"></p></div>
+    <div class="gallery">
+      <figure class="g1"><img src="img/trabajo1.webp" alt="Nail art flores y dorado / floral and gold nail art"></figure>
+      <figure class="g2"><img src="img/trabajo2.webp" alt="Uñas rosa con flores / pink floral nails"></figure>
+      <figure class="g3"><img src="img/trabajo4.webp" alt="Animal print rojo / red leopard nails"></figure>
+      <figure class="g4"><img src="img/trabajo5.webp" alt="Animal print fucsia / pink leopard nails"></figure>
+      <figure class="g5"><img src="img/trabajo3.webp" alt="Diseño pintado a mano / hand-painted design"></figure>
+    </div>
+    <div class="page-cta"><a class="btn btn-primary" href="#reservar" data-i="galCta"></a></div>
+  </div>
+</section>
+
+<!-- 6. ABOUT -->
+<section class="page alt" id="sobre-mi">
+  <div class="wrap about">
+    <div class="about-img"><img src="img/trabajo2.webp" alt="Pretty Nails"></div>
+    <div>
+      <span class="eyebrow" data-i="nav4"></span>
+      <h2><span data-i="aboutHi"></span> <span class="script">Aleja</span></h2>
+      <p data-i="aboutText"></p>
+      <div class="values">
+        <div class="value"><span class="i">🤍</span><span data-i="v1"></span></div>
+        <div class="value"><span class="i">🎨</span><span data-i="v2"></span></div>
+        <div class="value"><span class="i">✨</span><span data-i="v3"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. FAQ -->
+<section class="page" id="faq">
+  <div class="wrap">
+    <div class="head"><div class="divider">✦</div><h2 data-i="faqTitle"></h2></div>
+    <div class="faq">
+      <details><summary data-i="q1"></summary><p data-i="a1"></p></details>
+      <details><summary data-i="q2"></summary><p data-i="a2"></p></details>
+      <details><summary data-i="q3"></summary><p data-i="a3"></p></details>
+      <details><summary data-i="q4"></summary><p data-i="a4"></p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 8. CONTACT -->
+<section class="page alt" id="contacto">
+  <div class="wrap">
+    <div class="head"><div class="divider">✦</div><h2 data-i="ctTitle"></h2><p data-i="ctSub"></p></div>
+    <div class="info">
+      <div class="box">
+        <h3 data-i="hoursT"></h3>
+        <table class="hours" id="hours">
+          <tr data-d="1"><td data-i="d1"></td><td>10:00 – 19:00</td></tr>
+          <tr data-d="2"><td data-i="d2"></td><td>10:00 – 19:00</td></tr>
+          <tr data-d="3"><td data-i="d3"></td><td>10:00 – 19:00</td></tr>
+          <tr data-d="4"><td data-i="d4"></td><td>10:00 – 19:00</td></tr>
+          <tr data-d="5"><td data-i="d5"></td><td>10:00 – 19:00</td></tr>
+          <tr data-d="6"><td data-i="d6"></td><td>10:00 – 17:00</td></tr>
+          <tr data-d="0"><td data-i="d0"></td><td class="closed" data-i="closed"></td></tr>
+        </table>
+      </div>
+      <div class="box">
+        <h3 data-i="contactT"></h3>
+        <div class="cl"><span>📍</span><div><b data-i="addrT"></b>C/ d'Aragó, 128, 1º A<br>Llevant, 07005 Palma</div></div>
+        <div class="cl"><span>📞</span><div><b data-i="fPhoneT"></b><a href="tel:+34643496012">+34 643 49 60 12</a></div></div>
+        <div class="cl"><span>💬</span><div><b>WhatsApp</b><a class="wa" href="#" target="_blank" rel="noopener" data-i="waLink"></a></div></div>
+        <a class="btn btn-outline" href="https://maps.google.com/maps/place//data=!4m2!3m1!1s0x1297939e8cc76a25:0x511598c6efa525d2" target="_blank" rel="noopener" data-i="directions"></a>
+      </div>
+      <div class="map"><iframe loading="lazy" title="Mapa / Map" src="https://maps.google.com/maps?q=Carrer%20d%27Arag%C3%B3%20128%2C%2007005%20Palma&z=16&output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><span class="script">Pretty Nails</span><p style="margin-top:10px;font-size:.88rem" data-i="footTag"></p></div>
+      <div><h4 data-i="footNav"></h4><ul>
+        <li><a href="#servicios" data-i="nav1"></a></li><li><a href="#galeria" data-i="nav3"></a></li>
+        <li><a href="#faq" data-i="nav5"></a></li><li><a href="#contacto" data-i="nav6"></a></li></ul></div>
+      <div><h4 data-i="contactT"></h4><ul>
+        <li>C/ d'Aragó, 128, 1º A · Palma</li><li><a href="tel:+34643496012">+34 643 49 60 12</a></li>
+        <li><a class="wa" href="#" target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
+    </div>
+    <small>© <span id="y"></span> Pretty Nails · Aleja Londoño</small>
+  </div>
+</footer>
+
+
+<nav class="tabbar" aria-label="Menú">
+  <a href="#inicio"><span>🏠</span><b data-i="tHome"></b></a>
+  <a href="#servicios"><span>💅</span><b data-i="nav1"></b></a>
+  <a href="#reservar" class="tb-main"><span>📅</span><b data-i="nav2"></b></a>
+  <a href="#galeria"><span>🌸</span><b data-i="nav3"></b></a>
+  <a href="#contacto"><span>📍</span><b data-i="nav6"></b></a>
+</nav>
+<a class="wa-float wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.3.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.7-.5-5.300-1.4l-.4-.2-4.3 1.1 1.2-4.2-.3-.4c-1-1.6-1.5-3.5-1.5-5.4C5.4 9.8 10.1 5.2 16 5.2s10.6 4.6 10.6 10.4S21.9 26.1 16 26.1zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.600-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.100.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+</a>
+
+<script>
+const T = {
+ es:{
+  nav1:"Servicios",nav2:"Reservar",nav3:"Trabajos",nav4:"Sobre mí",nav5:"Preguntas",nav6:"Contacto",
+  book:"Reservar cita",
+  heroEyebrow:"Manicurista en Palma de Mallorca",
+  heroTitle:"Uñas bonitas,<br><em>hechas con amor</em>",
+  heroText:"Manicura, pedicura, uñas de gel y acrílicas, diseños pintados a mano, pestañas y cejas. Cada set es único y pensado para ti.",
+  heroCta1:"Reserva por WhatsApp",heroCta2:"Ver servicios",
+  fRating:"Más de 50 reseñas",fHoursT:"Lun – Sáb",fHours:"Desde las 10:00",fPhoneT:"Teléfono",
+  svcTitle:"Servicios",svcSub:"Todo lo que necesitas para lucir manos, pies y mirada impecables.",
+  g1:"Uñas",g2:"Diseño y pies",g3:"Mirada",
+  s1:"Manicura",s1d:"Limpieza, cutículas, forma y esmaltado.",
+  s2:"Semipermanente",s2d:"Color brillante que dura semanas.",
+  s3:"Uñas de gel",s3d:"Extensiones o refuerzo con acabado natural.",
+  s4:"Uñas acrílicas",s4d:"Largo y forma a tu gusto, con relleno y mantenimiento.",
+  s5:"Nail art",s5d:"Flores en relieve, francesas, animal print y pedrería.",
+  s6:"Diseño a medida",s6d:"Trae tu foto de referencia y lo creamos juntas.",
+  s7:"Pedicura",s7d:"Pies cuidados con esmaltado tradicional o semipermanente.",
+  s8:"Extensiones de pestañas",s8d:"Una mirada más intensa y natural.",
+  s9:"Diseño de cejas",s9d:"Forma perfecta según tu rostro.",
+  s10:"Henna",s10d:"Cejas definidas y con color.",
+  svcNote:"Consulta precios y disponibilidad por WhatsApp.",
+  stepsTitle:"Cómo reservar",stepsSub:"Reservar tu cita es muy fácil.",
+  st1:"Rellena el formulario",st1d:"Tus datos, el servicio que quieres y el día que te va mejor.",
+  st2:"Envíalo por WhatsApp",st2d:"Se abre WhatsApp con todo escrito. Puedes añadir una foto de tu diseño.",
+  st3:"Confirmamos",st3d:"Te doy día y hora, ¡y a disfrutar!",
+  galTitle:"Mis trabajos",galSub:"Un poquito de lo que sale de mis manos.",
+  aboutHi:"Hola, soy",
+  aboutText:"En Pretty Nails te recibo en un espacio acogedor para que desconectes mientras cuido de tus manos. Me encanta el detalle: flores, líneas finas, relieves y combinaciones de color que te hagan sentir tú misma.",
+  v1:"Trato cercano y personal",v2:"Diseños únicos a mano",v3:"Higiene y calidad",
+  faqTitle:"Preguntas frecuentes",
+  q1:"¿Necesito cita previa?",a1:"Sí, trabajo con cita para dedicarte el tiempo que mereces. Escríbeme por WhatsApp o llámame.",
+  q2:"¿Puedo traer mi propio diseño?",a2:"¡Claro! Trae o envíame una foto y lo adaptamos a tus uñas.",
+  q3:"¿Cada cuánto tengo que hacer el relleno?",a3:"Normalmente cada 3–4 semanas, según el crecimiento de tu uña.",
+  q4:"¿Dónde estáis?",a4:"En C/ d'Aragó, 128, 1º A, en el barrio de Llevant (Palma).",
+  ctTitle:"Visítame",ctSub:"Te espero en Llevant, Palma.",
+  hoursT:"Horario",contactT:"Contacto",addrT:"Dirección",waLink:"Escríbeme aquí",directions:"Cómo llegar",
+  d1:"Lunes",d2:"Martes",d3:"Miércoles",d4:"Jueves",d5:"Viernes",d6:"Sábado",d0:"Domingo",closed:"Cerrado",
+  footTag:"Manicurista en Palma de Mallorca · Uñas, pies, pestañas y cejas.",footNav:"Navegación",
+  sRm:"Retirar gel/acrílico",
+  fTitle:"Pide tu cita",fSub:"Rellena tus datos y se abrirá WhatsApp con tu solicitud lista para enviar.",
+  lName:"Nombre",lTel:"Teléfono",lSvc:"¿Qué te quieres hacer?",lDate:"Día preferido",lTime:"Hora preferida",
+  tAny:"Cualquier hora",tAm:"Por la mañana",tPm:"Por la tarde",
+  lNotes:"Diseño o comentarios",phNotes:"Ej.: francesa rosa con flores, uñas largas cuadradas…",
+  fSend:"Enviar por WhatsApp",fHint:"Aleja te confirmará la cita por WhatsApp.",
+  eName:"Escribe tu nombre.",eTel:"Escribe tu teléfono.",eSvc:"Elige al menos un servicio.",eDate:"Elige un día a partir de hoy.",
+  eSun:"Los domingos está cerrado. Elige otro día.",eSat:"Los sábados se atiende hasta las 17:00. Elige una hora hasta las 16:00.",
+  mHi:"Hola Aleja 💅 Me gustaría reservar una cita:",mName:"Nombre",mTel:"Teléfono",mSvc:"Servicio",mDate:"Día",mTime:"Hora",mNotes:"Detalles",mBye:"¡Gracias!",
+  heroCta1:"Pide tu cita",
+  tHome:"Inicio",more:"Ver más →",homeTitle:"¿Qué quieres hacer?",homeSub:"Elige una sección o pide tu cita directamente.",
+  qSvc:"Uñas, pies, pestañas y cejas.",qGal:"Mira mis diseños.",qBook:"Pide tu cita en 1 minuto y envíala por WhatsApp.",qCt:"Horario, dirección y mapa.",
+  galCta:"Quiero mi diseño",
+  wa:"Hola Aleja, quiero reservar una cita 💅"
+ },
+ en:{
+  nav1:"Services",nav2:"Booking",nav3:"Gallery",nav4:"About me",nav5:"FAQ",nav6:"Contact",
+  book:"Book now",
+  heroEyebrow:"Nail artist in Palma de Mallorca",
+  heroTitle:"Beautiful nails,<br><em>made with love</em>",
+  heroText:"Manicures, pedicures, gel and acrylic nails, hand-painted designs, lashes and brows. Every set is unique and made just for you.",
+  heroCta1:"Book on WhatsApp",heroCta2:"See services",
+  fRating:"50+ reviews",fHoursT:"Mon – Sat",fHours:"From 10:00",fPhoneT:"Phone",
+  svcTitle:"Services",svcSub:"Everything you need for flawless hands, feet and eyes.",
+  g1:"Nails",g2:"Design & feet",g3:"Lashes & brows",
+  s1:"Manicure",s1d:"Cleaning, cuticle care, shaping and polish.",
+  s2:"Gel polish",s2d:"Glossy colour that lasts for weeks.",
+  s3:"Gel nails",s3d:"Extensions or overlay with a natural finish.",
+  s4:"Acrylic nails",s4d:"Your length and shape, with infills and upkeep.",
+  s5:"Nail art",s5d:"3D flowers, French tips, animal print and rhinestones.",
+  s6:"Custom design",s6d:"Bring your reference photo and we'll create it together.",
+  s7:"Pedicure",s7d:"Pampered feet with regular or gel polish.",
+  s8:"Lash extensions",s8d:"A fuller, natural-looking gaze.",
+  s9:"Brow shaping",s9d:"The perfect shape for your face.",
+  s10:"Henna brows",s10d:"Defined, tinted brows.",
+  svcNote:"Ask for prices and availability on WhatsApp.",
+  stepsTitle:"How to book",stepsSub:"Booking your appointment is easy.",
+  st1:"Fill in the form",st1d:"Your details, the service you want and the day that suits you.",
+  st2:"Send it on WhatsApp",st2d:"WhatsApp opens with everything written. You can add a photo of your design.",
+  st3:"We confirm",st3d:"I'll give you a day and time — then just enjoy!",
+  galTitle:"My work",galSub:"A little of what my hands create.",
+  aboutHi:"Hi, I'm",
+  aboutText:"At Pretty Nails I welcome you to a cosy space where you can switch off while I take care of your hands. I love the details: flowers, fine lines, 3D art and colour combinations that make you feel like yourself.",
+  v1:"Warm, personal care",v2:"Unique hand-made designs",v3:"Hygiene & quality",
+  faqTitle:"FAQ",
+  q1:"Do I need an appointment?",a1:"Yes, I work by appointment so I can give you the time you deserve. Message me on WhatsApp or call.",
+  q2:"Can I bring my own design?",a2:"Of course! Bring or send me a photo and we'll adapt it to your nails.",
+  q3:"How often do I need an infill?",a3:"Usually every 3–4 weeks, depending on how fast your nails grow.",
+  q4:"Where are you?",a4:"At C/ d'Aragó, 128, 1st floor A, in the Llevant area of Palma.",
+  ctTitle:"Visit me",ctSub:"Find me in Llevant, Palma.",
+  hoursT:"Opening hours",contactT:"Contact",addrT:"Address",waLink:"Message me here",directions:"Get directions",
+  d1:"Monday",d2:"Tuesday",d3:"Wednesday",d4:"Thursday",d5:"Friday",d6:"Saturday",d0:"Sunday",closed:"Closed",
+  footTag:"Nail artist in Palma de Mallorca · Nails, feet, lashes and brows.",footNav:"Menu",
+  sRm:"Gel/acrylic removal",
+  fTitle:"Request your appointment",fSub:"Fill in your details and WhatsApp will open with your request ready to send.",
+  lName:"Name",lTel:"Phone",lSvc:"What would you like?",lDate:"Preferred day",lTime:"Preferred time",
+  tAny:"Any time",tAm:"Morning",tPm:"Afternoon",
+  lNotes:"Design or comments",phNotes:"E.g. pink French tips with flowers, long square nails…",
+  fSend:"Send on WhatsApp",fHint:"Aleja will confirm your appointment on WhatsApp.",
+  eName:"Please enter your name.",eTel:"Please enter your phone number.",eSvc:"Choose at least one service.",eDate:"Choose a day from today onwards.",
+  eSun:"We're closed on Sundays. Please choose another day.",eSat:"On Saturdays we close at 17:00. Please choose a time up to 16:00.",
+  mHi:"Hi Aleja 💅 I'd like to book an appointment:",mName:"Name",mTel:"Phone",mSvc:"Service",mDate:"Day",mTime:"Time",mNotes:"Details",mBye:"Thank you!",
+  heroCta1:"Request appointment",
+  tHome:"Home",more:"See more →",homeTitle:"What would you like to do?",homeSub:"Pick a section or request your appointment straight away.",
+  qSvc:"Nails, feet, lashes and brows.",qGal:"Browse my designs.",qBook:"Request your appointment in 1 minute and send it on WhatsApp.",qCt:"Opening hours, address and map.",
+  galCta:"I want my design",
+  wa:"Hi Aleja, I'd like to book an appointment 💅"
+ }
+};
+function setLang(l){
+  const t=T[l]; document.documentElement.lang=l;
+  document.querySelectorAll('[data-i]').forEach(e=>{const k=e.dataset.i; if(t[k]!==undefined) e.innerHTML=t[k];});
+  document.querySelectorAll('.wa').forEach(a=>a.href='https://wa.me/34643496012?text='+encodeURIComponent(t.wa));
+  document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t[e.dataset.ph]);
+  window.curLang=l;
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
+  try{localStorage.setItem('pn-lang',l)}catch(e){}
+}
+let saved=null; try{saved=localStorage.getItem('pn-lang')}catch(e){}
+setLang(saved || ((navigator.language||'es').toLowerCase().startsWith('es')?'es':'en'));
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+const menu=document.getElementById('menu');
+document.getElementById('burger').onclick=()=>menu.classList.toggle('open');
+menu.querySelectorAll('a').forEach(a=>a.onclick=()=>menu.classList.remove('open'));
+
+// ---- Booking form -> WhatsApp ----
+const dateIn=document.getElementById('fDate');
+const pad=n=>String(n).padStart(2,'0');
+const now=new Date(); dateIn.min=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
+document.getElementById('bookForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const t=T[window.curLang||'es'], err=document.getElementById('fErr');
+  const name=document.getElementById('fName').value.trim();
+  const tel=document.getElementById('fTel').value.trim();
+  const svcs=[...document.querySelectorAll('#svcChips input:checked')].map(c=>t[c.value==='rm'?'sRm':c.value]);
+  const dv=dateIn.value, timeSel=document.getElementById('fTime');
+  const notes=document.getElementById('fNotes').value.trim();
+  let msg='';
+  if(!name) msg=t.eName; else if(!tel) msg=t.eTel; else if(!svcs.length) msg=t.eSvc;
+  else if(!dv || dv<dateIn.min) msg=t.eDate;
+  else {
+    const d=new Date(dv+'T12:00:00');
+    if(d.getDay()===0) msg=t.eSun;
+    else if(d.getDay()===6 && /^1[78]:/.test(timeSel.value)) msg=t.eSat;
+  }
+  if(msg){err.textContent=msg;err.classList.add('show');return;}
+  err.classList.remove('show');
+  const d=new Date(dv+'T12:00:00');
+  const dayTxt=d.toLocaleDateString(window.curLang==='en'?'en-GB':'es-ES',{weekday:'long',day:'numeric',month:'long'});
+  const timeTxt=timeSel.options[timeSel.selectedIndex].text;
+  let text=t.mHi+'\n\n'
+    +'👤 '+t.mName+': '+name+'\n'
+    +'📞 '+t.mTel+': '+tel+'\n'
+    +'💅 '+t.mSvc+': '+svcs.join(', ')+'\n'
+    +'📅 '+t.mDate+': '+dayTxt+'\n'
+    +'🕙 '+t.mTime+': '+timeTxt+'\n';
+  if(notes) text+='📝 '+t.mNotes+': '+notes+'\n';
+  text+='\n'+t.mBye;
+  window.open('https://wa.me/34643496012?text='+encodeURIComponent(text),'_blank');
+});
+
+// ---- Pages router ----
+const pages=[...document.querySelectorAll('.page')];
+function show(){
+  let id=(location.hash||'#inicio').slice(1);
+  if(!document.getElementById(id)||!document.getElementById(id).classList.contains('page')) id='inicio';
+  pages.forEach(p=>p.classList.toggle('active',p.id===id));
+  document.querySelectorAll('.menu a,.tabbar a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',show); show();
+document.getElementById('y').textContent=new Date().getFullYear();
+const r=document.querySelector('#hours tr[data-d="'+new Date().getDay()+'"]'); if(r) r.classList.add('today');
+</script>
+</body>
+</html>
