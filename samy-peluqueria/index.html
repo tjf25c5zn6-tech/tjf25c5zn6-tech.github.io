@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samy Peluquería</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident barbershop, warm and premium, short sentences.
+   IDEA: a gilded barbershop sign at night — black lacquer and gold leaf.
+   PICTURE: the Samy crest, large, glowing on black; real work photos below.
+   COLOUR and TYPE: black #0b0b0b, panel #141414, gold leaf gradient, barber-pole red/blue only in the logo. Playfair Display + Inter.
+   LAYOUT: compact sticky bar, hero crest, price boards, team, gallery scroller, rastas band, reviews, contact, footer. */
+:root{color-scheme:dark;--bg:#0b0b0b;--panel:#141414;--line:#2a2418;--ink:#f3eee4;--mute:#b8b0a1;--gold:#cfb06b;--goldg:linear-gradient(135deg,#e6cf91,#c8a862 55%,#a9884a);--wa:#25d366}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.serif{font-family:"Playfair Display",Georgia,serif;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(34px,6vw,52px);color:var(--gold);text-align:center;margin-bottom:28px}
+a{color:inherit}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}.wrap{max-width:1140px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 26px;font:600 14px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:1px solid var(--gold);color:var(--gold);background:transparent;cursor:pointer;transition:filter .2s,transform .2s}
+.btn.g{background:var(--goldg);color:#17130a;border-color:#e6cf91}.btn:hover{filter:brightness(1.1)}.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.card{background:var(--panel);border:1px solid var(--line);padding:clamp(22px,3vw,36px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:rgba(11,11,11,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:8px max(4vw,14px);min-height:64px}
+.bar img{width:46px;height:46px;flex:none}
+.nav{display:flex;gap:22px;margin-inline:auto;font:600 13px/1 Inter;letter-spacing:.06em;text-transform:uppercase}
+.nav a{text-decoration:none;color:var(--mute);padding:10px 0}.nav a:hover{color:var(--gold)}
+.lang{display:flex;border:1px solid var(--gold);border-radius:99px;overflow:hidden;flex:none}
+.lang button{all:unset;cursor:pointer;font:700 12px/1 Inter;padding:10px 11px;color:var(--gold)}
+.lang button[aria-pressed=true]{background:var(--goldg);color:#17130a}
+.bar .btn{min-height:40px;padding:10px 16px;font-size:12px;flex:none}
+.sub{display:none;overflow-x:auto;gap:4px;padding:0 10px 8px;scrollbar-width:none}
+.sub a{flex:none;font:600 12px/1 Inter;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);text-decoration:none;padding:9px 10px;border:1px solid var(--line);border-radius:99px}
+@media(max-width:900px){.nav{display:none}.sub{display:flex}.lang{margin-left:auto}}
+@media(max-width:400px){.bar .btn{display:none}}
+</style>
+<header class="top">
+  <div class="bar">
+    <a href="#inicio" aria-label="Samy Peluquería"><img src="img/logo-sm.webp" alt="Samy Peluquería" width="46" height="46"></a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#tarifas" data-t="n1">Tarifas</a><a href="#equipo" data-t="n2">Equipo</a><a href="#galeria" data-t="n3">Galería</a><a href="#rastas" data-t="n4">Rastas</a><a href="#resenas" data-t="n5">Reseñas</a><a href="#contacto" data-t="n6">Contacto</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Idioma"><button data-l="es" aria-pressed="true">ES</button><button data-l="en" aria-pressed="false">EN</button><button data-l="de" aria-pressed="false">DE</button></div>
+    <a class="btn g wa" data-who="" href="https://wa.me/34632823176" target="_blank" rel="noopener" data-t="book">Reservar</a>
+  </div>
+  <nav class="sub" aria-label="Secciones">
+    <a href="#tarifas" data-t="n1">Tarifas</a><a href="#equipo" data-t="n2">Equipo</a><a href="#galeria" data-t="n3">Galería</a><a href="#rastas" data-t="n4">Rastas</a><a href="#resenas" data-t="n5">Reseñas</a><a href="#contacto" data-t="n6">Contacto</a>
+  </nav>
+</header>
+
+<style>
+.hero{position:relative;text-align:center;padding:clamp(28px,5vw,64px) max(5vw,16px) clamp(48px,6vw,80px);background:radial-gradient(60% 50% at 50% 32%,#2b2312 0%,#0b0b0b 70%)}
+.hero .crest{width:min(78vw,440px);aspect-ratio:1;margin:0 auto 26px;border-radius:50%;padding:10px;background:var(--goldg);box-shadow:0 0 80px rgba(207,176,107,.28),0 30px 60px rgba(0,0,0,.6);animation:rise 1s ease-out both}
+.hero .crest img{width:100%;height:100%;display:block;border-radius:50%}
+@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.97)}}
+.hero h1{font-size:clamp(36px,7vw,64px);background:var(--goldg);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
+.hero p{color:var(--mute);font-size:clamp(17px,2.2vw,19px);max-width:560px;margin:14px auto 22px}
+.status{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border:1px solid var(--line);border-radius:99px;background:#121212;font-size:15px;margin-bottom:22px}
+.dot{width:10px;height:10px;border-radius:50%;background:#777}.status.open .dot{background:var(--wa);box-shadow:0 0 0 4px rgba(37,211,102,.2)}
+.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.facts{display:flex;justify-content:center;gap:clamp(18px,4vw,48px);flex-wrap:wrap;margin-top:34px;color:var(--mute);font-size:14px}
+.facts b{display:block;font:700 22px/1.2 "Playfair Display",serif;color:var(--ink)}
+</style>
+<section class="hero" id="inicio">
+  <div class="crest"><img src="img/logo.webp" alt="Logo Samy Peluquería" width="640" height="640"></div>
+  <h1 data-t="h1">Barbería en Palma de Mallorca</h1>
+  <p data-t="lead">Cortes, degradados, barba, diseños y rastas. Estilo, calidad y confianza.</p>
+  <div class="status" id="status" aria-live="polite"><span class="dot"></span><span id="statusTxt">…</span></div>
+  <div class="ctas"><a class="btn g wa" data-who="" href="https://wa.me/34632823176" target="_blank" rel="noopener" data-t="bookApp">Reservar cita</a></div>
+  <div class="facts"><div><b>5,0 ★</b><span>Google</span></div><div><b>10–21h</b><span data-t="days">Lunes a sábado</span></div><div><b>4</b><span data-t="barbers">barberos</span></div></div>
+</section>
+
+<style>
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px}
+.prices h3{font-size:clamp(24px,3vw,30px);color:var(--gold);text-align:center;margin-bottom:18px}
+.row{display:flex;align-items:baseline;gap:10px;padding:10px 0;font:600 18px/1.3 "Playfair Display",serif}
+.row i{flex:1;border-bottom:1px dotted #5d5136;transform:translateY(-4px);min-width:16px}
+.row b{color:var(--gold);white-space:nowrap}
+.note{color:var(--mute);text-align:center;max-width:640px;margin:26px auto 0}
+</style>
+<section class="band" id="tarifas"><div class="wrap">
+  <h2 data-t="n1">Tarifas</h2>
+  <div class="prices" id="prices"></div>
+  <p class="note" data-t="pnote">Cortes, barba y color: con Sammy, OD y Chris. Rastas con Zeno: precio según tu pelo, pregúntanos por WhatsApp.</p>
+</div></section>
+
+<style>
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
+.member{text-align:center;display:flex;flex-direction:column;align-items:center}
+.ava{width:120px;height:120px;border-radius:50%;border:3px solid var(--gold);display:grid;place-items:center;font:700 54px/1 "Playfair Display",serif;color:var(--gold);background:radial-gradient(circle at 35% 30%,#2b2414,#121212)}
+.member h3{font-size:30px;color:var(--gold);margin:16px 0 8px}
+.role{background:var(--goldg);color:#17130a;font:700 12px/1 Inter;letter-spacing:.08em;text-transform:uppercase;padding:7px 12px}
+.member p{color:var(--mute);margin:14px 0 18px;flex:1}
+.member .btn{width:100%}.ig{display:inline-flex;gap:8px;align-items:center;color:var(--gold);text-decoration:none;margin-bottom:14px;padding:8px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+</style>
+<section class="band" id="equipo" style="background:#0f0f0f"><div class="wrap">
+  <h2 data-t="n2">Equipo</h2>
+  <div class="team" id="team"></div>
+</div></section>
+
+<style>
+.gal{display:grid;grid-auto-flow:column;grid-auto-columns:min(78%,340px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.gal figure{margin:0;scroll-snap-align:start;position:relative;aspect-ratio:3/4;overflow:hidden;border:1px solid var(--line)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal figcaption{position:absolute;inset:auto 0 0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.85));font:700 18px/1.2 "Playfair Display",serif}
+.arrows{display:flex;justify-content:center;gap:14px;margin-top:18px}
+.arrows button{width:52px;height:52px;border-radius:50%;border:1px solid var(--gold);background:none;color:var(--gold);font-size:22px;cursor:pointer}
+</style>
+<section class="band" id="galeria"><div class="wrap">
+  <h2 data-t="n3">Galería</h2>
+  <div class="gal" id="gal" tabindex="0" aria-label="Galería"></div>
+  <div class="arrows"><button id="prev" aria-label="Anterior">‹</button><button id="next" aria-label="Siguiente">›</button></div>
+</div></section>
+
+<style>
+.rastas{background:linear-gradient(180deg,#14110b,#0b0b0b)}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(22px,4vw,56px);align-items:center}
+.rgrid>img{width:100%;border:1px solid var(--line);display:block}
+.rgrid h2{text-align:left;color:var(--ink)}.rgrid h2 span{color:var(--gold)}
+.rgrid p{color:var(--mute);font-size:17px}
+.rlist{list-style:none;padding:0;margin:20px 0 26px}.rlist li{padding:14px 0;border-bottom:1px solid var(--line)}.rlist b{color:var(--ink)}.rlist span{color:var(--mute)}
+.racts{display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:760px){.rgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band rastas" id="rastas"><div class="wrap rgrid">
+  <img src="img/extensiones.jpg" alt="Extensiones de rastas de 4 a 12 pulgadas" loading="lazy">
+  <div>
+    <h2><span data-t="rtitle">Rastas con</span> <span>Zeno</span></h2>
+    <p data-t="rlead">Nuestro especialista en rastas. Empieza tus locs, mantenlas o alárgalas al momento con extensiones de pelo natural.</p>
+    <ul class="rlist" id="rlist"></ul>
+    <div class="racts"><a class="btn g wa" data-who="Zeno" href="https://wa.me/34632823176" target="_blank" rel="noopener" data-t="bookZeno">Reservar con Zeno</a><a class="btn" href="https://www.instagram.com/zenrastas/" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>@zenrastas</a></div>
+  </div>
+</div></section>
+
+<style>
+.score{text-align:center;margin-bottom:30px}.stars{color:var(--gold);font-size:34px;letter-spacing:6px}
+.score b{display:block;font:700 26px/1.3 "Playfair Display",serif}
+.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.who{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.who .a{width:52px;height:52px;border-radius:50%;background:var(--goldg);color:#17130a;display:grid;place-items:center;font:700 22px "Playfair Display",serif;flex:none}
+.who small{color:var(--mute);display:block}
+.revs blockquote{margin:10px 0 0;font:600 19px/1.45 "Playfair Display",serif}
+.rcta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+</style>
+<section class="band" id="resenas" style="background:#0f0f0f"><div class="wrap">
+  <h2 data-t="n5">Reseñas</h2>
+  <div class="score"><div class="stars" aria-hidden="true">★★★★★</div><b data-t="gscore">5,0 en Google</b></div>
+  <div class="revs">
+    <article class="card"><div class="who"><span class="a">J</span><div><b>Jose Garcia</b><small>Google · <span data-t="y5">Hace 5 años</span></small></div></div><div class="stars" style="font-size:18px;letter-spacing:3px">★★★★★</div><blockquote>“Jesús el chico que corta el pelo tiene un don un trato superbueno atento muy buenos precios sin duda volveré siempre ahi”</blockquote></article>
+    <article class="card"><div class="who"><span class="a">P</span><div><b>Papino Jr</b><small>Google · <span data-t="m4">Hace 4 meses</span></small></div></div><div class="stars" style="font-size:18px;letter-spacing:3px">★★★★★</div><blockquote>“100% calidad”</blockquote></article>
+    <article class="card"><div class="who"><span class="a">M</span><div><b>Marcos Agüero morales</b><small>Google · <span data-t="y3">Hace 3 años</span></small></div></div><div class="stars" style="font-size:18px;letter-spacing:3px">★★★★★</div><blockquote>“Muy buena atención buenos precios y muy buena calidad”</blockquote></article>
+  </div>
+  <p class="note" data-t="rnote">Lo que dicen nuestros clientes en Google. ¿Ya nos has visitado? Déjanos tu opinión.</p>
+  <div class="rcta"><a class="btn g" href="https://www.google.com/maps/search/?api=1&query=Samy+Peluqueria+Carrer+de+Ferrer+Pallares+68+Palma" target="_blank" rel="noopener" data-t="allg">Ver todas en Google</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Samy+Peluqueria+Carrer+de+Ferrer+Pallares+68+Palma" target="_blank" rel="noopener" data-t="write">Escribir reseña</a></div>
+</div></section>
+
+<style>
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.contact h3{font-size:28px;color:var(--gold);margin-bottom:16px;text-align:center}
+.addr{text-align:center;font:600 20px/1.45 "Playfair Display",serif}.addr a{color:var(--gold);text-decoration:none;white-space:nowrap}
+.stack2{display:flex;flex-direction:column;gap:12px;align-items:center;margin-top:20px}.stack2 .btn{width:min(100%,320px)}
+.hrs .row{font-size:19px}.hrs .row b{font-family:Inter;font-weight:500}
+.today{color:var(--gold)}
+</style>
+<section class="band" id="contacto"><div class="wrap">
+  <h2 data-t="ctitle">Ubicación y contacto</h2>
+  <div class="contact">
+    <div class="card">
+      <h3 data-t="where">Dónde estamos</h3>
+      <p class="addr">Carrer de Ferrer Pallarès 68<br>Palma de Mallorca</p>
+      <p class="addr"><span data-t="phone">Teléfono y WhatsApp</span>: <a href="https://wa.me/34632823176" target="_blank" rel="noopener">632 823 176</a></p>
+      <div class="stack2"><a class="btn g" href="https://www.google.com/maps/search/?api=1&query=Carrer+de+Ferrer+Pallares+68+Palma+de+Mallorca" target="_blank" rel="noopener">Google Maps</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Carrer+de+Ferrer+Pallares+68+Palma+de+Mallorca" target="_blank" rel="noopener" data-t="route">Cómo llegar</a></div>
+    </div>
+    <div class="card hrs">
+      <h3 data-t="hours">Horario</h3>
+      <div class="row" id="h1"><span data-t="days">Lunes a sábado</span><i></i><b>10:00 – 21:00</b></div>
+      <div class="row" id="h2"><span data-t="sun">Domingo</span><i></i><b data-t="closed">Cerrado</b></div>
+      <div class="stack2"><a class="btn g wa" data-who="" href="https://wa.me/34632823176" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn" href="https://www.instagram.com/sammy_e.n.t/" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>@sammy_e.n.t</a>
+        <a class="btn" href="https://www.tiktok.com/@sammyenter" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M14 3v11a4 4 0 1 1-4-4M14 3c.5 3 2.5 5 5 5"/></svg>@sammyenter</a>
+        <a class="btn" href="https://www.instagram.com/zenrastas/" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>@zenrastas (Zeno)</a></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line);text-align:center;padding:40px 16px 110px;color:var(--mute);font-size:14px}
+footer img{width:90px;height:90px;margin-bottom:12px}
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.5);z-index:30}
+.fab svg{width:32px;height:32px;fill:#fff}
+</style>
+<footer>
+  <img src="img/logo-sm.webp" alt="" width="90" height="90" loading="lazy">
+  <div>© 2026 Samy Peluquería · Palma de Mallorca · <span data-t="motto">Estilo · Calidad · Confianza</span></div>
+</footer>
+<a class="fab wa" data-who="" href="https://wa.me/34632823176" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg></a>
+
+<script>
+{
+const PH='34632823176';
+const T={
+es:{n1:'Tarifas',n2:'Equipo',n3:'Galería',n4:'Rastas',n5:'Reseñas',n6:'Contacto',book:'Reservar',bookApp:'Reservar cita',call:'Llamar',h1:'Barbería en Palma de Mallorca',lead:'Cortes, degradados, barba, diseños y rastas. Estilo, calidad y confianza.',days:'Lunes a sábado',barbers:'barberos',pnote:'Cortes, barba y color: con Sammy, OD y Chris. Rastas con Zeno: precio según tu pelo, pregúntanos por WhatsApp.',rtitle:'Rastas con',rlead:'Nuestro especialista en rastas. Empieza tus locs, mantenlas o alárgalas al momento con extensiones de pelo natural.',bookZeno:'Reservar con Zeno',gscore:'5,0 en Google',y5:'Hace 5 años',y3:'Hace 3 años',m4:'Hace 4 meses',rnote:'Lo que dicen nuestros clientes en Google. ¿Ya nos has visitado? Déjanos tu opinión.',allg:'Ver todas en Google',write:'Escribir reseña',ctitle:'Ubicación y contacto',where:'Dónde estamos',phone:'Teléfono y WhatsApp',route:'Cómo llegar',hours:'Horario',sun:'Domingo',closed:'Cerrado',motto:'Estilo · Calidad · Confianza',
+ open:'Abierto ahora · cierra a las 21:00',soon:'Cerrado · abre hoy a las 10:00',tmr:'Cerrado · abre mañana a las 10:00',mon:'Cerrado · abre el lunes a las 10:00',bookWith:'Reservar con',ask:'Consultar',
+ msg:'Hola, quiero reservar una cita',msgW:'Hola, quiero reservar una cita con',
+ cats:[['Cortes',[['Corte de cabello','12 €'],['Corte con barba','15 €'],['Corte con tijeras','15 €'],['Corte niños','10 €']]],['Barba, cejas y lavado',[['Afeitar','5 €'],['Cejas','4 €'],['Lavar pelo','5 €']]],['Color y tratamientos',[['Tinte rubio','15 €'],['Tinte negro','10–15 €'],['Otro tinte de color','30 €'],['Alisado de keratina','15–20 €']]],['Rastas · Zeno',[['Rastas desde cero','?'],['Retwist / mantenimiento','?'],['Extensiones de rastas','?'],['Twists','?']]]],
+ team:[['Sammy','Propietario · Barbero','Dueño y propietario de Samy Peluquería. Degradados, barba y cortes clásicos.'],['OD','Barbero','Degradados, cortes modernos, perfilados y color.'],['Chris','Barbero','Cortes, texturas y diseños a máquina.'],['Zeno','Especialista en rastas','Rastas desde cero, retwist, extensiones y twists.']],
+ gal:['Retwist','Rastas · Locs','Two-strand twists','Diseño','Diseño nuca','Taper fade','Degradados','Waves & fades','Burst fade','High fade'],
+ rl:[['Rastas desde cero','starter locs, twists o peine'],['Retwist y mantenimiento','raíces limpias y definidas'],['Extensiones de rastas','de 4" a 12" (10–30 cm)'],['Twists y peinados','two-strand, barrel twists, recogidos']]},
+en:{n1:'Prices',n2:'Team',n3:'Gallery',n4:'Locs',n5:'Reviews',n6:'Contact',book:'Book',bookApp:'Book now',call:'Call',h1:'Barbershop in Palma de Mallorca',lead:'Cuts, fades, beards, designs and locs. Style, quality and trust.',days:'Monday to Saturday',barbers:'barbers',pnote:'Cuts, beard and colour: with Sammy, OD and Chris. Locs with Zeno: price depends on your hair, ask us on WhatsApp.',rtitle:'Locs with',rlead:'Our locs specialist. Start your locs, maintain them or lengthen them instantly with natural hair extensions.',bookZeno:'Book with Zeno',gscore:'5.0 on Google',y5:'5 years ago',y3:'3 years ago',m4:'4 months ago',rnote:'What our clients say on Google. Been to see us? Leave us a review.',allg:'See all on Google',write:'Write a review',ctitle:'Location and contact',where:'Find us',phone:'Phone and WhatsApp',route:'Directions',hours:'Opening hours',sun:'Sunday',closed:'Closed',motto:'Style · Quality · Trust',
+ open:'Open now · closes at 21:00',soon:'Closed · opens today at 10:00',tmr:'Closed · opens tomorrow at 10:00',mon:'Closed · opens Monday at 10:00',bookWith:'Book with',ask:'Ask us',
+ msg:'Hi, I would like to book an appointment',msgW:'Hi, I would like to book an appointment with',
+ cats:[['Haircuts',[['Haircut','12 €'],['Cut and beard','15 €'],['Scissor cut','15 €'],['Kids cut','10 €']]],['Beard, brows and wash',[['Shave','5 €'],['Eyebrows','4 €'],['Hair wash','5 €']]],['Colour and treatments',[['Blonde dye','15 €'],['Black dye','10–15 €'],['Other colour','30 €'],['Keratin straightening','15–20 €']]],['Locs · Zeno',[['Starter locs','?'],['Retwist / maintenance','?'],['Loc extensions','?'],['Twists','?']]]],
+ team:[['Sammy','Owner · Barber','Owner of Samy Peluquería. Fades, beards and classic cuts.'],['OD','Barber','Fades, modern cuts, line-ups and colour.'],['Chris','Barber','Cuts, textures and clipper designs.'],['Zeno','Locs specialist','Starter locs, retwist, extensions and twists.']],
+ gal:['Retwist','Locs','Two-strand twists','Hair design','Neck design','Taper fade','Fades','Waves & fades','Burst fade','High fade'],
+ rl:[['Starter locs','comb coils, twists or interlock'],['Retwist and maintenance','clean, defined roots'],['Loc extensions','from 4" to 12" (10–30 cm)'],['Twists and styles','two-strand, barrel twists, updos']]},
+de:{n1:'Preise',n2:'Team',n3:'Galerie',n4:'Dreadlocks',n5:'Bewertungen',n6:'Kontakt',book:'Buchen',bookApp:'Termin buchen',call:'Anrufen',h1:'Barbershop in Palma de Mallorca',lead:'Haarschnitte, Fades, Bart, Designs und Dreadlocks. Stil, Qualität und Vertrauen.',days:'Montag bis Samstag',barbers:'Barbiere',pnote:'Haarschnitt, Bart und Farbe: bei Sammy, OD und Chris. Dreadlocks bei Zeno: Preis je nach Haar, frag uns per WhatsApp.',rtitle:'Dreadlocks mit',rlead:'Unser Dreadlock-Spezialist. Starte deine Locs, pflege sie oder verlängere sie sofort mit Echthaar-Extensions.',bookZeno:'Bei Zeno buchen',gscore:'5,0 bei Google',y5:'vor 5 Jahren',y3:'vor 3 Jahren',m4:'vor 4 Monaten',rnote:'Das sagen unsere Kunden bei Google. Schon bei uns gewesen? Hinterlasse uns eine Bewertung.',allg:'Alle bei Google ansehen',write:'Bewertung schreiben',ctitle:'Standort und Kontakt',where:'So findest du uns',phone:'Telefon und WhatsApp',route:'Route',hours:'Öffnungszeiten',sun:'Sonntag',closed:'Geschlossen',motto:'Stil · Qualität · Vertrauen',
+ open:'Jetzt geöffnet · bis 21:00',soon:'Geschlossen · öffnet heute um 10:00',tmr:'Geschlossen · öffnet morgen um 10:00',mon:'Geschlossen · öffnet Montag um 10:00',bookWith:'Buchen bei',ask:'Auf Anfrage',
+ msg:'Hallo, ich möchte einen Termin buchen',msgW:'Hallo, ich möchte einen Termin buchen bei',
+ cats:[['Haarschnitte',[['Haarschnitt','12 €'],['Schnitt mit Bart','15 €'],['Scherenschnitt','15 €'],['Kinderschnitt','10 €']]],['Bart, Augenbrauen, Waschen',[['Rasur','5 €'],['Augenbrauen','4 €'],['Haarwäsche','5 €']]],['Farbe und Pflege',[['Blondierung','15 €'],['Schwarz färben','10–15 €'],['Andere Farbe','30 €'],['Keratin-Glättung','15–20 €']]],['Dreadlocks · Zeno',[['Dreadlocks von Grund auf','?'],['Retwist / Pflege','?'],['Dread-Extensions','?'],['Twists','?']]]],
+ team:[['Sammy','Inhaber · Barbier','Inhaber von Samy Peluquería. Fades, Bart und klassische Schnitte.'],['OD','Barbier','Fades, moderne Schnitte, Konturen und Farbe.'],['Chris','Barbier','Schnitte, Texturen und Maschinen-Designs.'],['Zeno','Dreadlock-Spezialist','Dreadlocks von Grund auf, Retwist, Extensions und Twists.']],
+ gal:['Retwist','Dreadlocks · Locs','Two-Strand-Twists','Design','Nacken-Design','Taper Fade','Fades','Waves & Fades','Burst Fade','High Fade'],
+ rl:[['Dreadlocks von Grund auf','Starter-Locs, Twists oder Kamm'],['Retwist und Pflege','saubere, definierte Ansätze'],['Dread-Extensions','von 4" bis 12" (10–30 cm)'],['Twists und Frisuren','Two-Strand, Barrel Twists, Hochsteckfrisuren']]}
+};
+const IMG=['retwist','locs','twists','diseno','nuca','taper','degradados','waves','burst','highfade'];
+const IG='<svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>';
+let L='es';
+try{const s=localStorage.getItem('samy-lang');if(T[s])L=s}catch(e){}
+const wa=w=>'https://wa.me/'+PH+'?text='+encodeURIComponent(w?T[L].msgW+' '+w:T[L].msg);
+function status(){
+  const t=T[L],p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+  const g=k=>p.find(x=>x.type===k).value,d=g('weekday'),m=+g('hour')*60+ +g('minute');
+  const sun=d==='Sun',sat=d==='Sat',open=!sun&&m>=600&&m<1260;
+  document.getElementById('status').classList.toggle('open',open);
+  document.getElementById('statusTxt').textContent=open?t.open:(!sun&&m<600)?t.soon:(sat||sun)?t.mon:t.tmr;
+  document.getElementById(sun?'h2':'h1').classList.add('today');
+}
+function render(){
+  const t=T[L];document.documentElement.lang=L;
+  document.querySelectorAll('[data-t]').forEach(e=>{if(t[e.dataset.t])e.textContent=t[e.dataset.t]});
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+  const pv=v=>v==='?'?t.ask:v;
+  document.getElementById('prices').innerHTML=t.cats.map(([h,r])=>`<div class="card"><h3>${h}</h3>${r.map(([n,v])=>`<div class="row"><span>${n}</span><i></i><b>${pv(v)}</b></div>`).join('')}</div>`).join('');
+  document.getElementById('team').innerHTML=t.team.map(([n,r,d])=>`<article class="card member"><div class="ava">${n[0]}</div><h3>${n}</h3><span class="role">${r}</span><p>${d}</p>${n==='Zeno'?`<a class="ig" href="https://www.instagram.com/zenrastas/" target="_blank" rel="noopener">${IG}@zenrastas</a>`:''}<a class="btn g" href="${wa(n)}" target="_blank" rel="noopener">${t.bookWith} ${n}</a></article>`).join('');
+  document.getElementById('gal').innerHTML=t.gal.map((c,i)=>`<figure><img src="img/${IMG[i]}.jpg" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
+  document.getElementById('rlist').innerHTML=t.rl.map(([a,b])=>`<li><b>${a}</b> <span>— ${b}</span></li>`).join('');
+  document.querySelectorAll('.wa').forEach(a=>a.href=wa(a.dataset.who));
+  status();
+}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.l;try{localStorage.setItem('samy-lang',L)}catch(e){}render()}));
+const gal=document.getElementById('gal'),step=d=>{const f=gal.querySelector('figure');gal.scrollBy({left:d*(f?f.offsetWidth+14:300),behavior:'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+gal.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}if(e.key==='ArrowRight'){e.preventDefault();step(1)}});
+render();setInterval(status,60000);
+// Aviso si el botón no puede abrirse (vista previa de WhatsApp/Archivos)
+const MSG={es:'Para usar los botones, abre esta web en Safari o Chrome: toca Compartir → Abrir en el navegador.',en:'To use the buttons, open this page in Safari or Chrome: tap Share → Open in browser.',de:'Um die Buttons zu nutzen, öffne diese Seite in Safari oder Chrome: Teilen → Im Browser öffnen.'};
+const toast=document.createElement('div');toast.setAttribute('role','status');
+toast.style.cssText='position:fixed;left:50%;bottom:92px;transform:translateX(-50%);width:min(92vw,420px);background:#f3eee4;color:#111;padding:14px 16px;font:500 15px/1.4 Inter,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.6);z-index:50;display:none;text-align:center';
+document.body.appendChild(toast);let tt;
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="http"]');if(!a)return;
+  let left=false;const off=()=>{left=true};
+  addEventListener('blur',off,{once:true});document.addEventListener('visibilitychange',off,{once:true});
+  setTimeout(()=>{if(!left&&document.visibilityState==='visible'&&document.hasFocus()){toast.textContent=MSG[L];toast.style.display='block';clearTimeout(tt);tt=setTimeout(()=>toast.style.display='none',6000)}},1500);
+});
+// Enlaces internos (menú): desplazamiento por script, sin depender de la URL
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');if(!a)return;
+  const id=a.getAttribute('href').slice(1),el=id&&document.getElementById(id);
+  if(!el)return;e.preventDefault();
+  const y=el.getBoundingClientRect().top+window.scrollY-(document.querySelector('.top').offsetHeight+8);
+  window.scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+});
+}
+</script>
+</body>
+</html>
