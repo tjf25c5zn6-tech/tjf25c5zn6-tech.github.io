@@ -61,7 +61,9 @@ section{padding:80px 0}
 .head h2{font-size:clamp(1.8rem,3.5vw,2.6rem);margin:8px 0 12px;color:var(--navy)}
 .head p{color:var(--muted)}
 
-.services{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:960px){.services{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.services{grid-template-columns:1fr}}
 .svc{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(11,31,63,.07);transition:transform .2s,box-shadow .2s;border-bottom:4px solid transparent}
 .svc:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(11,31,63,.14);border-bottom-color:var(--gold)}
 .svc img{height:170px;width:100%;object-fit:cover}
@@ -75,9 +77,11 @@ section{padding:80px 0}
 .filters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:28px}
 .filters button{background:var(--navy2);color:#d6deec;border:1px solid #2b4677;padding:9px 18px;border-radius:999px;cursor:pointer;font-weight:600;font-size:.88rem}
 .filters button.on{background:var(--gold);color:var(--navy);border-color:var(--gold)}
-.grid{columns:3 260px;column-gap:14px}
-.grid figure{break-inside:avoid;margin-bottom:14px;border-radius:12px;overflow:hidden;cursor:zoom-in;position:relative;background:#0003}
-.grid img{width:100%;transition:transform .4s}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:960px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,1fr);gap:8px}.grid figcaption{font-size:.72rem;padding:20px 8px 7px}}
+.grid figure{aspect-ratio:1;border-radius:12px;overflow:hidden;cursor:zoom-in;position:relative;background:#0003}
+.grid img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
 .grid figure:hover img{transform:scale(1.04)}
 .grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(transparent,rgba(0,0,0,.75));font-size:.85rem;font-weight:600}
 .grid figure.hide{display:none}
@@ -98,8 +102,41 @@ section{padding:80px 0}
 .info li{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.09);padding:14px 16px;border-radius:12px}
 .info b{display:block;font-size:.78rem;color:var(--gold2);text-transform:uppercase;letter-spacing:.08em}
 
-footer{background:#071630;color:#93a2bf;padding:30px 0;text-align:center;font-size:.88rem;margin-top:80px}
-footer img{height:56px;margin:0 auto 10px}
+/* menu móvil */
+.burger{display:none;background:none;border:0;cursor:pointer;width:42px;height:42px;padding:9px}
+.burger span{display:block;height:2px;background:#fff;margin:5px 0;border-radius:2px;transition:.25s}
+.mnav{display:none;position:fixed;top:71px;left:0;right:0;background:var(--navy);z-index:49;padding:10px 20px 24px;border-bottom:3px solid var(--gold);box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.mnav.open{display:block}
+.mnav a{display:block;color:#e4eaf5;font-weight:600;padding:14px 4px;border-bottom:1px solid #1f3966}
+.mnav a:last-child{border:0}
+
+/* barra de confianza */
+.strip{background:#fff;border-radius:18px;box-shadow:0 10px 40px rgba(11,31,63,.12);margin:-50px auto 0;position:relative;z-index:5;display:grid;grid-template-columns:repeat(6,1fr)}
+.strip a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px 8px;text-align:center;font-weight:600;font-size:.86rem;color:var(--navy);border-right:1px solid #eef1f6}
+.strip a:last-child{border:0}
+.strip a:hover{color:var(--blue)}
+.strip i{font-style:normal;font-size:1.6rem}
+
+/* listas de servicios */
+.svc ul{list-style:none;margin-top:12px;display:grid;gap:5px}
+.svc li{font-size:.88rem;color:var(--ink);padding-left:22px;position:relative}
+.svc li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:900;background:var(--navy);width:16px;height:16px;border-radius:50%;font-size:.65rem;display:grid;place-items:center;top:4px}
+
+/* pasos */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.step{background:#fff;border-radius:16px;padding:26px 22px;position:relative;box-shadow:0 4px 20px rgba(11,31,63,.06)}
+.step::before{counter-increment:s;content:counter(s);font-family:Archivo;font-weight:900;font-size:1.3rem;width:46px;height:46px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;margin-bottom:14px}
+.step h3{color:var(--navy);font-size:1.1rem;margin-bottom:6px}
+.step p{color:var(--muted);font-size:.92rem}
+.alt{background:#eaf0fa}
+
+footer{background:#071630;color:#93a2bf;padding:50px 0 24px;font-size:.9rem;margin-top:80px}
+.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:30px;margin-bottom:30px}
+footer img{height:60px;margin-bottom:12px}
+footer h4{color:#fff;font-family:Archivo;margin-bottom:12px}
+footer ul{list-style:none;display:grid;gap:6px}
+footer a:hover{color:var(--gold)}
+.copy{border-top:1px solid #1b2d4f;padding-top:18px;text-align:center;font-size:.82rem}
 
 .fab{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3);animation:pulse 2.5s infinite}
 .fab svg{width:32px;height:32px;fill:#fff}
@@ -112,10 +149,24 @@ footer img{height:56px;margin:0 auto 10px}
 .lb .x{top:10px;right:10px}.lb .pv{left:6px}.lb .nx{right:6px}
 
 [data-en]{}
+@media(max-width:960px){
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .strip{grid-template-columns:repeat(3,1fr)}
+  .strip a:nth-child(3){border-right:0}
+  .strip a:nth-child(-n+3){border-bottom:1px solid #eef1f6}
+}
 @media(max-width:860px){
   .nav ul{display:none}
+  .burger{display:block}
   .hero-grid,.contact{grid-template-columns:1fr}
-  .hero-logo{max-width:280px;margin:0 auto;order:-1}
+  .hero-logo{display:none}
+  .fgrid{grid-template-columns:1fr;text-align:center}
+  footer img{margin:0 auto 12px}
+}
+@media(max-width:560px){
+  .steps{grid-template-columns:1fr}
+  .strip{margin-top:-40px}
+  .strip a{padding:14px 4px;font-size:.78rem}
   .hero{padding:50px 0 90px;text-align:center}
   .hero p{margin-left:auto;margin-right:auto}
   .cta,.facts{justify-content:center}
@@ -131,16 +182,24 @@ footer img{height:56px;margin:0 auto 10px}
     <a href="#inicio"><img src="img/logo.png" alt="Nova Obra"></a>
     <ul>
       <li><a href="#servicios" data-es="Servicios" data-en="Services">Servicios</a></li>
+      <li><a href="#proceso" data-es="Cómo trabajamos" data-en="How we work">Cómo trabajamos</a></li>
       <li><a href="#trabajos" data-es="Trabajos" data-en="Our work">Trabajos</a></li>
-      <li><a href="#nosotros" data-es="Por qué nosotros" data-en="Why us">Por qué nosotros</a></li>
       <li><a href="#contacto" data-es="Contacto" data-en="Contact">Contacto</a></li>
     </ul>
     <div class="right">
       <div class="lang"><button class="on" data-l="es">ES</button><button data-l="en">EN</button></div>
       <a class="btn btn-wa wa" href="#"><svg viewBox="0 0 24 24"><use href="#wa-i"/></svg><span>WhatsApp</span></a>
+      <button class="burger" aria-label="Menú"><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>
+<nav class="mnav" id="mnav">
+  <a href="#servicios" data-es="Servicios" data-en="Services">Servicios</a>
+  <a href="#proceso" data-es="Cómo trabajamos" data-en="How we work">Cómo trabajamos</a>
+  <a href="#trabajos" data-es="Trabajos" data-en="Our work">Trabajos</a>
+  <a href="#nosotros" data-es="Por qué nosotros" data-en="Why us">Por qué nosotros</a>
+  <a href="#contacto" data-es="Contacto" data-en="Contact">Contacto</a>
+</nav>
 
 <section class="hero" id="inicio">
   <div class="wrap hero-grid">
@@ -162,6 +221,17 @@ footer img{height:56px;margin:0 auto 10px}
   </div>
 </section>
 
+<div class="wrap">
+  <div class="strip">
+    <a href="#servicios"><i>🏠</i><span data-es="Tejados" data-en="Roofs">Tejados</span></a>
+    <a href="#servicios"><i>📐</i><span data-es="Pladur y techos" data-en="Drywall & ceilings">Pladur y techos</span></a>
+    <a href="#servicios"><i>💧</i><span data-es="Impermeabilización" data-en="Waterproofing">Impermeabilización</span></a>
+    <a href="#servicios"><i>🛁</i><span data-es="Baños y cocinas" data-en="Baths & kitchens">Baños y cocinas</span></a>
+    <a href="#servicios"><i>🚪</i><span data-es="Ventanas y puertas" data-en="Windows & doors">Ventanas y puertas</span></a>
+    <a href="#servicios"><i>🔧</i><span data-es="Mantenimiento" data-en="Maintenance">Mantenimiento</span></a>
+  </div>
+</div>
+
 <section id="servicios">
   <div class="wrap">
     <div class="head">
@@ -170,12 +240,28 @@ footer img{height:56px;margin:0 auto 10px}
       <p data-es="Desde una pequeña reparación hasta una reforma completa." data-en="From a small repair to a complete renovation.">Desde una pequeña reparación hasta una reforma completa.</p>
     </div>
     <div class="services">
-      <article class="svc"><img src="img/09.jpg" alt="" loading="lazy"><div><h3 data-es="Tejados" data-en="Roofs">Tejados</h3><p data-es="Cambio y reparación de tejas, cubiertas nuevas, cumbreras y goteras." data-en="Tile replacement and repair, new roofs, ridges and leak fixing.">Cambio y reparación de tejas, cubiertas nuevas, cumbreras y goteras.</p></div></article>
-      <article class="svc"><img src="img/20.jpg" alt="" loading="lazy"><div><h3 data-es="Pladur y techos" data-en="Drywall & ceilings">Pladur y techos</h3><p data-es="Falsos techos, tabiques y divisiones de pladur con acabado perfecto." data-en="False ceilings, partitions and drywall with a perfect finish.">Falsos techos, tabiques y divisiones de pladur con acabado perfecto.</p></div></article>
-      <article class="svc"><img src="img/15.jpg" alt="" loading="lazy"><div><h3 data-es="Impermeabilización" data-en="Waterproofing">Impermeabilización</h3><p data-es="Terrazas, azoteas y cubiertas protegidas contra el agua y las filtraciones." data-en="Terraces, flat roofs and roofs protected against water and leaks.">Terrazas, azoteas y cubiertas protegidas contra el agua y las filtraciones.</p></div></article>
-      <article class="svc"><img src="img/05.jpg" alt="" loading="lazy"><div><h3 data-es="Baños, cocinas y suelos" data-en="Bathrooms, kitchens & floors">Baños, cocinas y suelos</h3><p data-es="Alicatado, solados y montaje de cocinas listas para usar." data-en="Wall tiling, flooring and kitchens fitted and ready to use.">Alicatado, solados y montaje de cocinas listas para usar.</p></div></article>
-      <article class="svc"><img src="img/02.jpg" alt="" loading="lazy"><div><h3 data-es="Ventanas, puertas y madera" data-en="Windows, doors & wood">Ventanas, puertas y madera</h3><p data-es="Instalación, restauración y barnizado de carpintería, vigas y casetas." data-en="Installation, restoration and varnishing of joinery, beams and sheds.">Instalación, restauración y barnizado de carpintería, vigas y casetas.</p></div></article>
-      <article class="svc"><img src="img/03.jpg" alt="" loading="lazy"><div><h3 data-es="Paredes y mantenimiento" data-en="Walls & maintenance">Paredes y mantenimiento</h3><p data-es="Pintura, reparaciones y mantenimiento de casas y locales." data-en="Painting, repairs and maintenance of homes and businesses.">Pintura, reparaciones y mantenimiento de casas y locales.</p></div></article>
+      <article class="svc"><img src="img/09.jpg" alt="" loading="lazy"><div><h3 data-es="Tejados" data-en="Roofs">Tejados</h3><p data-es="Cambio y reparación de tejas, cubiertas nuevas, cumbreras y goteras." data-en="Tile replacement and repair, new roofs, ridges and leak fixing.">Cambio y reparación de tejas, cubiertas nuevas, cumbreras y goteras.</p><ul><li data-es="Cambio de tejas rotas" data-en="Broken tile replacement">Cambio de tejas rotas</li><li data-es="Cubiertas nuevas" data-en="New roofs">Cubiertas nuevas</li><li data-es="Cumbreras y goteras" data-en="Ridges and leaks">Cumbreras y goteras</li></ul></div></article>
+      <article class="svc"><img src="img/20.jpg" alt="" loading="lazy"><div><h3 data-es="Pladur y techos" data-en="Drywall & ceilings">Pladur y techos</h3><p data-es="Falsos techos, tabiques y divisiones de pladur con acabado perfecto." data-en="False ceilings, partitions and drywall with a perfect finish.">Falsos techos, tabiques y divisiones de pladur con acabado perfecto.</p><ul><li data-es="Falsos techos" data-en="False ceilings">Falsos techos</li><li data-es="Tabiques y divisiones" data-en="Partitions and room dividers">Tabiques y divisiones</li><li data-es="Techos con iluminación LED" data-en="Ceilings with LED lighting">Techos con iluminación LED</li></ul></div></article>
+      <article class="svc"><img src="img/15.jpg" alt="" loading="lazy"><div><h3 data-es="Impermeabilización" data-en="Waterproofing">Impermeabilización</h3><p data-es="Terrazas, azoteas y cubiertas protegidas contra el agua y las filtraciones." data-en="Terraces, flat roofs and roofs protected against water and leaks.">Terrazas, azoteas y cubiertas protegidas contra el agua y las filtraciones.</p><ul><li data-es="Terrazas y azoteas" data-en="Terraces and flat roofs">Terrazas y azoteas</li><li data-es="Tejados y cumbreras" data-en="Roofs and ridges">Tejados y cumbreras</li><li data-es="Membrana con malla de fibra" data-en="Fibre-reinforced membrane">Membrana con malla de fibra</li></ul></div></article>
+      <article class="svc"><img src="img/05.jpg" alt="" loading="lazy"><div><h3 data-es="Baños, cocinas y suelos" data-en="Bathrooms, kitchens & floors">Baños, cocinas y suelos</h3><p data-es="Alicatado, solados y montaje de cocinas listas para usar." data-en="Wall tiling, flooring and kitchens fitted and ready to use.">Alicatado, solados y montaje de cocinas listas para usar.</p><ul><li data-es="Alicatado y platos de ducha" data-en="Wall tiling and shower trays">Alicatado y platos de ducha</li><li data-es="Montaje de cocinas" data-en="Kitchen fitting">Montaje de cocinas</li><li data-es="Solado de interior y terraza" data-en="Indoor and terrace flooring">Solado de interior y terraza</li></ul></div></article>
+      <article class="svc"><img src="img/02.jpg" alt="" loading="lazy"><div><h3 data-es="Ventanas, puertas y madera" data-en="Windows, doors & wood">Ventanas, puertas y madera</h3><p data-es="Instalación, restauración y barnizado de carpintería, vigas y casetas." data-en="Installation, restoration and varnishing of joinery, beams and sheds.">Instalación, restauración y barnizado de carpintería, vigas y casetas.</p><ul><li data-es="Instalación de ventanas y puertas" data-en="Window and door installation">Instalación de ventanas y puertas</li><li data-es="Barnizado de vigas y carpintería" data-en="Beam and joinery varnishing">Barnizado de vigas y carpintería</li><li data-es="Casetas y tarimas" data-en="Sheds and decking">Casetas y tarimas</li></ul></div></article>
+      <article class="svc"><img src="img/03.jpg" alt="" loading="lazy"><div><h3 data-es="Paredes y mantenimiento" data-en="Walls & maintenance">Paredes y mantenimiento</h3><p data-es="Pintura, reparaciones y mantenimiento de casas y locales." data-en="Painting, repairs and maintenance of homes and businesses.">Pintura, reparaciones y mantenimiento de casas y locales.</p><ul><li data-es="Pintura interior y exterior" data-en="Interior and exterior painting">Pintura interior y exterior</li><li data-es="Reparación de paredes" data-en="Wall repairs">Reparación de paredes</li><li data-es="Mantenimiento de casas y locales" data-en="Home and business upkeep">Mantenimiento de casas y locales</li></ul></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="proceso">
+  <div class="wrap">
+    <div class="head">
+      <small data-es="Cómo trabajamos" data-en="How we work">Cómo trabajamos</small>
+      <h2 data-es="Tu reforma en 4 pasos" data-en="Your renovation in 4 steps">Tu reforma en 4 pasos</h2>
+      <p data-es="Sencillo y sin complicaciones, desde el primer mensaje hasta la entrega." data-en="Simple and hassle-free, from the first message to handover.">Sencillo y sin complicaciones, desde el primer mensaje hasta la entrega.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><h3 data-es="Escríbenos" data-en="Message us">Escríbenos</h3><p data-es="Cuéntanos por WhatsApp qué necesitas y mándanos unas fotos." data-en="Tell us on WhatsApp what you need and send a few photos.">Cuéntanos por WhatsApp qué necesitas y mándanos unas fotos.</p></div>
+      <div class="step"><h3 data-es="Visita y presupuesto" data-en="Visit & quote">Visita y presupuesto</h3><p data-es="Si hace falta vamos a verlo y te damos un precio claro y sin compromiso." data-en="If needed we come to see it and give you a clear, no-obligation price.">Si hace falta vamos a verlo y te damos un precio claro y sin compromiso.</p></div>
+      <div class="step"><h3 data-es="Hacemos la obra" data-en="We do the work">Hacemos la obra</h3><p data-es="Trabajamos con cuidado, protegiendo tu casa y cumpliendo los plazos." data-en="We work carefully, protecting your home and keeping to schedule.">Trabajamos con cuidado, protegiendo tu casa y cumpliendo los plazos.</p></div>
+      <div class="step"><h3 data-es="Entrega limpia" data-en="Clean handover">Entrega limpia</h3><p data-es="Revisamos todo contigo y lo dejamos recogido y listo para usar." data-en="We check everything with you and leave it tidy and ready to use.">Revisamos todo contigo y lo dejamos recogido y listo para usar.</p></div>
     </div>
   </div>
 </section>
@@ -231,8 +317,24 @@ footer img{height:56px;margin:0 auto 10px}
 </section>
 
 <footer>
-  <img src="img/logo.png" alt="Nova Obra">
-  <p>© <span id="yr"></span> Nova Obra · <span data-es="Reformas en Palma de Mallorca" data-en="Renovations in Palma de Mallorca">Reformas en Palma de Mallorca</span></p>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><img src="img/logo.png" alt="Nova Obra"><p data-es="Reformas y mantenimiento de casas en Palma de Mallorca. Atención en español e inglés." data-en="Home renovations and maintenance in Palma de Mallorca. Service in Spanish and English.">Reformas y mantenimiento de casas en Palma de Mallorca. Atención en español e inglés.</p></div>
+      <div><h4 data-es="Servicios" data-en="Services">Servicios</h4><ul>
+        <li><a href="#servicios" data-es="Tejados" data-en="Roofs">Tejados</a></li>
+        <li><a href="#servicios" data-es="Pladur y techos" data-en="Drywall & ceilings">Pladur y techos</a></li>
+        <li><a href="#servicios" data-es="Impermeabilización" data-en="Waterproofing">Impermeabilización</a></li>
+        <li><a href="#servicios" data-es="Baños y cocinas" data-en="Baths & kitchens">Baños y cocinas</a></li>
+        <li><a href="#servicios" data-es="Ventanas, puertas y madera" data-en="Windows, doors & wood">Ventanas, puertas y madera</a></li>
+      </ul></div>
+      <div><h4 data-es="Contacto" data-en="Contact">Contacto</h4><ul>
+        <li><a class="wa" href="#">💬 WhatsApp 604 83 44 08</a></li>
+        <li>📍 Palma de Mallorca</li>
+        <li>🌍 <span data-es="Español · Inglés" data-en="Spanish · English">Español · Inglés</span></li>
+      </ul></div>
+    </div>
+    <p class="copy">© <span id="yr"></span> Nova Obra · <span data-es="Reformas en Palma de Mallorca" data-en="Renovations in Palma de Mallorca">Reformas en Palma de Mallorca</span></p>
+  </div>
 </footer>
 
 <a class="fab wa" href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><use href="#wa-i"/></svg></a>
@@ -292,6 +394,7 @@ lb.querySelector('.pv').onclick=e=>{e.stopPropagation();idx=(idx-1+cur.length)%c
 lb.querySelector('.nx').onclick=e=>{e.stopPropagation();idx=(idx+1)%cur.length;show()};
 lb.onclick=e=>{if(e.target===lb)lb.classList.remove('open')};
 document.onkeydown=e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')lb.classList.remove('open');if(e.key==='ArrowLeft')lb.querySelector('.pv').click();if(e.key==='ArrowRight')lb.querySelector('.nx').click()};
+const mn=document.getElementById('mnav');document.querySelector('.burger').onclick=()=>mn.classList.toggle('open');mn.querySelectorAll('a').forEach(a=>a.onclick=()=>mn.classList.remove('open'));
 document.getElementById('yr').textContent=new Date().getFullYear();
 </script>
 </body>
