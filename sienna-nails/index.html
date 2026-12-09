@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"NailSalon","name":"Sienna Nails","telephone":"+34600900659","image":"img/logo.webp","address":{"@type":"PostalAddress","streetAddress":"Carrer d'Eusebi Estada, 81A","postalCode":"07004","addressLocality":"Palma de Mallorca","addressCountry":"ES"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"10:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"10:00","closes":"14:00"}],"sameAs":["https://www.instagram.com/sienna_nailss/"]}</script>
 <style>
 :root{--blush:#f6e6e1;--blush2:#ecd2cb;--rose:#d9799a;--rose-d:#b44f73;--ink:#3b2a2f;--mut:#7a6268;--white:#fffaf8;--line:#ead6d0}
@@ -159,6 +159,94 @@ footer .fs svg{width:24px;height:24px}
 .wa{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .2s}
 .wa:hover{transform:scale(1.07)}
 .wa svg{width:32px;height:32px}
+
+/* ===== Acabado premium ===== */
+:root{--rg1:#b76e79;--rg2:#e8b4b8;--rg3:#c58b7d;--gold:linear-gradient(120deg,#a85d6c 0%,#e3a9ae 35%,#c98b7c 55%,#f0c9c4 75%,#b76e79 100%)}
+body{background:#fffaf8}
+.script{font-family:'Allura',cursive;font-weight:400}
+h2{font-size:clamp(2.4rem,7vw,3.6rem);letter-spacing:-.01em}
+h2::after{content:"";display:block;width:70px;height:2px;margin:14px auto 0;background:var(--gold);border-radius:2px}
+.kick{font-family:'Allura',cursive;font-size:2rem;letter-spacing:0;text-transform:none;font-weight:400;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:-4px}
+section{position:relative;padding:96px 0}
+header{transition:background .3s,box-shadow .3s}
+header.sc{background:rgba(255,250,248,.97);box-shadow:0 6px 24px rgba(59,42,47,.06)}
+.btn{position:relative;overflow:hidden;background:linear-gradient(135deg,#c06a84,#9e3f62);box-shadow:0 10px 26px rgba(158,63,98,.28);letter-spacing:.01em}
+.btn.o{background:rgba(255,255,255,.7);box-shadow:none}
+.btn.shine::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:sh 3.6s ease-in-out infinite}
+@keyframes sh{0%,60%{left:-60%}100%{left:130%}}
+/* hero */
+.hero{padding:130px 0 90px;overflow:hidden;text-align:left;background:linear-gradient(180deg,#fdf1ee 0%,#fffaf8 100%)}
+.hgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;position:relative;z-index:1}
+.eyebrow{display:inline-block;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;font-weight:600;color:var(--rose-d);border:1px solid var(--rg2);border-radius:999px;padding:7px 16px;background:rgba(255,255,255,.6)}
+.hero h1.script{font-size:clamp(4.2rem,12vw,7.6rem);line-height:.95;margin:14px 0 4px;background:var(--gold);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gl 8s linear infinite,up .9s ease both;padding:0 .08em .1em 0}
+@keyframes gl{to{background-position:200% 0}}
+.hero .tag{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.3rem,3.4vw,1.75rem);color:var(--ink);margin-bottom:10px}
+.hero .lead{color:var(--mut);max-width:46ch;margin:0 0 30px;font-size:1.02rem}
+.hero .ctas{justify-content:flex-start}
+.hart{position:relative;display:grid;place-items:center;aspect-ratio:1;max-width:460px;width:100%;margin:0 auto}
+.hart .logo{width:82%;margin:0;border-radius:50%;box-shadow:0 30px 80px rgba(180,79,115,.25),0 0 0 10px rgba(255,255,255,.85);animation:fl 6s ease-in-out infinite}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.ring{position:absolute;inset:0;border-radius:50%;border:1.5px dashed var(--rg2);animation:rot 40s linear infinite}
+.ring::before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;border-radius:50%;background:var(--rg1);box-shadow:0 0 0 5px rgba(183,110,121,.2)}
+@keyframes rot{to{transform:rotate(360deg)}}
+.chip{position:absolute;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:.82rem;font-weight:600;color:var(--ink);text-decoration:none;box-shadow:0 12px 30px rgba(59,42,47,.1)}
+.chip svg{width:16px;height:16px;color:var(--rose-d)}
+.c1{top:12%;left:-4%}.c2{bottom:10%;right:-4%}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none}
+.b1{width:420px;height:420px;background:#f6c9cf;top:-120px;right:-80px}
+.b2{width:360px;height:360px;background:#fbe2d6;bottom:-140px;left:-100px}
+.spark{position:absolute;color:var(--rg1);opacity:.55;animation:tw 3s ease-in-out infinite;pointer-events:none}
+.s1{top:22%;left:6%;font-size:1.1rem}.s2{top:16%;right:44%;font-size:.8rem;animation-delay:1s}.s3{bottom:18%;left:42%;font-size:1.3rem;animation-delay:2s}
+@keyframes tw{0%,100%{opacity:.15;transform:scale(.8)}50%{opacity:.7;transform:scale(1.1)}}
+@media(max-width:860px){.eyebrow{font-size:.64rem;letter-spacing:.16em}.hero{text-align:center;padding:110px 0 70px}.hgrid{grid-template-columns:1fr;gap:26px}.hart{order:-1;max-width:330px}.hero .lead{margin-left:auto;margin-right:auto}.hero .ctas{justify-content:center}.c1{left:-2%;top:6%}.c2{right:-2%;bottom:4%}}
+/* marquee */
+.marq{background:var(--ink);overflow:hidden;padding:18px 0;border-top:1px solid rgba(232,180,184,.25);border-bottom:1px solid rgba(232,180,184,.25)}
+.mt{display:flex;width:max-content;animation:mq 30s linear infinite}
+.mt span{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.4rem;color:#f3d9d6;padding:0 26px;white-space:nowrap}
+.mt span{padding:0 0 0 22px;display:inline-flex;align-items:center;gap:22px}
+.mt span::after{content:"✦";font-style:normal;font-size:.8rem;color:var(--rg2)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* cards */
+.alt{background:linear-gradient(180deg,#f8e9e5,#fbf1ee)}
+.card{position:relative;border-radius:26px;padding:38px 28px;background:rgba(255,255,255,.85);box-shadow:0 10px 30px rgba(180,79,115,.06)}
+.card::before{content:"";position:absolute;inset:0;border-radius:26px;padding:1.5px;background:var(--gold);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s}
+.card:hover::before{opacity:1}
+.card .ic{width:68px;height:68px;background:linear-gradient(145deg,#fdf0ee,#f3d3d4);box-shadow:inset 0 0 0 1px #fff}
+.card h3{font-size:2rem}
+.brands{margin-top:40px;display:flex;flex-direction:column;align-items:center;gap:12px;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase}
+.brands div{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.brands b{letter-spacing:.06em;text-transform:none;font-size:.9rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 18px}
+/* prices */
+.tabs button{padding:11px 20px}
+.tabs button[aria-selected=true]{background:linear-gradient(135deg,#c06a84,#9e3f62);box-shadow:0 8px 20px rgba(158,63,98,.25)}
+.plist a{border-radius:20px;padding:20px 22px}
+.plist h4{font-size:1.02rem}
+.pr b{font-size:2rem;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pr span{color:var(--rose-d);border-bottom:1px solid currentColor}
+.plist .tg.top{background:var(--gold)}
+/* dark steps */
+.dark{background:radial-gradient(ellipse at 50% 0,#56393f,var(--ink) 70%);color:#f3e6e6}
+.dark h2{color:#fff}
+.dark .steps li{background:rgba(255,255,255,.05);border:1px solid rgba(232,180,184,.22);backdrop-filter:blur(4px)}
+.dark .steps h3{color:#fff}
+.dark .steps p{color:#d9c3c5}
+.dark .steps b{background:var(--gold);color:#3b2a2f;width:52px;height:52px;font-size:1.7rem}
+.dark .btn{box-shadow:0 10px 30px rgba(0,0,0,.35)}
+/* gallery */
+.tiles i{position:relative;overflow:hidden}
+.tiles i::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);transform:translateX(-100%);animation:tl 4s ease-in-out infinite}
+.tiles i:nth-child(2)::after{animation-delay:.5s}.tiles i:nth-child(3)::after{animation-delay:1s}.tiles i:nth-child(4)::after{animation-delay:1.5s}.tiles i:nth-child(5)::after{animation-delay:2s}.tiles i:nth-child(6)::after{animation-delay:2.5s}.tiles i:nth-child(7)::after{animation-delay:3s}
+@keyframes tl{60%,100%{transform:translateX(100%)}}
+.galc{border:1px solid rgba(255,255,255,.9)}
+.galc .ic{width:68px;height:68px;background:linear-gradient(145deg,#fdf0ee,#f3d3d4)}
+/* panels */
+.panel{border-radius:26px;padding:32px;box-shadow:0 10px 30px rgba(180,79,115,.06)}
+.map{border-radius:26px}
+footer{background:radial-gradient(ellipse at 50% 0,#4a3237,#2e2024 70%)}
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -193,34 +281,43 @@ footer .fs svg{width:24px;height:24px}
 
 <main>
 <section class="hero" id="inicio">
-  <div class="w">
-    <img class="logo" src="img/logo.webp" alt="Logo de Sienna Nails" width="360" height="360">
-    <h1 data-i="h1">Aesthetic Beauty Studio en Palma de Mallorca</h1>
-    <p data-i="lead">Salón de uñas donde el lujo, la elegancia y el cuidado personalizado se unen para ti.</p>
-    <div class="ctas">
-      <a class="btn" data-wa href="https://wa.me/34600900659" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-i="cta">Pedir cita por WhatsApp</span></a>
-      <a class="btn o" href="tel:+34600900659"><svg><use href="#i-ph"/></svg>600 90 06 59</a>
+  <span class="blob b1" aria-hidden="true"></span><span class="blob b2" aria-hidden="true"></span>
+  <span class="spark s1" aria-hidden="true">✦</span><span class="spark s2" aria-hidden="true">✦</span><span class="spark s3" aria-hidden="true">✧</span>
+  <div class="w hgrid">
+    <div class="htxt">
+      <span class="eyebrow">Nail Studio · Palma de Mallorca</span>
+      <h1 class="script">Sienna Nails</h1>
+      <p class="tag" data-i="h1">Aesthetic Beauty Studio en Palma de Mallorca</p>
+      <p class="lead" data-i="lead">Salón de uñas donde el lujo, la elegancia y el cuidado personalizado se unen para ti.</p>
+      <div class="ctas">
+        <a class="btn shine" data-wa href="https://wa.me/34600900659" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-i="cta">Pedir cita por WhatsApp</span></a>
+        <a class="btn o" href="tel:+34600900659"><svg><use href="#i-ph"/></svg>600 90 06 59</a>
+      </div>
+      <div class="status"><span class="dot" id="dot"></span><span id="st"></span></div>
     </div>
-    <div class="status"><span class="dot" id="dot"></span><span id="st"></span></div>
-    <ul class="quick">
-      <li><svg><use href="#i-pin"/></svg><span>C/ Eusebio Estada, 81A · Palma</span></li>
-      <li><a href="https://www.instagram.com/sienna_nailss/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg><span>@sienna_nailss</span></a></li>
-    </ul>
+    <div class="hart">
+      <div class="ring" aria-hidden="true"></div>
+      <img class="logo" src="img/logo.webp" alt="Logo de Sienna Nails" width="400" height="400">
+      <a class="chip c1" href="https://www.instagram.com/sienna_nailss/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>@sienna_nailss</a>
+      <span class="chip c2"><svg><use href="#i-pin"/></svg>Eusebio Estada, 81A</span>
+    </div>
   </div>
 </section>
+
+<div class="marq" aria-hidden="true"><div class="mt"><span>Manicura rusa</span><span>Soft French</span><span>Gel BIAB</span><span>Acrigel</span><span>Dual System</span><span>Pedicura</span><span>Nail Repair</span><span>Manicura rusa</span><span>Soft French</span><span>Gel BIAB</span><span>Acrigel</span><span>Dual System</span><span>Pedicura</span><span>Nail Repair</span></div></div>
 
 <section class="alt" id="servicios">
   <div class="w">
     <span class="kick" data-i="k1">Lo que hacemos</span>
     <h2 data-i="s1">Servicios</h2>
     <p class="sub" data-i="s1p">Cuidamos cada detalle para que tus manos y tus pies luzcan perfectos.</p>
-    <div class="cards">
+    <div class="rv cards">
       <a class="card" href="#precios" data-cat="0"><div class="ic"><svg><use href="#i-hand"/></svg></div><h3 data-i="m">Manicura</h3><p data-i="mp"></p></a>
       <a class="card" href="#precios" data-cat="1"><div class="ic"><svg><use href="#i-nail"/></svg></div><h3 data-i="l">Extensión de uñas</h3><p data-i="lp"></p></a>
       <a class="card" href="#precios" data-cat="2"><div class="ic"><svg><use href="#i-foot"/></svg></div><h3 data-i="p">Pedicura</h3><p data-i="pp"></p></a>
     </div>
     <p class="center"><a class="btn o" href="#precios" data-i="seep">Ver todos los precios</a></p>
-    <p class="brands"><span data-i="br">Trabajamos con</span> <b>American Creator</b> · <b>DNKa</b> · <b>LunaMoon</b></p>
+    <div class="brands"><span data-i="br">Trabajamos con</span><div><b>American Creator</b><b>DNKa</b><b>LunaMoon</b></div></div>
   </div>
 </section>
 
@@ -230,15 +327,15 @@ footer .fs svg{width:24px;height:24px}
     <h2 data-i="s4">Precios</h2>
     <p class="sub" data-i="s4p"></p>
     <div class="tabs" id="tabs" role="tablist"></div>
-    <ul class="plist" id="plist"></ul>
+    <ul class="rv plist" id="plist"></ul>
   </div>
 </section>
 
-<section class="alt" id="reservar">
+<section class="dark" id="reservar">
   <div class="w">
     <span class="kick" data-i="k6">Así de fácil</span>
     <h2 data-i="s6">Cómo reservar</h2>
-    <ol class="steps">
+    <ol class="rv steps">
       <li><b>1</b><h3 data-i="t1"></h3><p data-i="d1"></p></li>
       <li><b>2</b><h3 data-i="t2"></h3><p data-i="d2"></p></li>
       <li><b>3</b><h3 data-i="t3"></h3><p data-i="d3"></p></li>
@@ -251,7 +348,7 @@ footer .fs svg{width:24px;height:24px}
   <div class="w">
     <span class="kick" data-i="k5">Galería</span>
     <h2 data-i="s5">Nuestros trabajos</h2>
-    <div class="gal">
+    <div class="rv gal">
       <div class="tiles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="galc">
         <div class="ic"><svg><use href="#i-cam"/></svg></div>
@@ -271,7 +368,7 @@ footer .fs svg{width:24px;height:24px}
     <span class="kick" data-i="k2">Te esperamos</span>
     <h2 data-i="s2">Horario y contacto</h2>
     <p class="sub" data-i="s2p">Pide tu cita por WhatsApp o llámanos. Te respondemos lo antes posible.</p>
-    <div class="two" id="horario">
+    <div class="rv two" id="horario">
       <div class="panel">
         <h3 data-i="hh">Horario</h3>
         <ul class="hours" id="hours"></ul>
@@ -386,6 +483,8 @@ function render(){
   document.getElementById('st').textContent=on?t.open+h[1]+':00':t.shut;
 }
 sel.addEventListener('change',function(){lang=sel.value;try{localStorage.setItem('sn-lang',lang)}catch(e){}render()});
+var hd=document.querySelector('header');function sc(){hd.classList.toggle('sc',scrollY>20)}addEventListener('scroll',sc,{passive:true});sc();
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll('.rv').forEach(function(el){io.observe(el)})}else{document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')})}
 var mb=document.getElementById('mb'),nav=document.getElementById('nav');
 mb.addEventListener('click',function(){var o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
 nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');mb.setAttribute('aria-expanded','false')})});
