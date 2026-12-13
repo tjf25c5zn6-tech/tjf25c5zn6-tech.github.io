@@ -40,12 +40,42 @@ footer{text-align:center;color:var(--mut);font-size:.9rem;padding:34px 20px 10px
 #lb .c{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;color:var(--mut);font-size:.9rem}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .lang{display:flex;gap:6px;justify-content:center;margin:10px 0 0}.lang button{font:inherit;font-size:.8rem;color:var(--mut);background:transparent;border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}.lang button[aria-pressed=true]{color:#0b0b0b;background:#C9A24B;border-color:#C9A24B}
+
+/* --- diseño premium --- */
+body{background:radial-gradient(1200px 600px at 50% -200px,rgba(212,175,55,.16),transparent 70%),#080808}
+header{position:relative;padding-bottom:18px;background:none}
+.eyebrow{display:inline-block;font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold2);margin:0 0 14px;padding:6px 14px;border:1px solid rgba(212,175,55,.35);border-radius:999px;background:rgba(212,175,55,.06)}
+h1{font-size:clamp(2.4rem,11vw,4.2rem);background:linear-gradient(180deg,#fff 20%,#e9e2cf);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}
+h1 span{background:linear-gradient(135deg,#f6e3a1,#d4af37 55%,#a9822a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-style:italic}
+.orn{display:flex;align-items:center;justify-content:center;gap:12px;margin:16px auto 14px;max-width:260px;color:var(--gold)}
+.orn::before,.orn::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(212,175,55,.7))}
+.orn::after{transform:scaleX(-1)}
+.orn i{width:7px;height:7px;transform:rotate(45deg);background:var(--gold);box-shadow:0 0 14px rgba(212,175,55,.8)}
+.count{margin:12px 0 0;color:var(--gold2);font-size:.85rem;letter-spacing:.08em}
+.tabs{position:sticky;top:0;z-index:20;margin:14px 0 16px;padding:12px 16px;background:rgba(8,8,8,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(212,175,55,.12)}
+.tabs button{transition:transform .2s,border-color .2s,background .2s}
+.tabs button:hover{border-color:var(--gold)}
+.tabs button:active{transform:scale(.96)}
+.tabs button[aria-pressed="true"]{box-shadow:0 6px 22px rgba(212,175,55,.3)}
+.it{border-color:rgba(212,175,55,.14);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s;animation:up .6s both;animation-delay:calc(var(--i,0)*45ms)}
+.it::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.55));pointer-events:none}
+.it:hover{transform:translateY(-4px);border-color:rgba(212,175,55,.65);box-shadow:0 16px 40px rgba(0,0,0,.6),0 0 0 1px rgba(212,175,55,.25),0 8px 36px rgba(212,175,55,.18)}
+.it .play{z-index:2;width:42px;height:42px;background:rgba(10,10,10,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 0 18px rgba(212,175,55,.35)}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+#lb{background:rgba(4,4,4,.92);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+#lb img,#lb video{border-radius:16px;box-shadow:0 20px 80px rgba(0,0,0,.8),0 0 0 1px rgba(212,175,55,.25)}
+#lb button{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+footer{padding:40px 20px 6px;letter-spacing:.06em}
+footer b{color:var(--gold2);font-weight:600}
 </style>
 </head>
 <body>
 <header>
+<span class="eyebrow" data-es="Portfolio" data-en="Portfolio">Portfolio</span>
 <h1>Christian <span>barbero</span></h1>
+<div class="orn" aria-hidden="true"><i></i></div>
 <p data-es="Mis trabajos. Toca una foto o un vídeo para verlo en grande." data-en="My work. Tap a photo or video to see it full size."></p>
+<p class="count" id="count"></p>
 <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-l="es" aria-pressed="true">ES</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
 </header>
 <div class="tabs" role="group" aria-label="Filtrar">
@@ -54,6 +84,7 @@ footer{text-align:center;color:var(--mut);font-size:.9rem;padding:34px 20px 10px
 <button type="button" data-f="f" aria-pressed="false" data-es="Fotos" data-en="Photos">Fotos</button>
 </div>
 <main><div class="grid" id="g"></div><p class="vacio" id="vacio">No hay nada en esta sección.</p></main>
+<footer><b>Christian barbero</b> · <span data-es="Cada corte, con detalle." data-en="Every cut, in detail.">Cada corte, con detalle.</span></footer>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Visor"><button class="x" type="button" data-al-es="Cerrar" data-al-en="Close" aria-label="Cerrar">✕</button><button class="p" type="button" data-al-es="Anterior" data-al-en="Previous" aria-label="Anterior">‹</button><div class="box" id="box"></div><button class="n" type="button" data-al-es="Siguiente" data-al-en="Next" aria-label="Siguiente">›</button><div class="c" id="cnt"></div></div>
 <script>
 /* GALERÍA: para añadir algo nuevo, se agrega una línea aquí y su archivo. t = v (vídeo) o f (foto) */
@@ -74,9 +105,10 @@ function draw(){
   cur.forEach(function(it,k){
     var b=document.createElement("button");b.type="button";b.className="it";b.setAttribute("aria-label",(it[0]==="v"?(LANG==="en"?"Watch video ":"Ver vídeo "):(LANG==="en"?"View photo ":"Ver foto "))+(k+1));
     b.innerHTML='<img onload="if(this.naturalWidth>this.naturalHeight)this.className=\'ls\'" loading="lazy" decoding="async" alt="Corte de barbería" src="thumb/'+it[1]+'.jpg">'+(it[0]==="v"?'<span class="play"></span>':"");
-    b.onclick=function(){open(k)};g.appendChild(b);
+    b.style.setProperty("--i",Math.min(k,12));b.onclick=function(){open(k)};g.appendChild(b);
   });
   document.getElementById("vacio").style.display=cur.length?"none":"block";
+  var ct=document.getElementById("count");if(ct)ct.textContent=cur.length+(LANG==="en"?(cur.length===1?" piece of work":" pieces of work"):(cur.length===1?" trabajo":" trabajos"));
 }
 function show(){
   var it=cur[pos];box.innerHTML="";
